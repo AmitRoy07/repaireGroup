@@ -1,0 +1,1 @@
+Keep project files on D and XAMPP on E. Preserve local databases. Never commit .env or customer data. Use PHP 8.5, Laravel Blade, Tailwind and separate SCSS. Keep pricing server-side and preserve booking snapshots. Read docs/REQUIREMENTS.md and update docs/TASK_TRACKER.md at milestones.

@@ -1,0 +1,43 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Mail\RequestReceived;
+use App\Models\Category;
+use App\Models\Service;
+use App\Models\Setting;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
+use Tests\TestCase;
+
+class IntegrationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_owner_gets_notification_without_personal_details(): void
+    {
+        Mail::fake();
+        Setting::create(['notification_email' => 'test@example.invalid']);
+        $this->post('/enquiries/contact', ['name' => 'Example', 'mobile' => '9000000000', 'message' => 'Private question'])->assertRedirect();
+        Mail::assertSent(RequestReceived::class, function ($mail) {
+            return $mail->hasTo('test@example.invalid') && $mail->kind === 'contact enquiry' && ! str_contains($mail->render(), 'Private question');
+        });
+    }
+
+    public function test_failed_mail_does_not_lose_booking(): void
+    {
+        $this->seed();
+        Mail::shouldReceive('mailer')->once()->andThrow(new \RuntimeException('Offline'));
+        $this->post('/book/'.Service::firstOrFail()->id, ['token' => (string) Str::uuid(), 'name' => 'Test', 'mobile' => '9000000000', 'address' => 'Demo', 'pin' => '700001', 'date' => today()->addDay()->toDateString(), 'slot' => '9 am – 12 pm'])->assertRedirect('/confirmation');
+        $this->assertDatabaseCount('bookings', 1);
+    }
+
+    public function test_public_sitemap_and_metadata(): void
+    {
+        $this->seed();
+        Category::whereSlug('tv')->update(['active' => false]);
+        $this->get('/sitemap.xml')->assertOk()->assertSee('/services/ac')->assertDontSee('/services/tv')->assertDontSee('/confirmation');
+        $this->get('/services/ac')->assertSee('rel="canonical"', false)->assertSee('og:title')->assertSee('application/ld+json');
+    }
+}

@@ -1,0 +1,48 @@
+import {chromium} from 'playwright';
+import {spawn,execFileSync} from 'node:child_process';
+import {mkdtempSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import assert from 'node:assert/strict';
+
+const db = join(mkdtempSync(join(tmpdir(),'rg-test-')),'test.sqlite');
+writeFileSync(db,'');
+const env = {...process.env, APP_ENV:'testing', DB_CONNECTION:'sqlite', DB_DATABASE:db,
+    DB_URL:'', MAIL_MAILER:'array', SESSION_DRIVER:'database', CACHE_STORE:'database'};
+execFileSync('php',['artisan','migrate','--seed'],{env});
+const server = spawn('php',['-S','127.0.0.1:8176','../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php'],{env,cwd:'public'});
+let browser;
+try {
+    await new Promise((resolve,reject)=>{
+        const timeout=setTimeout(()=>reject(Error('Server startup timed out')),15000);
+        server.stderr.on('data',data=>{if(data.toString().includes('started')){clearTimeout(timeout);resolve();}});
+        server.on('exit',()=>{clearTimeout(timeout);reject(Error('Server exited'));});
+    });
+    browser=await chromium.launch({channel:'msedge'});
+    const page=await browser.newPage({baseURL:'http://127.0.0.1:8176',viewport:{width:390,height:850}});
+    page.setDefaultTimeout(7500);
+    const fill=async values=>{
+        for(const [key,value] of Object.entries(values)) await page.locator('[name='+key+']').fill(value);
+    };
+    const customer={name:'Local Test',mobile:'9000000000'};
+    await page.goto('/book/1');
+    await fill({...customer,pin:'700001',address:'Test address'});
+    await page.locator('input[name=slot]:enabled + span').first().click();
+    await page.getByText('Submit request').click();
+    await page.waitForURL('**/confirmation');
+    assert.match(await page.locator('main').innerText(),/RG-[A-Z0-9]{12}/);
+    for(const width of [360,390,480,768,1024,1280,1440,1920]){
+        await page.setViewportSize({width,height:850});
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    for(const route of ['/amc','/commercial','/contact']){
+        await page.goto(route);
+        await fill({...customer,message:'Test enquiry'});
+        await page.getByText('Send enquiry').click();
+        await page.getByText('Enquiry received').waitFor();
+    }
+    console.log('Isolated booking, confirmation widths and three enquiry forms passed');
+} finally {
+    await browser?.close();
+    if(server.exitCode===null) server.kill();
+}

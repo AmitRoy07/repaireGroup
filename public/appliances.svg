@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400">
+<defs>
+<linearGradient id="metal"><stop stop-color="#b0c4d9"/><stop offset=".26" stop-color="#f5fbff"/><stop offset=".8" stop-color="#c4d6e7"/><stop offset="1" stop-color="#9db3ca"/></linearGradient>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#081934"/><stop offset=".55" stop-color="#215185"/><stop offset="1" stop-color="#08172b"/></linearGradient>
+<filter id="shadow" x="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#163867" flood-opacity=".23"/></filter>
+</defs>
+<circle cx="295" cy="197" r="184" fill="#bad8ff"/><ellipse cx="286" cy="355" rx="258" ry="20" fill="#95b8e4"/>
+<g filter="url(#shadow)">
+<rect x="325" y="37" width="166" height="307" rx="10" fill="#647f9e"/>
+<rect x="325" y="37" width="148" height="306" rx="8" fill="url(#metal)"/>
+<path d="M325 149H491" stroke="#223752" stroke-width="5"/>
+<path d="M338 94v46m0 22v89" stroke="#415771" stroke-linecap="round" stroke-width="6"/>
+<rect x="422" y="55" width="34" height="8" rx="2" fill="#506986"/>
+<rect x="56" y="57" width="244" height="76" rx="12" fill="url(#metal)"/>
+<rect x="56" y="57" width="240" height="57" rx="9" fill="white"/>
+<path d="M68 118H284l-7 10H75Z" fill="#253d59"/><text x="255" y="95" fill="#1459bc" font-family="Arial">24°</text>
+<rect x="170" y="164" width="178" height="194" rx="8" fill="#7894b5"/>
+<rect x="170" y="164" width="164" height="194" rx="8" fill="#f8fbff"/>
+<rect x="178" y="174" width="147" height="29" rx="4" fill="url(#metal)"/>
+<rect x="274" y="179" width="44" height="18" rx="2" fill="#172e48"/>
+<circle cx="251" cy="188" r="12" fill="#516980"/><circle cx="251" cy="188" r="9" fill="white"/>
+<circle cx="252" cy="275" r="62" fill="url(#metal)"/><circle cx="252" cy="275" r="52" fill="url(#glass)" stroke="#172840" stroke-width="6"/>
+<path d="M214 274a39 39 0 0 1 44-38" fill="none" stroke="#729bc6" stroke-width="7" stroke-linecap="round"/>
+<rect x="36" y="270" width="157" height="91" rx="7" fill="url(#metal)"/>
+<rect x="42" y="276" width="119" height="78" rx="4" fill="url(#glass)"/>
+<path d="M59 341l52-52h24l-52 52Z" fill="#fff" opacity=".1"/>
+<circle cx="177" cy="297" r="9" fill="#324865"/><circle cx="177" cy="326" r="9" fill="#324865"/>
+</g><g fill="#1562cd"><path d="M46 165q1 21 20 22-19 1-20 22-1-21-20-22 19-1 20-22M518 205q1 31 28 32-27 1-28 32-1-31-28-32 27-1 28-32"/></g></svg>
