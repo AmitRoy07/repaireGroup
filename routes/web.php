@@ -18,3 +18,4 @@ Route::get('/book/{service}', [BookingController::class, 'create']);
 Route::post('/book/{service}', [BookingController::class, 'store'])->middleware('throttle:8,1');
 Route::get('/confirmation', [BookingController::class, 'show']);
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap']);
+Route::get('/robots.txt', [SiteController::class, 'robots']);

@@ -1,8 +1,8 @@
-<x-layout title="Customer reviews">
+<x-layout :title="site_copy('reviews', 'browser_title')">
 <section class="wrap blockspace">
-    <small>REPAIR GROUP</small><h1 class="page-title">Customer reviews</h1>
+    <small>{{ site_copy('reviews', 'repair_group') }}</small><h1 class="page-title">{{ site_copy('reviews', 'customer_reviews') }}</h1>
     <x-reviews :reviews="$reviews"/>
     {{ $reviews->links() }}
-    <a class="btn mt-6" href="/services">Explore services →</a>
+    <a class="btn mt-6" href="/services">{{ site_copy('reviews', 'explore_services') }}</a>
 </section>
 </x-layout>

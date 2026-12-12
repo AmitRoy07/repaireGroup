@@ -21,3 +21,15 @@ Deactivate outdated services and categories to preserve booking records. Verify 
 The dashboard charts show incoming requests over 7, 30 or 90 days, booking status totals and enquiry type totals. Charts include demo records when those exist.
 
 Run `php artisan db:seed --class=DashboardDemoSeeder` in a local or test environment with a seeded catalogue to load 80 fictional bookings and 20 fictional enquiries. Repeat runs skip existing fixtures. Demo bookings use DEMO-RG references, and demo enquiry emails end in @example.invalid. The seeder writes directly to the database without sending notifications.
+
+## Public copy and SEO
+
+Open [Site Pages](http://127.0.0.1:8000/admin/site-pages) and choose Edit beside a page. Update page headings, paragraphs, actions and booking or confirmation copy under Public Page Copy. Use Shared Website Copy for navigation, footer, service search and enquiry forms. Empty fields restore the defaults shown in the form. Preserve :count in result-count messages. Changes appear as soon as you save.
+
+The active homepage banner takes precedence over the default hero. Use Banners for the hero image, headline and button destination. Continue to use Categories, Services, FAQs and Testimonials for listings and Settings for business identity and contact information.
+
+Under Search and social, enter a unique search title and description and upload an optional sharing image. Category-specific overrides are in Categories. Turn off Allow search indexing to keep a public page out of the sitemap and set its robots meta tag. The Service Details Template indexing setting applies to all category pages. Booking, confirmation and preview pages remain excluded from indexing.
+
+Production canonicals and sitemap URLs use APP_URL. Set it to the final HTTPS origin in production and verify /robots.txt and /sitemap.xml after deploy. Canonicals follow the existing public routes. If you change a category slug after launch, arrange a permanent redirect from its old URL. Search engines choose what to show from the published signals.
+
+This editor covers the copy in the existing public templates. Page layouts, navigation destinations other than banner links, booking rules, framework validation messages and assets managed by the application remain in code.

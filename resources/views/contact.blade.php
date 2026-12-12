@@ -1,15 +1,15 @@
-<x-layout title="Contact us">
+<x-layout :title="site_copy('contact', 'browser_title')">
 <section class="wrap blockspace business">
-    <div><small>CONTACT US</small>
+    <div><small>{{ site_copy('contact', 'contact_us') }}</small>
         <h1 class="page-title">{{ $business->business_name }}</h1>
-        <h2>Service area</h2><p>{{ $business->areas ?? 'Kolkata and surrounding areas' }}</p>
-        <p>Include your locality or PIN code so the team can check coverage.</p>
+        <h2>{{ site_copy('contact', 'service_area') }}</h2><p>{{ $business->areas ?? 'Kolkata and surrounding areas' }}</p>
+        <p>{{ site_copy('contact', 'include_your_locality_or_copy_3') }}</p>
         @if($business->address)<p>{{ $business->address }}</p>@endif
-        @if($business->hours)<p>Business hours · {{ $business->hours }}</p>@endif
+        @if($business->hours)<p>{{ site_copy('contact', 'business_hours') }}  {{ $business->hours }}</p>@endif
         @if($business->email)<p><a href="mailto:{{ $business->email }}">{{ $business->email }}</a></p>@endif
         <x-contact-links :business="$business"/>
         @unless($business->phone || $business->email || $business->whatsapp)
-        <p>Phone and email details are pending business approval.</p>
+        <p>{{ site_copy('contact', 'phone_and_email_details_copy_3') }}</p>
         @endunless
     </div>
     <x-enquiry type="contact"/>

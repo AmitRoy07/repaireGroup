@@ -1,16 +1,16 @@
 @props(['type'])
 <section id="enquiry" class="card">
-    <small>{{ $type === 'amc' ? 'MAINTENANCE' : strtoupper($type) }} ENQUIRY</small>
+    <small>{{ site_copy('shared', 'enquiry_heading_'.$type) }}</small>
     @if(session('received'))
-        <h2 role="status">Enquiry received</h2>
-        <p>@if(app()->isProduction())Thank you. Your enquiry has been recorded for review.@else Your test enquiry was saved locally. No message was sent to the business.@endif</p>
-        <a class="btn" href="/">Back to home</a>
+        <h2 role="status">{{ site_copy('shared', 'enquiry_received') }}</h2>
+        <p>@if(app()->isProduction()){{ site_copy('shared', 'enquiry_success') }} @else {{ site_copy('shared', 'enquiry_preview_success') }} @endif</p>
+        <a class="btn" href="/">{{ site_copy('shared', 'back_to_home') }}</a>
     @else
-        <h2>Tell us what you need</h2>
-        @unless(app()->isProduction())<p>Local preview · Please use fictional details.</p>@endunless
+        <h2>{{ site_copy('shared', 'tell_us_what_you_need') }}</h2>
+        @unless(app()->isProduction())<p>{{ site_copy('shared', 'local_preview_please_use_fictional_details') }}</p>@endunless
         <form method="post" action="/enquiries/{{ $type }}" class="grid gap-4">
             @csrf
-            @foreach(['name'=>'Full name','mobile'=>'10-digit mobile number','email'=>'Email (optional)','company'=>'Organisation (optional)'] as $key=>$label)
+            @foreach(['name'=>site_copy('shared', 'form_full'),'mobile'=>site_copy('shared', 'form_10_digit'),'email'=>site_copy('shared', 'form_email'),'company'=>site_copy('shared', 'form_organisation')] as $key=>$label)
                 @continue($type==='contact' && $key==='company')
                 <label>{{ $label }}
                     <input type="{{ ['email'=>'email','mobile'=>'tel'][$key] ?? 'text' }}" name="{{ $key }}" value="{{ old($key) }}"
@@ -18,11 +18,11 @@
                     @error($key)<span class="error" role="alert">{{ $message }}</span>@enderror
                 </label>
             @endforeach
-            <label>Message
+            <label>{{ site_copy('shared', 'message') }}
                 <textarea name="message" rows="4" required maxlength="2000">{{ old('message') }}</textarea>
                 @error('message')<span class="error" role="alert">{{ $message }}</span>@enderror
             </label>
-            <button class="btn">Send enquiry →</button>
+            <button class="btn">{{ site_copy('shared', 'send_enquiry') }}</button>
         </form>
     @endif
 </section>

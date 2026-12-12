@@ -19,6 +19,7 @@ document.addEventListener('keydown', event => {
 const search = document.querySelector('.search input');
 if (search) {
     search.parentElement.hidden = false;
+    const results = document.querySelector('#results');
     const cards = [...document.querySelectorAll('[data-search]')];
     function filterCards() {
         const query = search.value.toLowerCase().trim();
@@ -29,9 +30,9 @@ if (search) {
             if (!card.hidden) count++;
         }
         document.querySelector('[data-catalogue-help]').hidden = Boolean(query);
-        document.querySelector('#results').textContent = !query ? '' : count
-            ? count + (count === 1 ? ' matching category' : ' matching categories')
-            : 'No match. Try another appliance or clear the search.';
+        results.textContent = !query ? '' : count
+            ? (count === 1 ? results.dataset.singular : results.dataset.plural).replace(':count', String(count))
+            : results.dataset.noMatch;
     }
     search.addEventListener('input', filterCards);
     window.addEventListener('pageshow', filterCards);

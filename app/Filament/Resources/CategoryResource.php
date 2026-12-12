@@ -6,6 +6,7 @@ use App\Filament\BusinessResource;
 use App\Models\Category;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -31,6 +32,8 @@ class CategoryResource extends BusinessResource
             TextInput::make('types')->maxLength(255),
             TextInput::make('seo_title')->maxLength(255),
             TextInput::make('seo_description')->maxLength(255),
+            static::image('social_image')->label('Social sharing image'),
+            Toggle::make('indexable')->label('Allow search indexing')->default(true),
             ...static::publication(),
         ])->columns(2);
     }

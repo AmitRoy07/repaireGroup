@@ -8,6 +8,6 @@
     <figcaption>{{ $review->name }}</figcaption>
 </figure>
 @empty
-<p class="md:col-span-3">No customer reviews have been published yet.</p>
+<p class="md:col-span-3">{{ site_copy('shared', 'no_customer_reviews_have_copy_27') }}</p>
 @endforelse
 </div>

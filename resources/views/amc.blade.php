@@ -1,13 +1,13 @@
-<x-layout title="AMC and CAMC">
+<x-layout :title="site_copy('amc', 'browser_title')">
 <section class="wrap blockspace business">
-    <div><small>MAINTENANCE PLANS</small>
-        <h1 class="page-title">Plan your appliance maintenance</h1>
-        <p>For a home, an office or a larger facility, a maintenance plan can help you schedule routine checks and budget for repairs.</p>
-        <h2>Annual maintenance contract</h2>
-        <p>An AMC sets out the inspection and servicing schedule. Ask which visits are included and how spare parts are charged.</p>
-        <h2>Comprehensive cover</h2>
-        <p>A CAMC can also include repairs and selected parts. Coverage and exclusions depend on the written agreement.</p>
-        <p>Include appliance types, quantities and your locality in the enquiry.</p>
+    <div><small>{{ site_copy('amc', 'maintenance_plans') }}</small>
+        <h1 class="page-title">{{ site_copy('amc', 'plan_your_appliance_maintenance') }}</h1>
+        <p>{{ site_copy('amc', 'for_a_home_an_copy_3') }}</p>
+        <h2>{{ site_copy('amc', 'annual_maintenance_contract') }}</h2>
+        <p>{{ site_copy('amc', 'an_amc_sets_out_copy_4') }}</p>
+        <h2>{{ site_copy('amc', 'comprehensive_cover') }}</h2>
+        <p>{{ site_copy('amc', 'a_camc_can_also_copy_5') }}</p>
+        <p>{{ site_copy('amc', 'include_appliance_types_quantities_copy_5') }}</p>
     </div>
     <x-enquiry type="amc"/>
 </section>

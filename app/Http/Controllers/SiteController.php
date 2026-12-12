@@ -6,6 +6,7 @@ use App\Models\Banner;
 use App\Models\Category;
 use App\Models\Faq;
 use App\Models\Testimonial;
+use App\Services\SiteContent;
 
 class SiteController extends Controller
 {
@@ -14,14 +15,21 @@ class SiteController extends Controller
         return Category::whereActive(true)->with(['services' => fn ($query) => $query->whereActive(true)])->orderBy('position')->orderBy('id')->get();
     }
 
-    public function sitemap()
+    public function sitemap(SiteContent $content)
     {
-        $paths = ['/', '/services', '/about', '/reviews', '/contact', '/commercial', '/amc'];
-        foreach (Category::whereActive(true)->pluck('slug') as $slug) {
-            $paths[] = '/services/'.$slug;
+        return response()->view('sitemap', ['paths' => $content->sitemapPaths()])
+            ->header('Content-Type', 'application/xml; charset=UTF-8')
+            ->header('X-Robots-Tag', app()->isProduction() ? 'index, follow' : 'noindex');
+    }
+
+    public function robots()
+    {
+        $rules = "User-agent: *\nDisallow: /admin\nDisallow: /confirmation\nDisallow: /book/\nDisallow: /enquiries/\n";
+        if (app()->isProduction()) {
+            $rules .= 'Sitemap: '.rtrim(config('app.url'), '/')."/sitemap.xml\n";
         }
 
-        return response()->view('sitemap', compact('paths'))->header('Content-Type', 'application/xml');
+        return response($rules)->header('Content-Type', 'text/plain; charset=UTF-8');
     }
 
     public function home()
