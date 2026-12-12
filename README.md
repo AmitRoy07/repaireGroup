@@ -15,3 +15,5 @@ Use PHP with intl and the extensions required by Composer, MariaDB or SQLite, Co
 The optional local.ps1 launcher assumes the existing D: and E: Windows development setup. No background worker is required. Use fictional contact details. Test requests persist locally.
 
 Use [Admin guide](docs/ADMIN.md) for settings and booking management. See [progress](docs/TASK_TRACKER.md), [testing](docs/TESTING_CHECKLIST.md) and [deployment notes](docs/DEPLOYMENT.md).
+
+See the [operations and security guide](docs/OPERATIONS.md) for testing, demo data, hardening and staging release checks.

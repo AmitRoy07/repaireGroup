@@ -77,6 +77,11 @@ class AdminTest extends TestCase
         Storage::fake('public');
         $file = UploadedFile::fake()->createWithContent('sample.jpg', file_get_contents(public_path('service.jpg')));
         Livewire::test(ManageBanners::class)->callAction('create', ['title' => 'Uploaded', 'description' => 'Test', 'image' => $file, 'active' => true])->assertHasNoActionErrors();
+        $svg = UploadedFile::fake()->createWithContent('invalid.svg', '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"></svg>');
+        Livewire::test(ManageBanners::class)->callAction('create', ['title' => 'Rejected', 'description' => 'Test', 'image' => $svg])
+            ->assertHasActionErrors();
+        $this->assertDatabaseMissing('banners', ['title' => 'Rejected']);
+
         $banner = Banner::firstOrFail();
         $this->assertNotEmpty($banner->image);
         Storage::disk('public')->assertExists($banner->image);

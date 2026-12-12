@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\Service;
 use App\Services\OwnerNotification;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -36,15 +37,22 @@ class BookingController extends Controller
             'date' => 'required|date_format:Y-m-d|after_or_equal:today', 'slot' => ['required', Rule::in($request->input('date') === today()->toDateString() ? $this->remainingSlots() : self::SLOTS)],
             'instructions' => 'nullable|string|max:1000', 'token' => 'required|uuid',
         ], ['slot.in' => 'Please select a future time slot.']);
-        $booking = DB::transaction(function () use ($service, $data) {
-            $current = Service::whereKey($service->id)->whereActive(true)->lockForUpdate()->firstOrFail();
-            $current->category()->whereActive(true)->lockForUpdate()->firstOrFail();
+        try {
+            $booking = DB::transaction(function () use ($service, $data) {
+                $current = Service::whereKey($service->id)->whereActive(true)->lockForUpdate()->firstOrFail();
+                $current->category()->whereActive(true)->lockForUpdate()->firstOrFail();
+                if (Booking::whereToken($data['token'])->exists()) {
+                    abort(409, 'Request already received.');
+                }
+
+                return $current->bookings()->create($data + ['service_name' => $current->name, 'price' => $current->amount(), 'starting_from' => $current->starting_from, 'reference' => 'RG-'.strtoupper(Str::random(12))]);
+            }, attempts: 3);
+        } catch (UniqueConstraintViolationException $exception) {
             if (Booking::whereToken($data['token'])->exists()) {
                 abort(409, 'Request already received.');
             }
-
-            return $current->bookings()->create($data + ['service_name' => $current->name, 'price' => $current->amount(), 'starting_from' => $current->starting_from, 'reference' => 'RG-'.strtoupper(Str::random(12))]);
-        });
+            throw $exception;
+        }
         $notifications->send('booking', $booking->reference);
         $request->session()->put('booking_id', $booking->id);
 

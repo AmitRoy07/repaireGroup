@@ -27,11 +27,19 @@ try {
     };
     const customer={name:'Local Test',mobile:'9000000000'};
     await page.goto('/book/1');
+    const csrf = await page.request.post('/enquiries/contact', {form:{name:'Test'}, maxRedirects:0});
+    assert.equal(csrf.status(),419);
+    assert.equal(csrf.headers()['x-content-type-options'],'nosniff');
     await fill({...customer,pin:'700001',address:'Test address'});
     await page.locator('input[name=slot]:enabled + span').first().click();
     await page.getByText('Submit request').click();
     await page.waitForURL('**/confirmation');
     assert.match(await page.locator('main').innerText(),/RG-[A-Z0-9]{12}/);
+    const anonymous = await browser.newPage({baseURL:'http://127.0.0.1:8176'});
+    const privatePage = await anonymous.goto('/confirmation');
+    assert.equal(privatePage.status(),404);
+    assert.match(privatePage.headers()['cache-control'],/no-store/);
+    await anonymous.close();
     for(const width of [360,390,480,768,1024,1280,1440,1920]){
         await page.setViewportSize({width,height:850});
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
