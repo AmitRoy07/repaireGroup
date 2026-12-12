@@ -32,10 +32,10 @@
 <span class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>{{ $business->areas ?? 'Kolkata & surrounding areas' }}</span>
 @if($business->phone)<a href="tel:{{ preg_replace('/[^+0-9]/','',$business->phone) }}">Call now</a>@elseif(!app()->isProduction())<span>Local preview</span>@endif</div></div>
 <header class="wrap flex items-center justify-between">
-<a class="logo" href="/" aria-label="Repair Group home">
+<a class="logo" href="/" aria-label="{{ $business->business_name }} home">
 @if($business->logo)<img src="/storage/{{ $business->logo }}" alt="{{ $business->business_name }}" height="44" style="max-height:44px;max-width:120px">@else
 <svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true"><path fill="#1056c7" d="M1 15 20 1l19 14v25H1Z"/><path fill="white" d="M10 31 21 20a8 8 0 0 1 10-10l-6 6 4 4 6-6a8 8 0 0 1-10 10L14 35Z"/><path stroke="#da263b" stroke-width="4" d="M1 42h38"/></svg>
-Repair<span>Group</span>@endif</a>
+@if($business->business_name === 'Repair Group')Repair<span>Group</span>@else{{ $business->business_name }}@endif @endif</a>
 <nav id="menu" aria-label="Main"><a href="/#services">Services</a><a href="/#process">How it works</a><a href="/amc">AMC</a><a href="/commercial">Commercial</a><a href="/contact">Contact</a></nav>
 <a class="btn" href="/#services">Book a service →</a>
 <button class="toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false">☰</button>
@@ -45,7 +45,13 @@ Repair<span>Group</span>@endif</a>
     <div class="wrap grid sm:grid-cols-3 gap-6">
         <div><strong>{{ $business->business_name }}</strong><br>{{ $business->areas ?? 'Kolkata and surrounding areas' }}</div>
         <div class="grid gap-3"><a href="/services">All services</a><a href="/amc">Maintenance plans</a><a href="/commercial">Commercial HVAC</a><a href="/#faq">Booking FAQs</a></div>
-        <div class="grid gap-3"><a href="/about">About us</a><a href="/reviews">Customer reviews</a><a href="/contact">Contact us</a><x-contact-links :business="$business"/></div>
+        <div class="grid gap-3"><a href="/about">About us</a><a href="/reviews">Customer reviews</a><a href="/contact">Contact us</a><x-contact-links :business="$business"/>
+        @foreach($business->social_links ?? [] as $network=>$link)
+            @if(is_string($link) && str_starts_with($link,'https://') && filter_var($link,FILTER_VALIDATE_URL))
+                <a href="{{ $link }}" rel="noopener noreferrer">{{ $network }} ↗</a>
+            @endif
+        @endforeach
+        </div>
     </div>
 </footer>
 @unless(request()->is('book/*','confirmation'))

@@ -6,3 +6,4 @@ With the local preview and seeded data on port 8000, run node tests/layout.mjs a
 Run node tests/submission.mjs with PHP on the process PATH and port 8176 available. It creates a separate SQLite database in the temporary directory, uses the array mailer, submits a booking, checks the confirmation across eight widths and submits all three enquiry types.
 
 Remaining acceptance work is tracked in TASK_TRACKER.md.
+Run php artisan test --filter=AdminTest for panel access, account provisioning, resource forms, uploads, filters and price preservation. Manually verify sign-in, profile and dashboard at desktop and mobile widths.

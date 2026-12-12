@@ -27,5 +27,6 @@ class DatabaseSeeder extends Seeder
                 $c->services()->firstOrCreate(['slug' => Str::slug($name)], ['name' => $name, 'summary' => $data[1], 'price' => $price, 'starting_from' => true]);
             }
         }
+        $this->call(PreviewContentSeeder::class);
     }
 }

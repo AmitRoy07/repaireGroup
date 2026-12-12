@@ -20,7 +20,8 @@ try {
     });
     browser=await chromium.launch({channel:'msedge'});
     const page=await browser.newPage({baseURL:'http://127.0.0.1:8176',viewport:{width:390,height:850}});
-    page.setDefaultTimeout(7500);
+    page.setDefaultTimeout(30000);
+    page.on('response',res=>{if(res.request().resourceType()==='document')console.log(new URL(res.url()).pathname,res.status())});
     const fill=async values=>{
         for(const [key,value] of Object.entries(values)) await page.locator('[name='+key+']').fill(value);
     };

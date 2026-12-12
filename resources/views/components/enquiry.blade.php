@@ -3,11 +3,11 @@
     <small>{{ $type === 'amc' ? 'MAINTENANCE' : strtoupper($type) }} ENQUIRY</small>
     @if(session('received'))
         <h2 role="status">Enquiry received</h2>
-        <p>Your test enquiry was saved locally. No message was sent to the business.</p>
+        <p>@if(app()->isProduction())Thank you. Your enquiry has been recorded for review.@else Your test enquiry was saved locally. No message was sent to the business.@endif</p>
         <a class="btn" href="/">Back to home</a>
     @else
         <h2>Tell us what you need</h2>
-        <p>Local preview · Please use fictional details.</p>
+        @unless(app()->isProduction())<p>Local preview · Please use fictional details.</p>@endunless
         <form method="post" action="/enquiries/{{ $type }}" class="grid gap-4">
             @csrf
             @foreach(['name'=>'Full name','mobile'=>'10-digit mobile number','email'=>'Email (optional)','company'=>'Organisation (optional)'] as $key=>$label)

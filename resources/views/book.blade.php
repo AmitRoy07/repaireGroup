@@ -8,9 +8,9 @@
             <strong>{{ $service->name }}</strong>
             <p>{{ $service->summary }}</p>
             <strong>{{ $service->starting_from ? 'From' : '' }} ₹{{ $service->amount() }}</strong>
-            <p>Sample price · No online payment</p>
+            <p>@unless(app()->isProduction())Sample price · @endunless No online payment</p>
             <hr>
-            <p>Use fictional details for this preview. Test requests are saved locally and won’t schedule a visit.</p>
+            <p>@if(app()->isProduction())Your preferred time is subject to phone confirmation.@else Use fictional details for this preview. Test requests are saved locally and won’t schedule a visit.@endif</p>
         </aside>
         <form id="visit" method="post" class="card grid md:grid-cols-2 gap-5">
             @csrf

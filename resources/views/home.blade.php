@@ -15,7 +15,7 @@
             </div>
             @endif
         </div>
-        <img src="{{ $banner?->image ? '/storage/'.$banner->image : '/service.jpg' }}" width="1536" height="1024" fetchpriority="high" alt="Technician removing the filter from a wall-mounted AC">
+        <img src="{{ $banner?->image ? '/storage/'.$banner->image : '/service.jpg' }}" width="1536" height="1024" fetchpriority="high" alt="{{ $banner?->image ? $banner->title : 'Technician removing the filter from a wall-mounted AC' }}">
     </div>
 </section>
 <section class="wrap blockspace" id="services">
@@ -39,9 +39,7 @@
         @foreach($questions as $faq)
         <details><summary>{{ $faq->question }}</summary><p>{{ $faq->answer }}</p></details>
         @endforeach
-        @foreach(['Where is service available?'=>'We cover Kolkata and surrounding areas. Provide your PIN code so the team can check your location.', 'What does “from” mean?'=>'It shows the starting price. The final amount depends on the repair and any parts needed. Prices in this preview are examples.', 'Do I need to pay online?'=>'No. The form only requests a visit. It does not collect payment details.', 'Is my appointment confirmed immediately?'=>'No. The date and time are preferences. This local preview saves test requests only and does not arrange real visits.'] as $question=>$answer)
-        <details><summary>{{ $question }}</summary><p>{{ $answer }}</p></details>
-        @endforeach
+        @if($questions->isEmpty())<a href="/contact">Send us a question →</a>@endif
     </div>
 </section>
 <section class="wrap blockspace">
@@ -60,5 +58,3 @@
     <a class="btn mt-4" href="/contact">Contact us →</a>
 </section>
 </x-layout>
-
-

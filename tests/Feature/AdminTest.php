@@ -1,0 +1,105 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Filament\Resources\Pages\ManageBanners;
+use App\Filament\Resources\Pages\ManageBookings;
+use App\Filament\Resources\Pages\ManageCategories;
+use App\Filament\Resources\Pages\ManageEnquiries;
+use App\Filament\Resources\Pages\ManageFaqs;
+use App\Filament\Resources\Pages\ManageServices;
+use App\Filament\Resources\Pages\ManageSettings;
+use App\Filament\Resources\Pages\ManageTestimonials;
+use App\Filament\Resources\SettingResource;
+use App\Models\Banner;
+use App\Models\Category;
+use App\Models\Enquiry;
+use App\Models\Service;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Livewire\Livewire;
+use Tests\TestCase;
+
+class AdminTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private function owner(): void
+    {
+        $this->seed();
+        $user = User::factory()->create(['is_admin' => true]);
+        $this->actingAs($user);
+    }
+
+    public function test_owner_provisioning(): void
+    {
+        $password = Str::random(30);
+        $this->artisan('repair:admin')->expectsQuestion('Administrator name', 'Owner')->expectsQuestion('Email address', 'owner@example.invalid')->expectsQuestion('Password (at least 14 characters)', $password)->expectsQuestion('Confirm password', $password)->assertSuccessful();
+        $user = User::firstOrFail();
+        $this->assertTrue($user->can('access-admin'));
+        $this->assertTrue(Hash::check($password, $user->password));
+    }
+
+    public function test_admin_access(): void
+    {
+        $this->get('/admin')->assertRedirect('/admin/login');
+        $this->actingAs(User::factory()->create())->get('/admin/bookings')->assertForbidden();
+        $this->owner();
+        foreach (['', '/categories', '/services', '/bookings', '/enquiries', '/banners', '/testimonials', '/faqs', '/settings', '/profile'] as $path) {
+            $this->get('/admin'.$path)->assertOk();
+        }
+    }
+
+    public function test_publication(): void
+    {
+        $this->owner();
+        foreach ([
+            [ManageCategories::class, 'categories', ['name' => 'Test item', 'slug' => 'test-item', 'summary' => 'Description']],
+            [ManageServices::class, 'services', ['name' => 'Example', 'slug' => 'example', 'summary' => 'Description', 'category_id' => Category::first()->id, 'price' => 120, 'offer_price' => 80]],
+            [ManageBanners::class, 'banners', ['title' => 'Banner title', 'description' => 'Description', 'cta_link' => '/services']],
+            [ManageTestimonials::class, 'testimonials', ['name' => 'Test only', 'review' => 'Demo review', 'rating' => 4]],
+            [ManageFaqs::class, 'faqs', ['question' => 'Test question', 'answer' => 'Test answer']],
+            [ManageSettings::class, 'settings', ['business_name' => 'Demo Company', 'phone' => '9000000000']],
+        ] as [$page,$table,$data]) {
+            Livewire::test($page)->callAction('create', $data)->assertHasNoActionErrors();
+            $this->assertDatabaseHas($table, $data);
+        }
+        $this->assertFalse(SettingResource::canCreate());
+    }
+
+    public function test_uploads_and_settings(): void
+    {
+        $this->owner();
+        Storage::fake('public');
+        $file = UploadedFile::fake()->createWithContent('sample.jpg', file_get_contents(public_path('service.jpg')));
+        Livewire::test(ManageBanners::class)->callAction('create', ['title' => 'Uploaded', 'description' => 'Test', 'image' => $file, 'active' => true])->assertHasNoActionErrors();
+        $banner = Banner::firstOrFail();
+        $this->assertNotEmpty($banner->image);
+        Storage::disk('public')->assertExists($banner->image);
+        $this->get('/')->assertSee($banner->image);
+        Livewire::test(ManageSettings::class)->callAction('create', ['business_name' => 'Test org', 'social_links' => ['Demo' => 'https://example.org']])->assertHasNoActionErrors();
+        $this->get('/')->assertSee('https://example.org');
+    }
+
+    public function test_updates(): void
+    {
+        $this->owner();
+        $service = Service::first();
+        Livewire::test(ManageServices::class)->callTableAction('edit', $service, ['price' => 750, 'offer_price' => 760])->assertHasTableActionErrors(['offer_price']);
+        Livewire::test(ManageServices::class)->callTableAction('edit', $service, ['price' => 750, 'offer_price' => 700])->assertHasNoTableActionErrors();
+        $this->assertEquals(700, $service->fresh()->amount());
+        $enquiry = Enquiry::create(['type' => 'amc', 'name' => 'Test', 'mobile' => '9000000000', 'message' => 'Test']);
+        Livewire::test(ManageEnquiries::class)->callTableAction('edit', $enquiry, ['status' => 'Contacted'])->assertHasNoTableActionErrors();
+        $this->assertSame('Contacted', $enquiry->fresh()->status);
+        $booking = $service->bookings()->create(['service_name' => 'Example', 'price' => 499, 'reference' => 'RG-EXAMPLE', 'token' => (string) Str::uuid(), 'name' => 'Test', 'mobile' => '9000000000', 'address' => 'Demo', 'pin' => '700001', 'date' => today()->addDay()->toDateString(), 'slot' => '9 am – 12 pm', 'starting_from' => true]);
+        Livewire::test(ManageBookings::class)->searchTable('RG-EXAMPLE')->assertCanSeeTableRecords([$booking])->callTableAction('edit', $booking, ['status' => 'Confirmed', 'notes' => 'Test', 'price' => 1])->assertHasNoTableActionErrors();
+        Livewire::test(ManageBookings::class)->filterTable('category', $service->category_id)->filterTable('appointment', ['date' => $booking->date])->filterTable('status', 'Confirmed')->assertCanSeeTableRecords([$booking])->filterTable('status', 'Cancelled')->assertCanNotSeeTableRecords([$booking]);
+        $this->assertSame('Confirmed', $booking->fresh()->status);
+        $this->assertEquals(499, $booking->fresh()->price);
+        $this->get('/admin')->assertOk()->assertSee('RG-EXAMPLE');
+    }
+}

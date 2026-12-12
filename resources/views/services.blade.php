@@ -4,7 +4,7 @@
     <div class="service-heading">
     <div>
     <h1 class="page-title">{{ $category->name }}</h1>
-    <p>{{ $category->summary }} · Sample prices</p>
+    <p>{{ $category->summary }} @unless(app()->isProduction())· Sample prices @endunless</p>
     @if($category->description)<p>{{ $category->description }}</p>@endif
     </div>
     @if($category->banner || $category->image)
@@ -15,7 +15,7 @@
     </div>
     @forelse($services as $s)
         <article class="card service flex flex-wrap items-center justify-between gap-4 mb-4">
-            <div><strong>{{ $s->name }}</strong>{{ $s->description ?? $s->summary }}
+            <div>@if($s->image)<img loading="lazy" src="/storage/{{ $s->image }}" width="80" height="80" alt="">@endif<strong>{{ $s->name }}</strong>{{ $s->description ?? $s->summary }}
             @foreach(['inclusions'=>'Included','exclusions'=>'Excluded','warranty'=>'Warranty'] as $key=>$label)
                 @if($s->$key)<details><summary>{{ $label }}</summary><p>{{ $s->$key }}</p></details>@endif
             @endforeach
