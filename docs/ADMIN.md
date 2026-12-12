@@ -15,3 +15,9 @@ Open Bookings to search by reference or mobile, filter by status, appointment da
 Open Enquiries for contact, maintenance and commercial messages. Mark each Contacted or Closed when handled. Local notifications go to the log. No live email, scheduled visits or payments are enabled by this preview.
 
 Deactivate outdated services and categories to preserve booking records. Verify public pages after changing availability or pricing.
+
+## Dashboard testing
+
+The dashboard charts show incoming requests over 7, 30 or 90 days, booking status totals and enquiry type totals. Charts include demo records when those exist.
+
+Run `php artisan db:seed --class=DashboardDemoSeeder` in a local or test environment with a seeded catalogue to load 80 fictional bookings and 20 fictional enquiries. Repeat runs skip existing fixtures. Demo bookings use DEMO-RG references, and demo enquiry emails end in @example.invalid. The seeder writes directly to the database without sending notifications.

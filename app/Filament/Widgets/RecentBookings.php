@@ -9,7 +9,7 @@ use Filament\Widgets\TableWidget;
 
 class RecentBookings extends TableWidget
 {
-    protected static ?int $sort = 2;
+    protected static ?int $sort = 5;
 
     protected static bool $isLazy = false;
 
