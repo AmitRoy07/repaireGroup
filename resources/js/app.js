@@ -28,7 +28,7 @@ if (search) {
             card.hidden = !query.split(/\s+/).every(word => text.includes(word));
             if (!card.hidden) count++;
         }
-        document.querySelector('.dark').hidden = Boolean(query);
+        document.querySelector('[data-catalogue-help]').hidden = Boolean(query);
         document.querySelector('#results').textContent = !query ? '' : count
             ? count + (count === 1 ? ' matching category' : ' matching categories')
             : 'No match. Try another appliance or clear the search.';
