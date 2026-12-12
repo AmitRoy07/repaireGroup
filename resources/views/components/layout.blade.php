@@ -54,6 +54,10 @@
         @endforeach
         </div>
     </div>
+    <div class="wrap flex flex-wrap gap-x-6 gap-y-2 pb-6">
+        <a href="{{ route('privacy-policy') }}">{{ site_copy('privacy_policy', 'title') }}</a>
+        <a href="{{ route('terms-and-conditions') }}">{{ site_copy('terms_and_conditions', 'title') }}</a>
+    </div>
 </footer>
 @unless(request()->is('book/*','confirmation'))
 <div class="mobile-actions"><a href="/services">{{ site_copy('shared', 'book_a_service') }}</a>

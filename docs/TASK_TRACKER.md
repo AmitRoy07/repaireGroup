@@ -36,3 +36,7 @@
 - [x] Local startup, seed data, frontend build and initial hosting guidance.
 - [x] SQLite and MariaDB demo restore checks. Both formats omit accounts. Use repair:admin on the destination.
 - [ ] Complete acceptance and verify a clean installation with intl. No live deployment.
+
+## Legal pages
+- [x] Added Privacy Policy and Terms & Conditions with footer links and editable copy and SEO in Site Pages.
+- [ ] Review the draft wording, business contact details and actual data retention and service policies before publishing.

@@ -67,6 +67,7 @@ class SitePageResource extends BusinessResource
                     'shared' => 'Shared Website Copy',
                     'categories' => 'Service Categories',
                     'services' => 'Service Details Template',
+                    'terms_and_conditions' => 'Terms & Conditions',
                     default => Str::headline($state),
                 }),
             TextColumn::make('seo_title')->label('Custom SEO title')->placeholder('Default'),

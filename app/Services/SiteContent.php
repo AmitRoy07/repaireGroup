@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 
 class SiteContent
 {
-    public const PATHS = ['home' => '/', 'categories' => '/services', 'about' => '/about', 'amc' => '/amc', 'commercial' => '/commercial', 'contact' => '/contact', 'reviews' => '/reviews'];
+    public const PATHS = ['home' => '/', 'categories' => '/services', 'about' => '/about', 'amc' => '/amc', 'commercial' => '/commercial', 'contact' => '/contact', 'reviews' => '/reviews', 'privacy_policy' => '/privacy-policy', 'terms_and_conditions' => '/terms-and-conditions'];
 
     public function pages(): Collection
     {

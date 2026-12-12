@@ -10,6 +10,8 @@ Route::get('/services', [SiteController::class, 'categoriesPage']);
 Route::get('/services/{category:slug}', [SiteController::class, 'service']);
 Route::get('/reviews', [SiteController::class, 'reviews']);
 Route::view('/about', 'about');
+Route::view('/privacy-policy', 'legal', ['page' => 'privacy_policy'])->name('privacy-policy');
+Route::view('/terms-and-conditions', 'legal', ['page' => 'terms_and_conditions'])->name('terms-and-conditions');
 Route::get('/commercial', [SiteController::class, 'commercial']);
 foreach (['amc', 'contact'] as $type) {
     Route::view('/'.$type, $type);
