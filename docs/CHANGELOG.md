@@ -3,3 +3,4 @@ Initialized Laravel, MariaDB and Vite. Added first responsive homepage, catalogu
 Updated the responsive header, search, homepage, service and booking views. Enforced future appointment start times in Asia/Kolkata.
 Added public templates, shared navigation, mobile actions, publication controls and validated enquiries. Verified nine page types at eight widths.
 Added Filament 5.12.6 administration, dashboard, eight resources, gated access, profile, account provisioning, editable FAQs, business links and upload support. Local intl exception documented in ARCHITECTURE.md.
+Restored missing CMS text and SEO defaults, labeled form fields, improved mobile keyboard navigation and preserved booking steps with identical titles. Hid the commercial service link when unavailable. Sorted recent dashboard records by creation time and ID. Added regression checks and verified both demo database formats.

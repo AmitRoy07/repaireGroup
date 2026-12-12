@@ -10,7 +10,8 @@ Route::get('/services', [SiteController::class, 'categoriesPage']);
 Route::get('/services/{category:slug}', [SiteController::class, 'service']);
 Route::get('/reviews', [SiteController::class, 'reviews']);
 Route::view('/about', 'about');
-foreach (['amc', 'commercial', 'contact'] as $type) {
+Route::get('/commercial', [SiteController::class, 'commercial']);
+foreach (['amc', 'contact'] as $type) {
     Route::view('/'.$type, $type);
 }
 Route::post('/enquiries/{type}', EnquiryController::class)->whereIn('type', ['amc', 'commercial', 'contact'])->middleware('throttle:5,1');

@@ -56,6 +56,14 @@ class SiteController extends Controller
             'questions' => $category->faqs()->whereActive(true)->orderBy('position')->get()]);
     }
 
+    public function commercial()
+    {
+        return view('commercial', [
+            'officeAvailable' => Category::whereSlug('office-ac')->whereActive(true)
+                ->whereHas('services', fn ($query) => $query->whereActive(true))->exists(),
+        ]);
+    }
+
     public function reviews()
     {
         return view('reviews', ['reviews' => Testimonial::whereActive(true)->orderBy('position')->orderBy('id')->paginate(12)]);

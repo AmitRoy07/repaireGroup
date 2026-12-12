@@ -2,7 +2,7 @@
 <section id="enquiry" class="card">
     <small>{{ site_copy('shared', 'enquiry_heading_'.$type) }}</small>
     @if(session('received'))
-        <h2 role="status">{{ site_copy('shared', 'enquiry_received') }}</h2>
+        <h2>{{ site_copy('shared', 'enquiry_received') }}</h2>
         <p>@if(app()->isProduction()){{ site_copy('shared', 'enquiry_success') }} @else {{ site_copy('shared', 'enquiry_preview_success') }} @endif</p>
         <a class="btn" href="/">{{ site_copy('shared', 'back_to_home') }}</a>
     @else

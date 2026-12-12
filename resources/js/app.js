@@ -4,10 +4,14 @@ function setMenu(open) {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? '×' : '☰';
     menu.classList.toggle('open', open);
+    if (open) menu.querySelector('a')?.focus();
 }
 toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
 document.addEventListener('click', event => {
     if (!toggle.contains(event.target)) setMenu(false);
+});
+document.addEventListener('focusin', event => {
+    if (menu.classList.contains('open') && !menu.contains(event.target) && event.target !== toggle) setMenu(false);
 });
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu.classList.contains('open')) {

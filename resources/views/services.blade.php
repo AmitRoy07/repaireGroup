@@ -1,6 +1,6 @@
 <x-layout :title="$category->name">
 <section class="wrap blockspace">
-    <div aria-label="{{ site_copy('services', 'breadcrumb') }}"><a href="/">{{ site_copy('services', 'home') }}</a> / <a href="/services">{{ site_copy('services', 'all_services') }}</a> / {{ $category->name }}</div>
+    <div role="navigation" aria-label="{{ site_copy('services', 'breadcrumb') }}"><a href="/">{{ site_copy('services', 'home') }}</a> / <a href="/services">{{ site_copy('services', 'all_services') }}</a> / {{ $category->name }}</div>
     <div class="service-heading">
     <div>
     <h1 class="page-title">{{ $category->name }}</h1>
@@ -25,7 +25,7 @@
                     @if($s->offer_price !== null)<del>₹{{ $s->price }}</del>@endif
                     <b>₹{{ $s->amount() }}</b>
                 </span>
-                <a class="btn" href="/book/{{ $s->id }}" aria-label="Book {{ $s->name }}">{{ site_copy('services', 'book_now') }}</a>
+                <a class="btn" href="/book/{{ $s->id }}">{{ site_copy('services', 'book_now') }} <span class="sr-only">{{ $s->name }}</span></a>
             </div>
         </article>
     @empty <p>{{ site_copy('services', 'no_services_available') }}</p>

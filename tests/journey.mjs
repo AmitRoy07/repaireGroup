@@ -6,7 +6,13 @@ try {
     const page = await browser.newPage({viewport:{width:360,height:800}});
     page.setDefaultTimeout(5000);
     await page.goto('http://127.0.0.1:8000');
-    await page.getByRole('button',{name:'Menu'}).click();
+    const toggle = page.getByRole('button',{name:'Menu'});
+    await toggle.press('Enter');
+    assert.equal(await page.locator('#menu a:focus').count(),1);
+    await page.keyboard.press('Escape');
+    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+    assert(await toggle.evaluate(button=>button===document.activeElement));
+    await toggle.click();
     await page.getByRole('navigation').getByText('Services').click();
     assert.equal(await page.locator('nav').isVisible(),false);
     const search = page.getByRole('searchbox');
@@ -16,7 +22,7 @@ try {
     assert.equal(await page.locator('.appliance:visible').count(),1);
     await search.fill('AC installation');
     await page.locator('.appliance:visible').click();
-    await page.getByRole('link',{name:'Book AC Installation'}).click();
+    await page.getByRole('link',{name:/Book.*AC Installation/}).click();
     await page.locator('#visit').waitFor();
     await page.locator('input[name=slot]:enabled + span').first().click();
     assert.equal(await page.locator('input[name=slot]:checked').count(),1);

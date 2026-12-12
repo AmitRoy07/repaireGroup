@@ -17,7 +17,7 @@ class RecentEnquiries extends TableWidget
 
     public function table(Table $table): Table
     {
-        return $table->query(Enquiry::query()->latest('id')->limit(5))->paginated(false)->columns([
+        return $table->query(Enquiry::query()->latest('created_at')->latest('id')->limit(5))->paginated(false)->columns([
             TextColumn::make('type'),
             TextColumn::make('name'),
             TextColumn::make('company'),

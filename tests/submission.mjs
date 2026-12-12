@@ -27,6 +27,7 @@ try {
     };
     const customer={name:'Local Test',mobile:'9000000000'};
     await page.goto('/book/1');
+    assert(await page.getByLabel('Visit date').isVisible());
     const csrf = await page.request.post('/enquiries/contact', {form:{name:'Test'}, maxRedirects:0});
     assert.equal(csrf.status(),419);
     assert.equal(csrf.headers()['x-content-type-options'],'nosniff');
@@ -35,6 +36,7 @@ try {
     await page.getByText('Submit request').click();
     await page.waitForURL('**/confirmation');
     assert.match(await page.locator('main').innerText(),/RG-[A-Z0-9]{12}/);
+    assert(await page.getByRole('heading',{level:1,name:'Test request received'}).isVisible());
     const anonymous = await browser.newPage({baseURL:'http://127.0.0.1:8176'});
     const privatePage = await anonymous.goto('/confirmation');
     assert.equal(privatePage.status(),404);
@@ -46,6 +48,7 @@ try {
     }
     for(const route of ['/amc','/commercial','/contact']){
         await page.goto(route);
+        assert(await page.getByRole('textbox',{name:'Message'}).isVisible());
         await fill({...customer,message:'Test enquiry'});
         await page.getByText('Send enquiry').click();
         await page.getByText('Enquiry received').waitFor();

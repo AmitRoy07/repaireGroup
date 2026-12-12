@@ -6,13 +6,56 @@ use App\Filament\Resources\Pages\ManageSitePages;
 use App\Models\Category;
 use App\Models\SitePage;
 use App\Models\User;
+use App\Services\SiteContent;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
 use Livewire\Livewire;
 use Tests\TestCase;
 
 class SiteContentTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_templates_have_nonempty_copy_defaults(): void
+    {
+        $files = File::allFiles(resource_path('views'));
+        $keys = [];
+        foreach ($files as $file) {
+            preg_match_all("/site_copy\('([^']+)', '([^']+)'\)/", $file->getContents(), $matches, PREG_SET_ORDER);
+            foreach ($matches as $match) {
+                $keys[] = $match[1].'.'.$match[2];
+            }
+        }
+        foreach (['contact', 'commercial', 'amc'] as $type) {
+            $keys[] = 'shared.enquiry_heading_'.$type;
+        }
+        foreach (array_unique($keys) as $key) {
+            $this->assertNotEmpty(config('site_copy.'.$key), $key);
+        }
+    }
+
+    public function test_public_metadata_and_booking_instructions_survive_admin_changes(): void
+    {
+        $this->seed();
+        SitePage::where('key', 'home')->firstOrFail()->update(['copy' => [
+            'step_1_title' => 'Visit',
+            'step_2_title' => 'Visit',
+            'step_1_description' => 'First step',
+            'step_2_description' => 'Second step',
+        ]]);
+        $this->get('/')->assertSeeInOrder(['First step', 'Second step']);
+        $titles = [];
+        foreach (SiteContent::PATHS as $path) {
+            $html = $this->get($path)->assertOk()->getContent();
+            $this->assertMatchesRegularExpression('/<meta name="description" content="[^"]{20,}">/', $html);
+            $this->assertSame(1, preg_match('/<title>([^<]+)<\/title>/', $html, $matches));
+            $titles[] = $matches[1];
+        }
+        $this->assertSame($titles, array_unique($titles));
+        $this->get('/commercial')->assertSee('/services/office-ac');
+        Category::whereSlug('office-ac')->update(['active' => false]);
+        $this->get('/commercial')->assertDontSee('/services/office-ac');
+    }
 
     public function test_admin_copy_and_seo_changes_render_and_are_escaped(): void
     {

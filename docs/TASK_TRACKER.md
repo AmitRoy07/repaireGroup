@@ -20,17 +20,19 @@
 
 ## 05 · Backend and admin · High priority · Local implementation verified
 - [x] Validated bookings, snapshots, reference, time checks, duplicate token rejection and private confirmation. Rate-limited contact, maintenance and commercial enquiries. Public content visibility checks.
-- [x] Filament login, dashboard, categories, services, booking management, enquiries, banners, testimonials, FAQs and settings. JPEG upload, admin authorization, booking filters, read-only prices and edits verified.
+- [x] Filament login, dashboard, Site Pages copy and SEO controls, categories, services, booking management, enquiries, banners, testimonials, FAQs and settings. JPEG upload, admin authorization, booking filters, read-only prices and edits verified.
 
 ## 06 · Integrations · Medium priority · Partial
 - [x] Local owner mail logging, safe handling of send failures, conditional phone and WhatsApp links, SEO metadata, sitemap, robots rules and structured data.
 - [ ] Confirm owner email, phone, WhatsApp number with country code, business address and social links. Verify SMTP in staging, accessibility and performance. Maps and analytics require approval.
 
 ## 07 · Testing · High priority · Partial
-- [x] 14 PHPUnit tests, 189 assertions. Edge navigation, search, isolated booking through confirmation and all three enquiry submissions passed. Overflow checks covered ten template types at eight widths.
+- [x] 21 PHPUnit tests, 446 assertions. Edge navigation, search, isolated booking through confirmation and all three enquiry submissions passed. Overflow checks covered ten template types at eight widths.
 - [x] Admin operations, profile access, mobile dashboard width and MariaDB transaction with rolled-back booking and enquiry updates.
-- [ ] Real content, accessibility review and final acceptance.
+- [x] Automated axe checks on nine public pages and admin login at 390 and 1280 pixels. Checked keyboard opening and Escape focus restoration on mobile.
+- [ ] Real content, manual accessibility review and final acceptance.
 
 ## 08 · Delivery · High priority · Partial
 - [x] Local startup, seed data, frontend build and initial hosting guidance.
+- [x] SQLite and MariaDB demo restore checks. Both formats omit accounts. Use repair:admin on the destination.
 - [ ] Complete acceptance and verify a clean installation with intl. No live deployment.

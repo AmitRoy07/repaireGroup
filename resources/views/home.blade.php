@@ -35,8 +35,12 @@
 <section id="process"><div class="wrap blockspace">
     <small>{{ site_copy('home', 'how_it_works_2') }}</small><h2>{{ site_copy('home', 'request_a_visit_in_three_steps') }}</h2>
     <ol class="grid md:grid-cols-3 gap-6">
-        @foreach([site_copy('home', 'step_1_title') => site_copy('home', 'step_1_description'), site_copy('home', 'step_2_title') => site_copy('home', 'step_2_description'), site_copy('home', 'step_3_title') => site_copy('home', 'step_3_description')] as $step=>$detail)
-        <li><b aria-hidden="true">{{ $loop->iteration }}</b><strong>{{ $step }}</strong><p>{{ $detail }}</p></li>
+        @foreach([1, 2, 3] as $number)
+        <li>
+            <b aria-hidden="true">{{ $number }}</b>
+            <strong>{{ site_copy('home', "step_{$number}_title") }}</strong>
+            <p>{{ site_copy('home', "step_{$number}_description") }}</p>
+        </li>
         @endforeach
     </ol>
 </div></section>

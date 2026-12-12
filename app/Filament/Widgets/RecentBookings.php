@@ -17,7 +17,7 @@ class RecentBookings extends TableWidget
 
     public function table(Table $table): Table
     {
-        return $table->query(Booking::query()->latest('id')->limit(5))->paginated(false)->columns([
+        return $table->query(Booking::query()->latest('created_at')->latest('id')->limit(5))->paginated(false)->columns([
             TextColumn::make('reference'),
             TextColumn::make('name'),
             TextColumn::make('service_name'),

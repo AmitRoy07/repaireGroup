@@ -11,11 +11,15 @@ use App\Filament\Resources\Pages\ManageServices;
 use App\Filament\Resources\Pages\ManageSettings;
 use App\Filament\Resources\Pages\ManageTestimonials;
 use App\Filament\Resources\SettingResource;
+use App\Filament\Widgets\RecentBookings;
+use App\Filament\Widgets\RecentEnquiries;
 use App\Models\Banner;
+use App\Models\Booking;
 use App\Models\Category;
 use App\Models\Enquiry;
 use App\Models\Service;
 use App\Models\User;
+use Database\Seeders\DashboardDemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
@@ -33,6 +37,21 @@ class AdminTest extends TestCase
         $this->seed();
         $user = User::factory()->create(['is_admin' => true]);
         $this->actingAs($user);
+    }
+
+    public function test_dashboard_shows_only_the_latest_five_submissions_by_creation_time(): void
+    {
+        $this->owner();
+        $this->seed(DashboardDemoSeeder::class);
+
+        foreach ([
+            RecentBookings::class => Booking::class,
+            RecentEnquiries::class => Enquiry::class,
+        ] as $widget => $model) {
+            $expected = $model::latest('created_at')->latest('id')->take(5)->get();
+            $component = Livewire::test($widget)->assertCanSeeTableRecords($expected, inOrder: true);
+            $this->assertCount(5, $component->instance()->getTableRecords());
+        }
     }
 
     public function test_owner_provisioning(): void
