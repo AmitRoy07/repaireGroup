@@ -43,3 +43,7 @@
 
 ## Appliance history
 - [x] Admin appliance records with searchable customer and equipment details, phone-matched booking links, replaced parts and service history. Existing bookings remain unlinked until staff select an appliance.
+
+## Technician management
+- [x] Phase 1 includes admin profiles, phone numbers, appliance specializations, active status and manual booking assignment.
+- [ ] Future phases cover technician login, live location, attendance, automated assignment and commission.

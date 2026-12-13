@@ -9,6 +9,7 @@ use App\Filament\Resources\Pages\ManageEnquiries;
 use App\Filament\Resources\Pages\ManageFaqs;
 use App\Filament\Resources\Pages\ManageServices;
 use App\Filament\Resources\Pages\ManageSettings;
+use App\Filament\Resources\Pages\ManageTechnicians;
 use App\Filament\Resources\Pages\ManageTestimonials;
 use App\Filament\Resources\SettingResource;
 use App\Filament\Widgets\RecentBookings;
@@ -19,6 +20,7 @@ use App\Models\Booking;
 use App\Models\Category;
 use App\Models\Enquiry;
 use App\Models\Service;
+use App\Models\Technician;
 use App\Models\User;
 use Database\Seeders\DashboardDemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -139,6 +141,41 @@ class AdminTest extends TestCase
         $this->get('/admin/appliances')->assertOk()->assertSee('Kitchen refrigerator');
         $this->get('/admin/bookings?'.http_build_query(['filters' => ['appliance' => ['value' => $appliance->id]]]))
             ->assertOk()->assertSee($booking->reference)->assertDontSee($otherBooking->reference);
+    }
+
+    public function test_admin_can_assign_only_active_technicians_and_preserve_existing_assignments(): void
+    {
+        $this->get('/admin/technicians')->assertRedirect('/admin/login');
+        $this->actingAs(User::factory()->create())->get('/admin/technicians')->assertForbidden();
+        $this->owner();
+        $this->seed(DashboardDemoSeeder::class);
+        $booking = Booking::firstOrFail();
+
+        Livewire::test(ManageTechnicians::class)
+            ->callAction('create', data: ['name' => 'Demo Technician', 'phone' => '9000000000', 'specialization' => 'AC', 'active' => true])
+            ->assertHasNoActionErrors();
+        $technician = Technician::sole();
+        $this->get('/admin/technicians')->assertOk()->assertSee('Demo Technician');
+        Livewire::test(ManageBookings::class)
+            ->callTableAction('edit', $booking, ['technician_id' => $technician->id])
+            ->assertHasNoTableActionErrors();
+        $this->assertSame($technician->id, $booking->fresh()->technician_id);
+
+        $technician->update(['active' => false]);
+        $unassigned = Booking::latest('id')->firstOrFail();
+        Livewire::test(ManageBookings::class)
+            ->callTableAction('edit', $unassigned, ['technician_id' => $technician->id])
+            ->assertHasTableActionErrors(['technician_id']);
+        $this->assertNull($unassigned->fresh()->technician_id);
+
+        Livewire::test(ManageBookings::class)
+            ->callTableAction('edit', $booking, ['notes' => 'Existing assignment'])
+            ->assertHasNoTableActionErrors();
+        $this->assertSame($technician->id, $booking->fresh()->technician_id);
+        Livewire::test(ManageBookings::class)
+            ->callTableAction('edit', $booking, ['technician_id' => null])
+            ->assertHasNoTableActionErrors();
+        $this->assertNull($booking->fresh()->technician_id);
     }
 
     public function test_updates(): void

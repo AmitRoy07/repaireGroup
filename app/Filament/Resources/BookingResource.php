@@ -6,6 +6,7 @@ use App\Filament\BusinessResource;
 use App\Models\Appliance;
 use App\Models\Booking;
 use App\Models\Category;
+use App\Models\Technician;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -55,6 +56,17 @@ class BookingResource extends BusinessResource
                 ->preload()
                 ->rule(fn (Booking $record) => Rule::exists('appliances', 'id')->where('mobile', $record->mobile))
                 ->helperText('Create an appliance in the Appliances section using the mobile number on this booking.'),
+            Select::make('technician_id')
+                ->label('Assigned technician')
+                ->relationship('technician', 'name', fn (Builder $query, ?Booking $record): Builder => $query
+                    ->where(fn (Builder $eligible): Builder => $eligible->where('active', true)
+                        ->orWhereKey($record?->technician_id)))
+                ->getOptionLabelFromRecordUsing(fn (Technician $record): string => $record->name.' · '.$record->specialization.($record->active ? '' : ' (inactive)'))
+                ->searchable(['name', 'specialization'])
+                ->preload()
+                ->rule(fn (?Booking $record) => Rule::exists('technicians', 'id')
+                    ->where(fn ($query) => $query->where('active', true)->orWhere('id', $record?->technician_id)))
+                ->helperText('Choose an active technician or clear this field to unassign the booking.'),
             Textarea::make('parts_replaced')->columnSpanFull()->maxLength(4000),
             Textarea::make('notes')->columnSpanFull()->maxLength(8000),
         ])->columns(2);
@@ -67,6 +79,7 @@ class BookingResource extends BusinessResource
             TextColumn::make('mobile')->sortable()->searchable()->wrap(),
             TextColumn::make('service_name')->sortable()->searchable()->wrap(),
             TextColumn::make('appliance.name')->label('Appliance')->placeholder('Unlinked'),
+            TextColumn::make('technician.name')->label('Technician')->placeholder('Unassigned')->searchable(),
             TextColumn::make('date')->sortable()->wrap(),
             TextColumn::make('status')->sortable()->badge()->color(fn (string $state) => match ($state) {
                 'New','Pending' => 'warning','Confirmed','Contacted' => 'info','Completed' => 'success',default => 'gray'

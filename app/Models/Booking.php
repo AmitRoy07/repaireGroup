@@ -14,6 +14,11 @@ class Booking extends Model
         return $this->belongsTo(Appliance::class);
     }
 
+    public function technician(): BelongsTo
+    {
+        return $this->belongsTo(Technician::class);
+    }
+
     public function service()
     {
         return $this->belongsTo(Service::class);
