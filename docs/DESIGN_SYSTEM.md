@@ -23,7 +23,7 @@ Body text uses locally bundled Plus Jakarta Sans. Headings use locally bundled R
 - Prices are rendered from active `Service` records and `amount()` on the server. The category tabs only change which already-rendered price panel is visible; each action points to the existing booking flow.
 - The PIN checker reads the admin-managed service area list. It reports listed, unlisted or not-yet-configured states and does not promise a slot or immediate appointment confirmation. Requests are CSRF protected and rate limited.
 - Service, booking, confirmation, category, enquiry, legal and error views share the same tokens, forms, borders, typography and spacing. The mobile booking and call controls keep the shared brand colors.
-- Filament uses the same primary terracotta and Plus Jakarta Sans, while retaining its standard admin interactions and accessible component behavior.
+- Filament uses the same primary terracotta and Plus Jakarta Sans in the light color scheme, while retaining its standard admin interactions and accessible component behavior.
 
 ## Admin content controls
 
