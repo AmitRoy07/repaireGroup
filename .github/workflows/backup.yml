@@ -38,8 +38,14 @@ jobs:
           mkdir "$temp/media"
           docker run --rm -e DATABASE_URL postgres:18-alpine \
             sh -c 'exec pg_dump --format=custom --no-owner --no-privileges "$DATABASE_URL"' > "$temp/database.dump"
+          test -s "$temp/database.dump"
+          docker run --rm -i postgres:18-alpine pg_restore --list < "$temp/database.dump" > "$temp/database-index.txt"
+          grep -q ' TABLE .* bookings ' "$temp/database-index.txt"
           aws s3 sync "s3://$MEDIA_BUCKET/" "$temp/media/" --only-show-errors
           tar -czf "$temp/repair-group.tar.gz" -C "$temp" database.dump media
+          tar -tzf "$temp/repair-group.tar.gz" > "$temp/archive-index.txt"
+          grep -Fxq 'database.dump' "$temp/archive-index.txt"
+          grep -Fxq 'media/' "$temp/archive-index.txt"
           stamp="$(date -u +%Y-%m-%dT%H%M%SZ)"
           aws s3 cp "$temp/repair-group.tar.gz" "s3://$BACKUP_BUCKET/repair-group/$stamp.tar.gz" \
             --sse AES256 --only-show-errors
