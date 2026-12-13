@@ -9,4 +9,4 @@ php artisan migrate --force
 if [ "$APP_ENV" = demo ]; then
     php artisan db:seed --force
 fi
-exec frankenphp run --config /etc/caddy/Caddyfile --adapter caddyfile
+exec /usr/local/bin/frankenphp-unprivileged run --config /etc/caddy/Caddyfile --adapter caddyfile
