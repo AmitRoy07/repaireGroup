@@ -33,6 +33,14 @@ a:hover { color: var(--brand); }
 
 .strip { background: var(--surface-muted); color: #4d5559; padding-block: 8px; }
 .strip a { color: var(--brand); }
+.sticky-site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    transition: box-shadow 220ms ease;
+}
+.sticky-site-header.is-stuck { box-shadow: 0 6px 22px #32281b24; }
 .site-header { min-height: 82px; background: var(--paper); gap: 20px; }
 .logo { color: var(--ink); font-size: 20px; font-weight: 800; letter-spacing: -.04em; }
 .logo span { color: var(--brand); }
@@ -162,6 +170,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
 .mobile-actions { background: var(--paper); border-top: 1px solid var(--edge); box-shadow: 0 -5px 20px #32281b12; }
 .mobile-actions a { border-radius: 999px; background: var(--brand); }
 .mobile-actions a:last-child { background: var(--teal); }
+.mobile-actions a:is(:hover, :focus-visible) { color: white; }
 .load-notice { border-color: var(--edge); border-radius: 999px; color: var(--ink); }
 .load-spinner { border-color: #ecd8ca; border-top-color: var(--brand); }
 

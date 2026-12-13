@@ -45,10 +45,11 @@
     <span class="load-spinner" aria-hidden="true"></span><span data-load-label></span>
 </div>
 <a class="sr-only focus:not-sr-only" href="#main">{{ site_copy('shared', 'skip_to_content') }}</a>
-<div class="strip"><div class="wrap flex justify-between">
+<div class="strip" data-header-top><div class="wrap flex justify-between">
 <span class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>{{ $business->areas ?? site_copy('shared', 'default_service_area') }}</span>
 @if($business->phone)<a href="tel:{{ preg_replace('/[^+0-9]/','',$business->phone) }}">{{ site_copy('shared', 'call_now') }}</a>@elseif(!app()->isProduction())<span>{{ site_copy('shared', 'local_preview') }}</span>@endif</div></div>
-<header class="site-header wrap flex items-center justify-between">
+<header class="sticky-site-header" data-sticky-header>
+<div class="site-header wrap flex items-center justify-between">
 <a class="logo" href="/">
 @if($business->logo)<img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($business->logo) }}" alt="{{ $business->business_name }}" height="44" style="max-height:44px;max-width:120px">@else
 <svg width="40" height="44" viewBox="-1 -1 42 46" aria-hidden="true"><path fill="#1056c7" d="M1 15 20 1l19 14v25H1Z"/><path fill="white" d="M10 31 21 20a8 8 0 0 1 10-10l-6 6 4 4 6-6a8 8 0 0 1-10 10L14 35Z"/><path stroke="#da263b" stroke-width="4" d="M1 42h38"/></svg>
@@ -56,6 +57,7 @@
 <nav id="menu" aria-label="{{ site_copy('shared', 'main') }}"><a href="/#services">{{ site_copy('shared', 'services') }}</a><a href="/#process">{{ site_copy('shared', 'how_it_works') }}</a><a href="/amc">{{ site_copy('shared', 'amc') }}</a><a href="/commercial">{{ site_copy('shared', 'commercial') }}</a><a href="/contact">{{ site_copy('shared', 'contact') }}</a></nav>
 <a class="btn" href="/#services">{{ site_copy('shared', 'book_a_service') }}</a>
 <button class="toggle" aria-label="{{ site_copy('shared', 'menu') }}" aria-controls="menu" aria-expanded="false">☰</button>
+</div>
 </header>
 <main id="main">{{ $slot }}</main>
 <footer class="site-footer">

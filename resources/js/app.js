@@ -1,3 +1,13 @@
+const stickyHeader = document.querySelector('[data-sticky-header]');
+const headerTop = document.querySelector('[data-header-top]');
+
+if (stickyHeader && headerTop && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+        stickyHeader.classList.toggle('is-stuck', entry.boundingClientRect.bottom <= 0);
+    });
+    observer.observe(headerTop);
+}
+
 const menu = document.querySelector('#menu');
 const toggle = document.querySelector('.toggle');
 function setMenu(open) {
