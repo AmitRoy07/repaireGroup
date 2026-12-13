@@ -54,6 +54,7 @@ class BookingController extends Controller
             throw $exception;
         }
         $notifications->send('booking', $booking->reference);
+        $notifications->confirm($booking->email, 'booking', $booking->reference);
         $request->session()->put('booking_id', $booking->id);
 
         return redirect('/confirmation');

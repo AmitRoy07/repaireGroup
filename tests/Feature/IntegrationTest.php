@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Mail\RequestConfirmation;
 use App\Mail\RequestReceived;
 use App\Models\Category;
 use App\Models\Service;
@@ -23,6 +24,17 @@ class IntegrationTest extends TestCase
         Mail::assertSent(RequestReceived::class, function ($mail) {
             return $mail->hasTo('test@example.invalid') && $mail->kind === 'contact enquiry' && ! str_contains($mail->render(), 'Private question');
         });
+    }
+
+    public function test_customer_confirmation_requires_an_email(): void
+    {
+        Mail::fake();
+        $request = ['name' => 'Example', 'mobile' => '9000000000', 'message' => 'Test'];
+        $this->post('/enquiries/contact', $request)->assertRedirect();
+        Mail::assertNotSent(RequestConfirmation::class);
+
+        $this->post('/enquiries/contact', $request + ['email' => 'customer@example.com'])->assertRedirect();
+        Mail::assertSent(RequestConfirmation::class, fn ($mail) => $mail->hasTo('customer@example.com') && $mail->reference === 'ENQ-2');
     }
 
     public function test_failed_mail_does_not_lose_booking(): void

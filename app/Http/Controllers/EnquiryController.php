@@ -18,7 +18,9 @@ class EnquiryController extends Controller
             'message' => 'required|string|max:2000',
         ]);
         $enquiry = Enquiry::create($data + ['type' => $type]);
-        $notifications->send($type.' enquiry', 'ENQ-'.$enquiry->id);
+        $reference = 'ENQ-'.$enquiry->id;
+        $notifications->send($type.' enquiry', $reference);
+        $notifications->confirm($enquiry->email, 'enquiry', $reference);
 
         return redirect('/'.$type.'#enquiry')->with('received', true);
     }

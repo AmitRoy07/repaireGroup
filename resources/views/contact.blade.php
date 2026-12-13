@@ -14,4 +14,10 @@
     </div>
     <x-enquiry type="contact"/>
 </section>
+@if($place = config('google.maps_place'))
+    <section class="wrap blockspace">
+        <iframe title="Repair Group location" loading="lazy" referrerpolicy="no-referrer" class="w-full border-0" height="360"
+            src="https://maps.google.com/maps?q={{ rawurlencode($place) }}&amp;output=embed"></iframe>
+    </section>
+@endif
 </x-layout>

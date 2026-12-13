@@ -26,6 +26,18 @@
 <script type="application/ld+json">{!! Illuminate\Support\Js::encode(['@context'=>'https://schema.org','@type'=>'LocalBusiness','name'=>$business->business_name,'address'=>$business->address,'telephone'=>$business->phone,'url'=>url('/')]) !!}</script>
 @endif
 @vite(['resources/css/app.css','resources/scss/app.scss','resources/js/app.js'])
+@if(request()->is('/') && config('google.search_console_verification'))
+    <meta name="google-site-verification" content="{{ config('google.search_console_verification') }}">
+@endif
+@if(preg_match('/^G-[A-Z0-9]+$/D', (string) config('google.analytics_id')) && ! request()->is('book/*', 'confirmation'))
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ config('google.analytics_id') }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', @js(config('google.analytics_id')), { page_location: location.origin + location.pathname });
+    </script>
+@endif
 </head>
 <body>
 <a class="sr-only focus:not-sr-only" href="#main">{{ site_copy('shared', 'skip_to_content') }}</a>

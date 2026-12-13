@@ -47,3 +47,8 @@
 ## Technician management
 - [x] Phase 1 includes admin profiles, phone numbers, appliance specializations, active status and manual booking assignment.
 - [ ] Future phases cover technician login, live location, attendance, automated assignment and commission.
+
+## Notifications and integrations
+- [x] Owner and optional customer email, call and WhatsApp links, and configurable Maps, Analytics and Search Console.
+- [ ] Verify Brevo delivery and set live contact details and Google values.
+- [ ] Set up automated WhatsApp, SMS, OTP and payments after provider onboarding.
