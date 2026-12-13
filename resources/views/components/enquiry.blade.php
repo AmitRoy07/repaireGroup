@@ -2,9 +2,11 @@
 <section id="enquiry" class="card">
     <small>{{ site_copy('shared', 'enquiry_heading_'.$type) }}</small>
     @if(session('received'))
-        <h2 role="status">{{ site_copy('shared', 'enquiry_received') }}</h2>
-        <p>@if(app()->isProduction()){{ site_copy('shared', 'enquiry_success') }} @else {{ site_copy('shared', 'enquiry_preview_success') }} @endif</p>
-        <a class="btn" href="/">{{ site_copy('shared', 'back_to_home') }}</a>
+        <div class="enquiry-success">
+            <h2 role="status">{{ site_copy('shared', 'enquiry_received') }}</h2>
+            <p>@if(app()->isProduction()){{ site_copy('shared', 'enquiry_success') }} @else {{ site_copy('shared', 'enquiry_preview_success') }} @endif</p>
+            <a class="btn" href="/">{{ site_copy('shared', 'back_to_home') }}</a>
+        </div>
     @else
         <h2>{{ site_copy('shared', 'tell_us_what_you_need') }}</h2>
         @unless(app()->isProduction())<p>{{ site_copy('shared', 'local_preview_please_use_fictional_details') }}</p>@endunless

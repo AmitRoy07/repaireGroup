@@ -45,7 +45,15 @@
     </ol>
 </div></section>
 <section id="faq" class="wrap blockspace grid md:grid-cols-2 gap-6">
-    <div><small>{{ site_copy('home', 'booking_help') }}</small><h2>{{ site_copy('home', 'common_questions') }}</h2></div>
+    <div class="faq-intro">
+        <small>{{ site_copy('home', 'booking_help') }}</small>
+        <h2>{{ site_copy('home', 'common_questions') }}</h2>
+        <figure class="faq-image">
+            <img src="{{ $business->faq_image ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($business->faq_image) : '/service.webp' }}"
+                width="1536" height="1024" loading="lazy" decoding="async"
+                alt="{{ $business->faq_image_alt ?: site_copy('home', 'hero_image_description') }}">
+        </figure>
+    </div>
     <div>
         @foreach($questions as $faq)
         <details><summary>{{ $faq->question }}</summary><p>{{ $faq->answer }}</p></details>

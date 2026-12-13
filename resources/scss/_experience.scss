@@ -55,6 +55,9 @@ details {border-bottom:1px solid #dae4f0;summary{padding:20px 0;cursor:pointer}p
 #enquiry {background:#f4f8ff;scroll-margin-top:18px}
 #enquiry input,#enquiry textarea {background:white}
 #enquiry p {font-size:15px}
+.enquiry-success {display:grid;justify-items:start;gap:16px;margin-top:28px}
+.enquiry-success h2,.enquiry-success p {margin:0}
+.enquiry-success .btn {margin-top:4px}
 .service-heading {background:#eff6ff;border-radius:20px;padding:24px;margin:24px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .service-heading img {width:32%;border-radius:16px}
 .service-heading svg {color:var(--blue);flex:none}
