@@ -6,6 +6,7 @@ use App\Models\AmcPlan;
 use App\Models\Banner;
 use App\Models\Category;
 use App\Models\Faq;
+use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Services\SiteContent;
 
@@ -36,6 +37,7 @@ class SiteController extends Controller
     public function home()
     {
         return view('home', [
+            'business' => Setting::first() ?? new Setting(['business_name' => 'Repair Group']),
             'categories' => $this->categories(),
             'banner' => Banner::whereActive(true)->orderBy('position')->first(),
             'questions' => Faq::whereActive(true)->whereNull('category_id')->orderBy('position')->get(),
