@@ -36,6 +36,7 @@ a:hover { color: var(--brand); }
 .site-header { min-height: 82px; background: var(--paper); gap: 20px; }
 .logo { color: var(--ink); font-size: 20px; font-weight: 800; letter-spacing: -.04em; }
 .logo span { color: var(--brand); }
+.logo span { margin-left: 4px; }
 .logo svg path:first-child { fill: var(--teal); }
 .logo svg path:last-child { stroke: #d95335; }
 .site-header nav { gap: clamp(14px, 2vw, 28px); }
