@@ -64,3 +64,12 @@
 - [x] Add loading feedback to public forms and slow internal navigation.
 - [x] Add a branded 404, refresh the booking thank-you page and add HTML email templates with plain-text alternatives.
 - [x] Fit appliance SVG artwork to its viewport and show a fallback for custom categories.
+
+## 09 · Stitch design system · In progress · Local implementation
+- [x] Apply the Warm Utility brand palette, locally bundled Plus Jakarta Sans and Radio Canada Big, fluid spacing, warm surfaces, rounded controls and teal footer across public templates.
+- [x] Match the Filament primary color and font to the new public brand.
+- [x] Add an admin-managed service-area PIN checker with CSRF protection, rate limiting, honest unavailable/unconfigured states and a non-JavaScript fallback.
+- [x] Add active-category price tabs with server-rendered active service prices and existing booking links; category/service records remain editable in admin.
+- [x] Add editable homepage expectation copy and document how all new page content maps to admin resources.
+- [x] Build Vite assets, compile Blade views, lint route/provider PHP, confirm the admin login route and check the PIN endpoint's unconfigured state locally.
+- [ ] Review all ten public templates and admin screens across the full target viewport matrix and resolve any visual regressions.

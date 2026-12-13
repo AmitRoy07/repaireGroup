@@ -1,6 +1,6 @@
 @use 'sass:meta';
-:root{--navy:#0c2348;--blue:#1056c7;--red:#d32539}
-body{color:var(--navy);font:16px/1.55 "Segoe UI",sans-serif}
+:root{--navy:#173b3a;--blue:#0051af;--red:#9b2f00}
+body{color:var(--navy);font:16px/1.6 "Plus Jakarta Sans",sans-serif}
 .wrap{width:min(1160px,90%);margin:auto}
 .strip,footer,.card.dark{background:var(--navy);color:white}
 .strip{font-size:13px;padding:8px 0}
@@ -24,6 +24,7 @@ footer{padding:32px 0;margin-top:32px}
 @include meta.load-css("experience");
 
 @include meta.load-css("visual-refresh");
+@include meta.load-css("stitch");
 
 .load-notice {
     position: fixed; z-index: 60; inset: 16px 16px auto auto;

@@ -3,11 +3,30 @@
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\SiteController;
+use App\Models\ServiceArea;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteController::class, 'home']);
 Route::get('/services', [SiteController::class, 'categoriesPage']);
 Route::get('/services/{category:slug}', [SiteController::class, 'service']);
+Route::post('/service-areas/check', function (Request $request) {
+    $data = $request->validate(['pin' => ['required', 'regex:/^[1-9][0-9]{5}$/D']]);
+    $configured = ServiceArea::exists();
+
+    if (! $configured) {
+        $result = ['status' => 'not_configured', 'message' => 'Service areas are being updated. Please contact us to confirm availability.'];
+    } else {
+        $area = ServiceArea::where('pin', $data['pin'])->where('active', true)->first();
+        $result = $area
+            ? ['status' => 'available', 'area' => $area->name, 'message' => 'Service is listed for '.($area->name ?: 'this area').'. Browse services below.']
+            : ['status' => 'unavailable', 'message' => 'This PIN code is not currently listed. Contact us to confirm availability.'];
+    }
+
+    return $request->expectsJson()
+        ? response()->json($result)
+        : back()->with('area_check_message', $result['message'])->with('area_check_status', $result['status']);
+})->middleware('throttle:12,1')->name('service-areas.check');
 Route::get('/reviews', [SiteController::class, 'reviews']);
 Route::view('/about', 'about');
 Route::view('/privacy-policy', 'legal', ['page' => 'privacy_policy'])->name('privacy-policy');

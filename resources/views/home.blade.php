@@ -14,6 +14,15 @@
                 <a href="#process">{{ site_copy('home', 'how_it_works') }}</a>
             </div>
             @endif
+            <form class="area-check" action="{{ route('service-areas.check') }}" method="post" data-area-check data-pending="Checking your service area…">
+                @csrf
+                <label for="home-pin">{{ site_copy('home', 'check_service_in_your_area') }}</label>
+                <div class="area-check__controls">
+                    <input id="home-pin" name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[1-9][0-9]{5}" placeholder="{{ site_copy('home', 'enter_six_digit_pin') }}" required>
+                    <button class="btn" type="submit" data-checking-label="{{ site_copy('home', 'checking_availability') }}">{{ site_copy('home', 'check_availability') }}</button>
+                </div>
+                <p class="area-check__result" data-area-result role="status" aria-live="polite" data-state="{{ session('area_check_status', $errors->has('pin') ? 'error' : '') }}">{{ session('area_check_message', $errors->first('pin')) }}</p>
+            </form>
         </div>
         <div class="hero-media">
         <img src="{{ $banner?->image ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($banner->image) : '/service.webp' }}" width="1536" height="1024" fetchpriority="high" alt="{{ $banner?->image ? $banner->title : site_copy('home', 'hero_image_description') }}">
@@ -28,6 +37,49 @@
 <section class="wrap blockspace" id="services">
     <x-catalogue :categories="$categories"/>
 </section>
+<section class="trust-band">
+    <div class="wrap trust-band__grid">
+        @foreach([
+            ['details_before_a_request', 'details_before_a_request_copy'],
+            ['choose_a_preferred_time', 'choose_a_preferred_time_copy'],
+            ['confirmation_by_the_team', 'confirmation_by_the_team_copy'],
+        ] as [$title, $description])
+        <article class="trust-point">
+            <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5 9.5 17 19 7.5"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div><h3>{{ site_copy('home', $title) }}</h3><p>{{ site_copy('home', $description) }}</p></div>
+        </article>
+        @endforeach
+    </div>
+</section>
+@php($priceCategories = $categories->filter(fn ($category) => $category->services->isNotEmpty())->values())
+@if($priceCategories->isNotEmpty())
+<section class="wrap blockspace price-overview" aria-labelledby="price-overview-title">
+    <div class="section-heading-row">
+        <div><small>{{ site_copy('home', 'starting_prices') }}</small><h2 id="price-overview-title">{{ site_copy('home', 'browse_service_prices') }}</h2></div>
+        <a href="/services">{{ site_copy('home', 'view_all_services') }}</a>
+    </div>
+    <div class="price-tabs" role="tablist" aria-label="Service categories" data-price-tabs hidden>
+        @foreach($priceCategories as $index => $category)
+        <button id="price-tab-{{ $category->slug }}" type="button" role="tab" aria-controls="price-panel-{{ $category->slug }}" aria-selected="{{ $index === 0 ? 'true' : 'false' }}" tabindex="{{ $index === 0 ? '0' : '-1' }}">{{ $category->name }}</button>
+        @endforeach
+    </div>
+    <div class="price-panels">
+        @foreach($priceCategories as $index => $category)
+        <div id="price-panel-{{ $category->slug }}" role="tabpanel" aria-labelledby="price-tab-{{ $category->slug }}" @if($index > 0) hidden @endif>
+            <div class="price-list">
+                @foreach($category->services->take(4) as $service)
+                <article class="price-row">
+                    <div><h3>{{ $service->name }}</h3><p>{{ $service->summary }}</p></div>
+                    <div class="price-row__action"><span>{{ $service->starting_from ? site_copy('shared', 'from').' ' : '' }}₹{{ number_format((float) $service->amount(), fmod((float) $service->amount(), 1) ? 2 : 0) }}</span><a href="/book/{{ $service->id }}">{{ site_copy('home', 'book_this_service') }}</a></div>
+                </article>
+                @endforeach
+            </div>
+            <a class="price-category-link" href="/services/{{ $category->slug }}">{{ site_copy('shared', 'all_services') }} · {{ $category->name }} →</a>
+        </div>
+        @endforeach
+    </div>
+</section>
+@endif
 <section class="wrap service-pathways grid md:grid-cols-2">
     <a class="card pathway" href="/amc"><small>{{ site_copy('home', 'amc_camc') }}</small><h2>{{ site_copy('home', 'plan_for_regular_care') }}</h2><p>{{ site_copy('home', 'compare_annual_servicing_and_copy_9') }}</p></a>
     <a class="card pathway" href="/commercial"><small>{{ site_copy('home', 'for_businesses') }}</small><h2>{{ site_copy('home', 'commercial_cooling') }}</h2><p>{{ site_copy('home', 'explore_office_ac_building_copy_11') }}</p></a>

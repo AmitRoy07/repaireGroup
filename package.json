@@ -19,6 +19,8 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
-        "@fontsource-variable/manrope": "^5.3.2"
+        "@fontsource-variable/manrope": "^5.3.2",
+        "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+        "@fontsource-variable/radio-canada-big": "^5.3.1"
     }
 }

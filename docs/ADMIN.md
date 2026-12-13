@@ -33,3 +33,5 @@ Under Search and social, enter a unique search title and description and upload 
 Production canonicals and sitemap URLs use APP_URL. Set it to the final HTTPS origin in production and verify /robots.txt and /sitemap.xml after deploy. Canonicals follow the existing public routes. If you change a category slug after launch, arrange a permanent redirect from its old URL. Search engines choose what to show from the published signals.
 
 This editor covers the copy in the existing public templates. Page layouts, navigation destinations other than banner links, booking rules, framework validation messages and assets managed by the application remain in code.
+
+Homepage service price tabs and the catalogue are generated from active Categories and Services. Change a price in Services; the public page and booking form both read the server-side service price. Manage the homepage PIN checker through Service Areas. An empty or inactive service-area list is shown as unconfigured or unavailable, not as guaranteed coverage. The homepage expectation cards are editable under Site Pages → Home.

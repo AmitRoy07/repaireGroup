@@ -55,6 +55,84 @@ if (visit) {
     refreshSlots();
     window.addEventListener('pageshow', refreshSlots);
 }
+
+const areaCheck = document.querySelector('[data-area-check]');
+if (areaCheck) {
+    const result = areaCheck.querySelector('[data-area-result]');
+    const button = areaCheck.querySelector('button[type="submit"]');
+    const buttonLabel = button.textContent;
+    areaCheck.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!areaCheck.reportValidity()) return;
+        result.textContent = '';
+        result.removeAttribute('data-state');
+        button.disabled = true;
+        button.textContent = button.dataset.checkingLabel;
+        areaCheck.setAttribute('aria-busy', 'true');
+        try {
+            const response = await fetch(areaCheck.action, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                body: new FormData(areaCheck),
+            });
+            if (response.status === 422) {
+                result.textContent = 'Enter a valid six-digit PIN code.';
+                result.dataset.state = 'error';
+            } else if (!response.ok) {
+                throw new Error('Service area check failed');
+            } else {
+                const data = await response.json();
+                if (data.status === 'available') {
+                    result.textContent = data.area ? `Service is listed for ${data.area}. Browse services below.` : 'Service is available in this area. Browse services below.';
+                    result.dataset.state = 'success';
+                    document.querySelector('#services')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+                } else if (data.status === 'unavailable') {
+                    result.textContent = 'This PIN code is not currently listed. Contact us to confirm availability.';
+                    result.dataset.state = 'error';
+                } else {
+                    result.textContent = 'Service areas are being updated. Please contact us to confirm availability.';
+                    result.dataset.state = 'neutral';
+                }
+            }
+        } catch {
+            result.textContent = 'We could not check right now. Please contact us to confirm availability.';
+            result.dataset.state = 'error';
+        } finally {
+            button.disabled = false;
+            button.textContent = buttonLabel;
+            areaCheck.removeAttribute('aria-busy');
+        }
+    });
+}
+
+const priceTabs = document.querySelector('[data-price-tabs]');
+if (priceTabs) {
+    priceTabs.hidden = false;
+    const tabs = [...priceTabs.querySelectorAll('[role="tab"]')];
+    const activateTab = (tab, focus = false) => {
+        tabs.forEach(item => {
+            const selected = item === tab;
+            item.setAttribute('aria-selected', String(selected));
+            item.tabIndex = selected ? 0 : -1;
+            document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+        });
+        if (focus) tab.focus();
+    };
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', event => {
+            let next = null;
+            if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = tabs[(index + 1) % tabs.length];
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = tabs[(index - 1 + tabs.length) % tabs.length];
+            if (event.key === 'Home') next = tabs[0];
+            if (event.key === 'End') next = tabs[tabs.length - 1];
+            if (next) {
+                event.preventDefault();
+                activateTab(next, true);
+            }
+        });
+    });
+}
 document.querySelectorAll('a[href="/#services"],a[href="#services"]').forEach(link => {
     link.addEventListener('click', () => {
         if (search) {
