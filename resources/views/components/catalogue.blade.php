@@ -15,7 +15,7 @@
         <a class="card appliance" href="/services/{{ $c->slug }}" data-search="{{ $c->slug }} {{ $c->services->pluck('name')->join(' ') }}">
             <span class="catalogue-arrow" aria-hidden="true">↗</span>
             @if($c->image)<img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($c->image) }}" alt="" loading="lazy" width="80" height="80">@else
-            <svg width="48" height="48" aria-hidden="true"><use href="/icons.svg#{{ $c->slug }}"/></svg>@endif
+            <x-appliance-icon :slug="$c->slug" />@endif
             <strong>{{ $c->name }}</strong><p>{{ $c->summary }}</p>@if($c->types)<p>{{ $c->types }}</p>@endif
         </a>
         @empty <p>{{ site_copy('shared', 'there_are_no_services_available_right_now') }}</p>

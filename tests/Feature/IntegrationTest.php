@@ -35,6 +35,11 @@ class IntegrationTest extends TestCase
 
         $this->post('/enquiries/contact', $request + ['email' => 'customer@example.com'])->assertRedirect();
         Mail::assertSent(RequestConfirmation::class, fn ($mail) => $mail->hasTo('customer@example.com') && $mail->reference === 'ENQ-2');
+        $confirmation = new RequestConfirmation('enquiry', 'ENQ-2');
+        $confirmation->assertSeeInHtml('Thank you for contacting us')->assertSeeInHtml('ENQ-2');
+        $confirmation->assertSeeInText('ENQ-2');
+        $admin = new RequestReceived('contact enquiry', 'ENQ-2');
+        $admin->assertSeeInHtml('Open the admin panel')->assertSeeInText('ENQ-2');
     }
 
     public function test_failed_mail_does_not_lose_booking(): void

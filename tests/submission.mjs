@@ -33,13 +33,37 @@ try {
     assert.equal(csrf.headers()['x-content-type-options'],'nosniff');
     await fill({...customer,pin:'700001',address:'Test address'});
     await page.locator('input[name=slot]:enabled + span').first().click();
-    await page.getByText('Submit request').click();
+    const pendingNotice = page.waitForEvent('console', {
+        predicate: message => message.text() === 'Booking loading indicator visible',
+        timeout: 10000,
+    });
+    await page.evaluate(() => {
+        const notice = document.querySelector('[data-load-notice]');
+        new MutationObserver((mutations, observer) => {
+            if (!notice.hidden && document.querySelector('#visit').getAttribute('aria-busy') === 'true') {
+                console.log('Booking loading indicator visible');
+                observer.disconnect();
+            }
+        }).observe(notice, {attributes:true, childList:true, subtree:true});
+    });
+    const bookingRoute = async route => {
+        if (route.request().method() === 'POST') await new Promise(resolve => setTimeout(resolve, 1200));
+        await route.continue();
+    };
+    await page.route('**/book/1', bookingRoute);
+    await Promise.all([pendingNotice, page.getByRole('button', {name:'Submit request'}).click()]);
+    await page.unroute('**/book/1', bookingRoute);
     await page.waitForURL('**/confirmation');
     assert.match(await page.locator('main').innerText(),/RG-[A-Z0-9]{12}/);
     assert(await page.getByRole('heading',{level:1,name:'Test request received'}).isVisible());
     const anonymous = await browser.newPage({baseURL:'http://127.0.0.1:8176'});
     const privatePage = await anonymous.goto('/confirmation');
     assert.equal(privatePage.status(),404);
+    assert(await anonymous.getByRole('heading',{name:'Page not found'}).isVisible());
+    assert(await anonymous.getByRole('link',{name:'Browse repair services'}).isVisible());
+    const unknownService = await anonymous.goto('/services/missing-category');
+    assert.equal(unknownService.status(),404);
+    assert(await anonymous.getByRole('heading',{name:'Page not found'}).isVisible());
     assert.match(privatePage.headers()['cache-control'],/no-store/);
     await anonymous.close();
     for(const width of [360,390,480,768,1024,1280,1440,1920]){

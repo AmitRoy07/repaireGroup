@@ -32,6 +32,7 @@ class SiteContent
     public function metadata(Request $request, Setting $business, ?string $fallbackTitle): array
     {
         $category = $request->route('category');
+        $category = $category instanceof Category ? $category : null;
         $path = '/'.trim($request->path(), '/');
         $key = array_search($path, self::PATHS, true);
         $key = $category instanceof Category ? 'services' : ($key ?: ($request->is('book/*') ? 'book' : 'confirmation'));

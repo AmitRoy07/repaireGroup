@@ -17,6 +17,6 @@ class RequestReceived extends Mailable
 
     public function content(): Content
     {
-        return new Content(text: 'emails.received');
+        return new Content(view: 'emails.received-html', text: 'emails.received');
     }
 }

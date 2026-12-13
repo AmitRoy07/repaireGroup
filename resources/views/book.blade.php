@@ -12,7 +12,7 @@
             <hr>
             <p>@if(app()->isProduction()){{ site_copy('book', 'booking_note') }} @else {{ site_copy('book', 'preview_note') }} @endif</p>
         </aside>
-        <form id="visit" method="post" class="card grid md:grid-cols-2 gap-5">
+        <form id="visit" method="post" data-pending="Sending your booking request…" class="card grid md:grid-cols-2 gap-5">
             @csrf
             <input type="hidden" name="token" value="{{ $token }}">
             @if($errors->any())

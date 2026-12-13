@@ -10,7 +10,7 @@
     @if($category->banner || $category->image)
     <img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($category->banner ?: $category->image) }}" alt="{{ $category->name }}">
     @else
-    <svg width="48" height="48" aria-hidden="true"><use href="/icons.svg#{{ $category->slug }}"/></svg>
+    <x-appliance-icon :slug="$category->slug" />
     @endif
     </div>
     @forelse($services as $s)

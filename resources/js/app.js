@@ -53,13 +53,7 @@ if (visit) {
     }
     date.addEventListener('change', refreshSlots);
     refreshSlots();
-    visit.addEventListener('submit', () => {
-        visit.querySelector('button').disabled = true;
-    });
-    window.addEventListener('pageshow', () => {
-        visit.querySelector('button').disabled = false;
-        refreshSlots();
-    });
+    window.addEventListener('pageshow', refreshSlots);
 }
 document.querySelectorAll('a[href="/#services"],a[href="#services"]').forEach(link => {
     link.addEventListener('click', () => {
@@ -67,5 +61,64 @@ document.querySelectorAll('a[href="/#services"],a[href="#services"]').forEach(li
             search.value = '';
             search.dispatchEvent(new Event('input'));
         }
+    });
+});
+
+const notice = document.querySelector('[data-load-notice]');
+const noticeLabel = notice.querySelector('[data-load-label]');
+let pendingTimer;
+
+function showPending(message, delay = 0) {
+    clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(() => {
+        notice.hidden = false;
+        noticeLabel.textContent = message;
+    }, delay);
+}
+
+document.addEventListener('submit', event => {
+    const form = event.target;
+    if (event.defaultPrevented || !form.matches('form[data-pending]')) return;
+    if (form.dataset.submitting) {
+        event.preventDefault();
+        return;
+    }
+
+    form.dataset.submitting = 'true';
+    form.setAttribute('aria-busy', 'true');
+    showPending(form.dataset.pending);
+
+    // Keep a named submit button in the native form submission.
+    setTimeout(() => {
+        if (!event.submitter || event.submitter.name) return;
+        event.submitter.disabled = true;
+        event.submitter.dataset.pendingDisabled = 'true';
+    }, 0);
+});
+
+document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+    const link = event.target.closest('a[href]');
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+
+    const destination = new URL(link.href, location.href);
+    if (destination.origin !== location.origin) return;
+    if (destination.pathname === location.pathname && destination.search === location.search && destination.hash) return;
+
+    showPending('Loading page…', 250);
+});
+
+window.addEventListener('pageshow', () => {
+    clearTimeout(pendingTimer);
+    notice.hidden = true;
+    noticeLabel.textContent = '';
+    document.querySelectorAll('form[data-submitting]').forEach(form => {
+        delete form.dataset.submitting;
+        form.removeAttribute('aria-busy');
+    });
+    document.querySelectorAll('[data-pending-disabled]').forEach(button => {
+        button.disabled = false;
+        delete button.dataset.pendingDisabled;
     });
 });

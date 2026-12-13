@@ -59,3 +59,8 @@
 - [x] Service area PIN management and published AMC plans.
 - [x] Render startup caches and scheduled backup workflow.
 - [ ] Provision private backup and media buckets, configure the workflow and verify a restore.
+
+## Public feedback and error pages
+- [x] Add loading feedback to public forms and slow internal navigation.
+- [x] Add a branded 404, refresh the booking thank-you page and add HTML email templates with plain-text alternatives.
+- [x] Fit appliance SVG artwork to its viewport and show a fallback for custom categories.

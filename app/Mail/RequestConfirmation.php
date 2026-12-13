@@ -17,6 +17,6 @@ class RequestConfirmation extends Mailable
 
     public function content(): Content
     {
-        return new Content(text: 'emails.confirmation');
+        return new Content(view: 'emails.confirmation-html', text: 'emails.confirmation');
     }
 }
