@@ -7,6 +7,7 @@ use App\Models\Setting;
 use App\Models\SitePage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 
 class SiteContent
 {
@@ -50,7 +51,7 @@ class SiteContent
             'description' => $description,
             'canonical' => $canonical,
             'indexable' => $indexable,
-            'image' => $image ? rtrim(config('app.url'), '/').'/storage/'.$image : rtrim(config('app.url'), '/').'/service.jpg',
+            'image' => $image ? Storage::disk(config('filesystems.media_disk'))->url($image) : rtrim(config('app.url'), '/').'/service.jpg',
         ];
     }
 

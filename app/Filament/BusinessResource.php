@@ -15,7 +15,7 @@ abstract class BusinessResource extends Resource
 {
     protected static function image(string $name = 'image'): FileUpload
     {
-        return FileUpload::make($name)->disk('public')->directory('business')->visibility('public')->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(3072)->rule('dimensions:max_width=4096,max_height=4096')->preventFilePathTampering();
+        return FileUpload::make($name)->disk(config('filesystems.media_disk'))->directory('business')->visibility('public')->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(3072)->rule('dimensions:max_width=4096,max_height=4096')->preventFilePathTampering();
     }
 
     protected static function publication(): array

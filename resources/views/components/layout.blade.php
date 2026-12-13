@@ -34,7 +34,7 @@
 @if($business->phone)<a href="tel:{{ preg_replace('/[^+0-9]/','',$business->phone) }}">{{ site_copy('shared', 'call_now') }}</a>@elseif(!app()->isProduction())<span>{{ site_copy('shared', 'local_preview') }}</span>@endif</div></div>
 <header class="site-header wrap flex items-center justify-between">
 <a class="logo" href="/">
-@if($business->logo)<img src="/storage/{{ $business->logo }}" alt="{{ $business->business_name }}" height="44" style="max-height:44px;max-width:120px">@else
+@if($business->logo)<img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($business->logo) }}" alt="{{ $business->business_name }}" height="44" style="max-height:44px;max-width:120px">@else
 <svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true"><path fill="#1056c7" d="M1 15 20 1l19 14v25H1Z"/><path fill="white" d="M10 31 21 20a8 8 0 0 1 10-10l-6 6 4 4 6-6a8 8 0 0 1-10 10L14 35Z"/><path stroke="#da263b" stroke-width="4" d="M1 42h38"/></svg>
 @if($business->business_name === 'Repair Group')Repair <span>Group</span>@else{{ $business->business_name }}@endif @endif</a>
 <nav id="menu" aria-label="{{ site_copy('shared', 'main') }}"><a href="/#services">{{ site_copy('shared', 'services') }}</a><a href="/#process">{{ site_copy('shared', 'how_it_works') }}</a><a href="/amc">{{ site_copy('shared', 'amc') }}</a><a href="/commercial">{{ site_copy('shared', 'commercial') }}</a><a href="/contact">{{ site_copy('shared', 'contact') }}</a></nav>

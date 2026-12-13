@@ -14,7 +14,7 @@
         @forelse($categories as $c)
         <a class="card appliance" href="/services/{{ $c->slug }}" data-search="{{ $c->slug }} {{ $c->services->pluck('name')->join(' ') }}">
             <span class="catalogue-arrow" aria-hidden="true">↗</span>
-            @if($c->image)<img src="/storage/{{ $c->image }}" alt="" loading="lazy" width="80" height="80">@else
+            @if($c->image)<img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($c->image) }}" alt="" loading="lazy" width="80" height="80">@else
             <svg width="48" height="48" aria-hidden="true"><use href="/icons.svg#{{ $c->slug }}"/></svg>@endif
             <strong>{{ $c->name }}</strong><p>{{ $c->summary }}</p>@if($c->types)<p>{{ $c->types }}</p>@endif
         </a>
