@@ -2,6 +2,8 @@
 !app/**
 !bootstrap/**
 !config/**
+!database/
+!database/migrations/
 !database/migrations/**
 !database/seeders/**
 !public/**
