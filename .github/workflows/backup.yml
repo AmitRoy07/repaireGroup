@@ -20,6 +20,11 @@ jobs:
       AWS_DEFAULT_REGION: ${{ vars.BACKUP_AWS_REGION }}
       BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}
       MEDIA_BUCKET: ${{ vars.BACKUP_MEDIA_BUCKET }}
+      MEDIA_S3_ENDPOINT: ${{ vars.MEDIA_S3_ENDPOINT }}
+      MEDIA_ACCESS_KEY: ${{ secrets.MEDIA_BACKUP_ACCESS_KEY }}
+      MEDIA_SECRET_KEY: ${{ secrets.MEDIA_BACKUP_SECRET_KEY }}
+      BACKUP_S3_ENDPOINT: ${{ vars.BACKUP_S3_ENDPOINT }}
+      BACKUP_RECIPIENT_KEY: ${{ vars.BACKUP_RECIPIENT_KEY }}
     steps:
       - name: Dump PostgreSQL and archive uploads
         shell: bash
@@ -41,11 +46,36 @@ jobs:
           test -s "$temp/database.dump"
           docker run --rm -i postgres:18-alpine pg_restore --list < "$temp/database.dump" > "$temp/database-index.txt"
           grep -q ' TABLE .* bookings ' "$temp/database-index.txt"
-          aws s3 sync "s3://$MEDIA_BUCKET/" "$temp/media/" --only-show-errors
+          media_args=()
+          if [[ -n "$MEDIA_S3_ENDPOINT" ]]; then
+            [[ "$MEDIA_S3_ENDPOINT" == https://* ]]
+            test -n "$MEDIA_ACCESS_KEY"
+            test -n "$MEDIA_SECRET_KEY"
+            media_args+=(--endpoint-url "$MEDIA_S3_ENDPOINT")
+          fi
+          AWS_ACCESS_KEY_ID="${MEDIA_ACCESS_KEY:-$AWS_ACCESS_KEY_ID}" \
+            AWS_SECRET_ACCESS_KEY="${MEDIA_SECRET_KEY:-$AWS_SECRET_ACCESS_KEY}" \
+            aws "${media_args[@]}" s3 sync "s3://$MEDIA_BUCKET/" "$temp/media/" --only-show-errors
           tar -czf "$temp/repair-group.tar.gz" -C "$temp" database.dump media
           tar -tzf "$temp/repair-group.tar.gz" > "$temp/archive-index.txt"
           grep -Fxq 'database.dump' "$temp/archive-index.txt"
           grep -Fxq 'media/' "$temp/archive-index.txt"
           stamp="$(date -u +%Y-%m-%dT%H%M%SZ)"
+          if [[ -n "$BACKUP_S3_ENDPOINT" ]]; then
+            [[ "$BACKUP_S3_ENDPOINT" == https://* ]]
+            test -n "$BACKUP_RECIPIENT_KEY"
+            export GNUPGHOME="$temp/gnupg"
+            install -d -m 700 "$GNUPGHOME"
+            printf '%s\n' "$BACKUP_RECIPIENT_KEY" > "$temp/recipient.asc"
+            recipient="$(gpg --batch --with-colons --show-keys "$temp/recipient.asc" | awk -F: '$1 == "fpr" && !found { print $10; found=1 }')"
+            test -n "$recipient"
+            gpg --batch --import "$temp/recipient.asc"
+            gpg --batch --trust-model always --recipient "$recipient" --encrypt \
+              --output "$temp/repair-group.tar.gz.gpg" "$temp/repair-group.tar.gz"
+            aws --endpoint-url "$BACKUP_S3_ENDPOINT" s3 cp "$temp/repair-group.tar.gz.gpg" \
+              "s3://$BACKUP_BUCKET/repair-group/$stamp.tar.gz.gpg" --only-show-errors
+            exit 0
+          fi
+
           aws s3 cp "$temp/repair-group.tar.gz" "s3://$BACKUP_BUCKET/repair-group/$stamp.tar.gz" \
             --sse AES256 --only-show-errors
