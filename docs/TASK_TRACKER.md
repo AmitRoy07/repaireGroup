@@ -72,4 +72,8 @@
 - [x] Add active-category price tabs with server-rendered active service prices and existing booking links; category/service records remain editable in admin.
 - [x] Add editable homepage expectation copy and document how all new page content maps to admin resources.
 - [x] Build Vite assets, compile Blade views, lint route/provider PHP, confirm the admin login route and check the PIN endpoint's unconfigured state locally.
-- [ ] Review all ten public templates and admin screens across the full target viewport matrix and resolve any visual regressions.
+- [x] Check 11 public routes and admin login for HTTP errors and horizontal overflow at eight viewport widths (360–1920 px). All 96 checks passed in Edge.
+- [x] Load the signed-in dashboard and 15 admin resource pages at 360, 768, and 1440 px against an isolated database. No HTTP errors, login redirects, or document overflow.
+- [x] Pass all 26 Laravel tests, including admin updates, uploads and settings, and public copy and SEO rendering.
+- [x] Complete a booking and submit AMC, commercial and contact enquiries in Edge with an isolated database. Verify the delayed booking indicator, confirmation reference, and missing-page behavior.
+- [x] Capture representative public and signed-in admin screens at 390, 768, and 1440 px. Inspect homepage, booking, dashboard, and settings captures. Correct the header CTA wrapping and verify one line with no document overflow at 360, 375, 390, 480, and 768 px.

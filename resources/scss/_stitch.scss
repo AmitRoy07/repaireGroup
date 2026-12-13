@@ -172,8 +172,8 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
     .catalogue-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
-    .site-header { min-height: 68px; }
-    .site-header > .btn { min-height: 42px; padding: 10px 13px; font-size: 12px; }
+    .site-header { min-height: 68px; gap: 8px; }
+    .site-header > .btn { min-height: 42px; padding: 10px 8px; font-size: 12px; }
     .site-hero { padding-block: 36px 42px; }
     .site-hero h1 { font-size: clamp(44px, 12vw, 62px); }
     .site-hero .hero-media img { min-height: 210px; aspect-ratio: 1.55; }
@@ -192,6 +192,11 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
     .booking form, .booking aside { border-radius: 18px; }
     .service { border-radius: 17px; }
     .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 390px) {
+    .site-header { gap: 4px; }
+    .site-header .logo { font-size: 18px; }
+    .site-header .logo svg { width: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
