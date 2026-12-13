@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\BusinessResource;
+use App\Models\Appliance;
 use App\Models\Booking;
 use App\Models\Category;
 use Filament\Forms\Components\DatePicker;
@@ -15,6 +16,8 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Validation\Rule;
 
 class BookingResource extends BusinessResource
 {
@@ -44,6 +47,15 @@ class BookingResource extends BusinessResource
             Textarea::make('instructions')->disabled()->dehydrated(false),
             Toggle::make('starting_from')->disabled()->dehydrated(false),
             Select::make('status')->options(['Pending' => 'Pending', 'Confirmed' => 'Confirmed', 'Completed' => 'Completed', 'Cancelled' => 'Cancelled'])->required(),
+            Select::make('appliance_id')
+                ->label('Customer appliance')
+                ->relationship('appliance', 'name', fn (Builder $query, Booking $record): Builder => $query->where('mobile', $record->mobile))
+                ->getOptionLabelFromRecordUsing(fn (Appliance $record): string => $record->displayName())
+                ->searchable(['name', 'brand', 'model_number', 'serial_number'])
+                ->preload()
+                ->rule(fn (Booking $record) => Rule::exists('appliances', 'id')->where('mobile', $record->mobile))
+                ->helperText('Create an appliance in the Appliances section using the mobile number on this booking.'),
+            Textarea::make('parts_replaced')->columnSpanFull()->maxLength(4000),
             Textarea::make('notes')->columnSpanFull()->maxLength(8000),
         ])->columns(2);
     }
@@ -54,11 +66,15 @@ class BookingResource extends BusinessResource
             TextColumn::make('reference')->sortable()->searchable()->wrap(),
             TextColumn::make('mobile')->sortable()->searchable()->wrap(),
             TextColumn::make('service_name')->sortable()->searchable()->wrap(),
+            TextColumn::make('appliance.name')->label('Appliance')->placeholder('Unlinked'),
             TextColumn::make('date')->sortable()->wrap(),
             TextColumn::make('status')->sortable()->badge()->color(fn (string $state) => match ($state) {
                 'New','Pending' => 'warning','Confirmed','Contacted' => 'info','Completed' => 'success',default => 'gray'
             })->wrap(),
         ])->defaultSort('id', 'desc')->filters([SelectFilter::make('status')->options(['Pending' => 'Pending', 'Confirmed' => 'Confirmed', 'Completed' => 'Completed', 'Cancelled' => 'Cancelled']),
+            SelectFilter::make('appliance')->relationship('appliance', 'name')
+                ->getOptionLabelFromRecordUsing(fn (Appliance $record): string => $record->displayName().' · '.$record->mobile)
+                ->searchable(['name', 'mobile', 'model_number', 'serial_number']),
             SelectFilter::make('category')->options(fn () => Category::pluck('name', 'id'))->query(fn ($query, $data) => $query->when($data['value'] ?? null, fn ($q, $id) => $q->whereHas('service', fn ($s) => $s->where('category_id', $id)))),
             Filter::make('appointment')->schema([DatePicker::make('date')->label('Visit date')])->query(fn ($query, $data) => $query->when($data['date'] ?? null, fn ($q, $date) => $q->whereDate('date', $date)))]);
     }

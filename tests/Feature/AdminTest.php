@@ -13,6 +13,7 @@ use App\Filament\Resources\Pages\ManageTestimonials;
 use App\Filament\Resources\SettingResource;
 use App\Filament\Widgets\RecentBookings;
 use App\Filament\Widgets\RecentEnquiries;
+use App\Models\Appliance;
 use App\Models\Banner;
 use App\Models\Booking;
 use App\Models\Category;
@@ -107,6 +108,37 @@ class AdminTest extends TestCase
         $this->get('/')->assertSee($banner->image);
         Livewire::test(ManageSettings::class)->callAction('create', ['business_name' => 'Test org', 'social_links' => ['Demo' => 'https://example.org']])->assertHasNoActionErrors();
         $this->get('/')->assertSee('https://example.org');
+    }
+
+    public function test_appliance_history_limits_links_to_the_booking_customer(): void
+    {
+        $this->get('/admin/appliances')->assertRedirect('/admin/login');
+        $this->actingAs(User::factory()->create())->get('/admin/appliances')->assertForbidden();
+        $this->owner();
+        $this->seed(DashboardDemoSeeder::class);
+        $booking = Booking::firstOrFail();
+        $otherBooking = Booking::latest('id')->firstOrFail();
+
+        $appliance = Appliance::create([
+            'name' => 'Kitchen refrigerator', 'customer_name' => $booking->name, 'mobile' => $booking->mobile,
+        ]);
+        $otherAppliance = Appliance::create([
+            'name' => 'Freezer', 'customer_name' => $otherBooking->name, 'mobile' => $otherBooking->mobile,
+        ]);
+
+        Livewire::test(ManageBookings::class)
+            ->callTableAction('edit', $booking, ['appliance_id' => $otherAppliance->id])
+            ->assertHasTableActionErrors(['appliance_id']);
+        $this->assertNull($booking->fresh()->appliance_id);
+
+        Livewire::test(ManageBookings::class)
+            ->callTableAction('edit', $booking, ['appliance_id' => $appliance->id, 'parts_replaced' => 'Thermostat'])
+            ->assertHasNoTableActionErrors();
+        $this->assertSame('Thermostat', $appliance->bookings()->sole()->parts_replaced);
+
+        $this->get('/admin/appliances')->assertOk()->assertSee('Kitchen refrigerator');
+        $this->get('/admin/bookings?'.http_build_query(['filters' => ['appliance' => ['value' => $appliance->id]]]))
+            ->assertOk()->assertSee($booking->reference)->assertDontSee($otherBooking->reference);
     }
 
     public function test_updates(): void

@@ -40,3 +40,6 @@
 ## Legal pages
 - [x] Added Privacy Policy and Terms & Conditions with footer links and editable copy and SEO in Site Pages.
 - [ ] Review the draft wording, business contact details and actual data retention and service policies before publishing.
+
+## Appliance history
+- [x] Admin appliance records with searchable customer and equipment details, phone-matched booking links, replaced parts and service history. Existing bookings remain unlinked until staff select an appliance.
