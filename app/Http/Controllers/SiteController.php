@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AmcPlan;
 use App\Models\Banner;
 use App\Models\Category;
 use App\Models\Faq;
@@ -54,6 +55,11 @@ class SiteController extends Controller
         return view('services', ['category' => $category,
             'services' => $category->services()->whereActive(true)->orderBy('position')->orderBy('id')->get(),
             'questions' => $category->faqs()->whereActive(true)->orderBy('position')->get()]);
+    }
+
+    public function amc()
+    {
+        return view('amc', ['plans' => AmcPlan::whereActive(true)->orderBy('name')->get()]);
     }
 
     public function commercial()

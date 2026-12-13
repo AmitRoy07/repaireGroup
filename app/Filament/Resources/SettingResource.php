@@ -18,9 +18,14 @@ class SettingResource extends BusinessResource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-cog-6-tooth';
 
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->can('manage-administration') ?? false;
+    }
+
     public static function canCreate(): bool
     {
-        return ! Setting::exists();
+        return static::canViewAny() && ! Setting::exists();
     }
 
     public static function form(Schema $schema): Schema

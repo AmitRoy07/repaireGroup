@@ -10,5 +10,14 @@
         <p>{{ site_copy('amc', 'include_appliance_types_quantities_copy_5') }}</p>
     </div>
     <x-enquiry type="amc"/>
+    @foreach($plans as $plan)
+        <article>
+            <h2>{{ $plan->name }}</h2>
+            <p>{{ $plan->description }}</p>
+            @if($plan->price !== null)
+                <p>₹{{ number_format((float) $plan->price, 2) }}</p>
+            @endif
+        </article>
+    @endforeach
 </section>
 </x-layout>

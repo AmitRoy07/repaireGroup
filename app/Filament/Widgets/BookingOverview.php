@@ -12,14 +12,14 @@ class BookingOverview extends StatsOverviewWidget
 
     protected static bool $isLazy = false;
 
-    protected int|array|null $columns = 5;
+    protected int|array|null $columns = 4;
 
     protected function getStats(): array
     {
         $counts = Booking::selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
         $stats = [Stat::make('Total bookings', (string) $counts->sum())->url(url('/admin/bookings'))];
-        foreach (['Pending' => 'warning', 'Confirmed' => 'info', 'Completed' => 'success', 'Cancelled' => 'danger'] as $name => $color) {
-            $stats[] = Stat::make($name, (string) ($counts[$name] ?? 0))->color($color);
+        foreach (['Pending' => 'warning', 'In progress' => 'info', 'Completed' => 'success'] as $name => $color) {
+            $stats[] = Stat::make($name === 'Pending' ? 'New requests' : $name, (string) ($counts[$name] ?? 0))->color($color);
         }
 
         return $stats;

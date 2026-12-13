@@ -51,7 +51,7 @@ class SiteContent
             'description' => $description,
             'canonical' => $canonical,
             'indexable' => $indexable,
-            'image' => $image ? Storage::disk(config('filesystems.media_disk'))->url($image) : rtrim(config('app.url'), '/').'/service.jpg',
+            'image' => $image ? Storage::disk(config('filesystems.media_disk'))->url($image) : rtrim(config('app.url'), '/').'/service.webp',
         ];
     }
 

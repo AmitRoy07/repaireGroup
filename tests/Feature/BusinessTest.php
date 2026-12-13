@@ -2,13 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Models\AmcPlan;
 use App\Models\Banner;
 use App\Models\Category;
 use App\Models\Faq;
+use App\Models\Service;
+use App\Models\ServiceArea;
 use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class BusinessTest extends TestCase
@@ -58,5 +62,26 @@ class BusinessTest extends TestCase
         }
         $this->post('/enquiries/invalid', $data)->assertNotFound();
         $this->assertDatabaseCount('enquiries', 3);
+    }
+
+    public function test_service_area_check_and_amc_plan_publication(): void
+    {
+        $this->seed();
+        ServiceArea::create(['name' => 'Central Kolkata', 'pin' => '700001', 'active' => true]);
+        ServiceArea::create(['name' => 'Paused territory', 'pin' => '700002', 'active' => false]);
+        AmcPlan::create(['name' => 'Published maintenance', 'description' => 'Seasonal visits', 'active' => true]);
+        AmcPlan::create(['name' => 'Unpublished maintenance', 'description' => 'Draft', 'active' => false]);
+        $this->get('/amc')->assertOk()->assertSee('Published maintenance')->assertDontSee('Unpublished maintenance');
+
+        $url = '/book/'.Service::firstOrFail()->id;
+        $booking = [
+            'token' => (string) Str::uuid(), 'name' => 'Example',
+            'mobile' => '9000000000', 'address' => 'Example address',
+            'date' => today()->addDay()->toDateString(), 'slot' => '9 am – 12 pm',
+        ];
+        $this->post($url, $booking + ['pin' => '700002'])->assertSessionHasErrors('pin');
+        $this->post($url, $booking + ['pin' => '700003'])->assertSessionHasErrors('pin');
+        $this->post($url, $booking + ['pin' => '700001'])->assertRedirect('/confirmation');
+        $this->assertDatabaseCount('bookings', 1);
     }
 }

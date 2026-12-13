@@ -4,12 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\Service;
+use App\Models\ServiceArea;
+use App\Services\BookingService;
 use App\Services\OwnerNotification;
-use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class BookingController extends Controller
 {
@@ -29,7 +30,7 @@ class BookingController extends Controller
         return view('book', ['service' => $service, 'slots' => self::SLOTS, 'remaining' => $this->remainingSlots(), 'token' => (string) Str::uuid()]);
     }
 
-    public function store(Request $request, OwnerNotification $notifications, Service $service)
+    public function store(Request $request, OwnerNotification $notifications, Service $service, BookingService $bookings)
     {
         $data = $request->validate([
             'name' => 'required|string|max:100', 'mobile' => ['required', 'regex:/^[6-9][0-9]{9}$/D'],
@@ -37,22 +38,11 @@ class BookingController extends Controller
             'date' => 'required|date_format:Y-m-d|after_or_equal:today', 'slot' => ['required', Rule::in($request->input('date') === today()->toDateString() ? $this->remainingSlots() : self::SLOTS)],
             'instructions' => 'nullable|string|max:1000', 'token' => 'required|uuid',
         ], ['slot.in' => 'Please select a future time slot.']);
-        try {
-            $booking = DB::transaction(function () use ($service, $data) {
-                $current = Service::whereKey($service->id)->whereActive(true)->lockForUpdate()->firstOrFail();
-                $current->category()->whereActive(true)->lockForUpdate()->firstOrFail();
-                if (Booking::whereToken($data['token'])->exists()) {
-                    abort(409, 'Request already received.');
-                }
-
-                return $current->bookings()->create($data + ['service_name' => $current->name, 'price' => $current->amount(), 'starting_from' => $current->starting_from, 'reference' => 'RG-'.strtoupper(Str::random(12))]);
-            }, attempts: 3);
-        } catch (UniqueConstraintViolationException $exception) {
-            if (Booking::whereToken($data['token'])->exists()) {
-                abort(409, 'Request already received.');
-            }
-            throw $exception;
+        if (ServiceArea::exists() && ! ServiceArea::wherePin($data['pin'])->whereActive(true)->exists()) {
+            throw ValidationException::withMessages(['pin' => 'This PIN code is outside our current service area.']);
         }
+
+        $booking = $bookings->create($service, $data);
         $notifications->send('booking', $booking->reference);
         $notifications->confirm($booking->email, 'booking', $booking->reference);
         $request->session()->put('booking_id', $booking->id);

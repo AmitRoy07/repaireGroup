@@ -32,6 +32,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         Gate::define('access-admin', fn (User $user): bool => (bool) $user->is_admin);
+        Gate::define('manage-administration', fn (User $user): bool => $user->is_admin && ($user->admin_role ?? 'owner') === 'owner');
         View::composer(['contact', 'components.layout'], function ($view) {
             $view->with('business', Setting::first() ?? new Setting(['business_name' => 'Repair Group']));
         });

@@ -13,9 +13,8 @@ Route::view('/about', 'about');
 Route::view('/privacy-policy', 'legal', ['page' => 'privacy_policy'])->name('privacy-policy');
 Route::view('/terms-and-conditions', 'legal', ['page' => 'terms_and_conditions'])->name('terms-and-conditions');
 Route::get('/commercial', [SiteController::class, 'commercial']);
-foreach (['amc', 'contact'] as $type) {
-    Route::view('/'.$type, $type);
-}
+Route::get('/amc', [SiteController::class, 'amc']);
+Route::view('/contact', 'contact');
 Route::post('/enquiries/{type}', EnquiryController::class)->whereIn('type', ['amc', 'commercial', 'contact'])->middleware('throttle:5,1');
 Route::get('/book/{service}', [BookingController::class, 'create']);
 Route::post('/book/{service}', [BookingController::class, 'store'])->middleware('throttle:8,1');

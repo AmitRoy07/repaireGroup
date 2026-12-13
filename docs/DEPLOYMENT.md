@@ -13,3 +13,15 @@ Set MAIL_NOTIFICATION_ADDRESS to the owner's inbox. Admin Settings can override 
 Add the confirmed phone and WhatsApp number, including country code, in Admin Settings. Set GOOGLE_MAPS_PLACE to the confirmed public address, GOOGLE_ANALYTICS_ID to the GA4 measurement ID, and GOOGLE_SITE_VERIFICATION to the Search Console HTML-tag token. Verify ownership and submit /sitemap.xml in Search Console. The demo remains excluded from indexing.
 
 Automated WhatsApp requires a WhatsApp Business sender and approved templates. SMS and mobile OTP require a provider and sender configuration. Payment requires an approved merchant account and webhook setup.
+
+## Admin operations
+
+Use Bookings to filter by technician, customer, category, visit date or status. The status history shows changes made after the upgrade and records the status found during migration for older bookings. The CSV export follows the current booking filters and excludes contact details. The owner can create and revoke staff access in Admin users. Existing admin accounts retain owner access. Use the private repair:admin command for additional owners.
+
+A service-area list starts unrestricted. Adding any service-area record enables PIN checking. Bookings are then accepted only for active PIN codes. Publish only client-approved AMC plans.
+
+## Scheduled PostgreSQL and media backups
+
+Configure a dedicated PostgreSQL backup connection with TLS and read access. Use a dedicated AWS IAM identity with read access to the media bucket and permission to write only to the backup prefix. Block public access to the backup bucket and set its retention policy. In GitHub Actions secrets set BACKUP_DATABASE_URL, BACKUP_AWS_ACCESS_KEY_ID and BACKUP_AWS_SECRET_ACCESS_KEY. In Actions variables set BACKUP_AWS_REGION, BACKUP_MEDIA_BUCKET and BACKUP_BUCKET. Set REPAIR_BACKUPS_ENABLED=true after both buckets exist. The workflow targets AWS S3 for both buckets.
+
+Run Repair Group backup manually and verify the encrypted archive appears in the private bucket. Download it to a protected environment and restore the dump with pg_restore into a disposable PostgreSQL database. Restore the media directory to a separate test bucket and verify a booking and an image before relying on scheduled backups. GitHub Actions then runs nightly at 20:30 UTC. Failed executions appear in Actions. Render startup logs show migration and runtime failures.

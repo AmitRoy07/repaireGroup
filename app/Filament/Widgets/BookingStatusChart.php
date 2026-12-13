@@ -27,7 +27,7 @@ class BookingStatusChart extends ChartWidget
 
     protected function getData(): array
     {
-        $labels = ['Pending' => 'Pending', 'Confirmed' => 'Confirmed', 'Completed' => 'Completed', 'Cancelled' => 'Cancelled'];
+        $labels = ['Pending' => 'Pending', 'Confirmed' => 'Confirmed', 'In progress' => 'In progress', 'Completed' => 'Completed', 'Cancelled' => 'Cancelled'];
         $counts = Booking::selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
 
         return [
@@ -35,7 +35,7 @@ class BookingStatusChart extends ChartWidget
             'datasets' => [[
                 'label' => 'Bookings',
                 'data' => array_map(fn ($key) => (int) ($counts[$key] ?? 0), array_keys($labels)),
-                'backgroundColor' => ['#b45309', '#2563eb', '#0f766e', '#be123c'],
+                'backgroundColor' => ['#b45309', '#2563eb', '#6d28d9', '#0f766e', '#be123c'],
             ]],
         ];
     }

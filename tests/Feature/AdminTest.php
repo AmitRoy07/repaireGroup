@@ -11,6 +11,7 @@ use App\Filament\Resources\Pages\ManageServices;
 use App\Filament\Resources\Pages\ManageSettings;
 use App\Filament\Resources\Pages\ManageTechnicians;
 use App\Filament\Resources\Pages\ManageTestimonials;
+use App\Filament\Resources\Pages\ManageUsers;
 use App\Filament\Resources\SettingResource;
 use App\Filament\Widgets\RecentBookings;
 use App\Filament\Widgets\RecentEnquiries;
@@ -176,6 +177,47 @@ class AdminTest extends TestCase
             ->callTableAction('edit', $booking, ['technician_id' => null])
             ->assertHasNoTableActionErrors();
         $this->assertNull($booking->fresh()->technician_id);
+    }
+
+    public function test_customer_records_status_audit_and_owner_only_reporting(): void
+    {
+        $this->owner();
+        $owner = auth()->user();
+        $service = Service::firstOrFail();
+        $this->post('/book/'.$service->id, [
+            'token' => (string) Str::uuid(), 'name' => 'Repeat customer', 'mobile' => '9000000000',
+            'address' => 'Example address', 'pin' => '700001', 'date' => today()->addDay()->toDateString(),
+            'slot' => '9 am – 12 pm',
+        ])->assertRedirect('/confirmation');
+
+        $booking = Booking::sole();
+        $this->assertSame('Repeat customer', $booking->customer->name);
+        $this->assertSame('Pending', $booking->statusHistory()->sole()->to_status);
+        Livewire::test(ManageBookings::class)->callTableAction('edit', $booking, ['status' => 'In progress'])
+            ->assertHasNoTableActionErrors();
+        $this->assertDatabaseHas('booking_status_histories', [
+            'booking_id' => $booking->id, 'user_id' => $owner->id, 'from_status' => 'Pending', 'to_status' => 'In progress',
+        ]);
+        $this->get('/admin/customers')->assertOk()->assertSee('Repeat customer');
+        $this->get('/admin/users')->assertOk();
+        Livewire::test(ManageBookings::class)->callAction('exportBookings')->assertFileDownloaded('booking-report.csv');
+
+        Livewire::test(ManageUsers::class)
+            ->callAction('create', data: [
+                'name' => 'Operations staff', 'email' => 'staff@example.test',
+                'password' => 'local-test-password', 'is_admin' => true,
+            ])->assertHasNoActionErrors();
+        $staff = User::whereEmail('staff@example.test')->firstOrFail();
+        $this->assertSame('staff', $staff->admin_role);
+        $this->flushSession()->actingAs($staff)->get('/admin/bookings')->assertOk();
+        $this->get('/admin/users')->assertForbidden();
+        $this->get('/admin/settings')->assertForbidden();
+        Livewire::test(ManageBookings::class)->assertActionHidden('exportBookings');
+
+        $this->flushSession()->actingAs($owner);
+        Livewire::test(ManageUsers::class)->callTableAction('edit', $staff, ['is_admin' => false])
+            ->assertHasNoTableActionErrors();
+        $this->assertFalse($staff->fresh()->is_admin);
     }
 
     public function test_updates(): void

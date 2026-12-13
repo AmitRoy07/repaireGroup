@@ -2,11 +2,15 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\BookingStatus;
 use App\Filament\BusinessResource;
 use App\Models\Appliance;
 use App\Models\Booking;
 use App\Models\Category;
 use App\Models\Technician;
+use App\Services\BookingService;
+use Filament\Actions\Action;
+use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -47,7 +51,7 @@ class BookingResource extends BusinessResource
             Textarea::make('address')->disabled()->dehydrated(false),
             Textarea::make('instructions')->disabled()->dehydrated(false),
             Toggle::make('starting_from')->disabled()->dehydrated(false),
-            Select::make('status')->options(['Pending' => 'Pending', 'Confirmed' => 'Confirmed', 'Completed' => 'Completed', 'Cancelled' => 'Cancelled'])->required(),
+            Select::make('status')->options(BookingStatus::options())->required(),
             Select::make('appliance_id')
                 ->label('Customer appliance')
                 ->relationship('appliance', 'name', fn (Builder $query, Booking $record): Builder => $query->where('mobile', $record->mobile))
@@ -74,7 +78,15 @@ class BookingResource extends BusinessResource
 
     public static function table(Table $table): Table
     {
-        return static::basicTable($table)->columns([
+        return static::basicTable($table)->recordActions([
+            Action::make('statusHistory')->label('Status history')
+                ->modalContent(fn (Booking $record) => view('admin.booking-history', [
+                    'history' => $record->statusHistory()->with('user')->latest()->limit(100)->get(),
+                ]))
+                ->modalSubmitAction(false),
+            EditAction::make()->slideOver()
+                ->using(fn (Booking $record, array $data): Booking => app(BookingService::class)->update($record, $data, auth()->user())),
+        ])->columns([
             TextColumn::make('reference')->sortable()->searchable()->wrap(),
             TextColumn::make('mobile')->sortable()->searchable()->wrap(),
             TextColumn::make('service_name')->sortable()->searchable()->wrap(),
@@ -84,7 +96,9 @@ class BookingResource extends BusinessResource
             TextColumn::make('status')->sortable()->badge()->color(fn (string $state) => match ($state) {
                 'New','Pending' => 'warning','Confirmed','Contacted' => 'info','Completed' => 'success',default => 'gray'
             })->wrap(),
-        ])->defaultSort('id', 'desc')->filters([SelectFilter::make('status')->options(['Pending' => 'Pending', 'Confirmed' => 'Confirmed', 'Completed' => 'Completed', 'Cancelled' => 'Cancelled']),
+        ])->defaultSort('id', 'desc')->filters([SelectFilter::make('status')->options(BookingStatus::options()),
+            SelectFilter::make('customer')->relationship('customer', 'name')->searchable(['name', 'mobile']),
+            SelectFilter::make('technician')->relationship('technician', 'name')->searchable(),
             SelectFilter::make('appliance')->relationship('appliance', 'name')
                 ->getOptionLabelFromRecordUsing(fn (Appliance $record): string => $record->displayName().' · '.$record->mobile)
                 ->searchable(['name', 'mobile', 'model_number', 'serial_number']),

@@ -52,3 +52,10 @@
 - [x] Owner and optional customer email, call and WhatsApp links, and configurable Maps, Analytics and Search Console.
 - [ ] Verify Brevo delivery and set live contact details and Google values.
 - [ ] Set up automated WhatsApp, SMS, OTP and payments after provider onboarding.
+
+## Admin architecture
+- [x] Customer records, booking status history and audited status edits.
+- [x] Owner/staff access and filtered, owner-only booking CSV.
+- [x] Service area PIN management and published AMC plans.
+- [x] Render startup caches and scheduled backup workflow.
+- [ ] Provision private backup and media buckets, configure the workflow and verify a restore.
