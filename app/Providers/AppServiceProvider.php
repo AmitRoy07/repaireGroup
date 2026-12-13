@@ -6,6 +6,7 @@ use App\Models\Setting;
 use App\Models\User;
 use App\Services\SiteContent;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -26,6 +27,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (config('app.url') && str_starts_with(config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
+
         Gate::define('access-admin', fn (User $user): bool => (bool) $user->is_admin);
         View::composer(['contact', 'components.layout'], function ($view) {
             $view->with('business', Setting::first() ?? new Setting(['business_name' => 'Repair Group']));

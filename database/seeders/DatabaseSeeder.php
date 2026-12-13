@@ -10,9 +10,13 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        if (! app()->environment(['local', 'testing'])) {
+        if (! app()->environment(['local', 'testing', 'demo'])) {
             return;
         }
+        if (app()->environment('demo') && Category::exists()) {
+            return;
+        }
+
         foreach ([
             'ac' => ['Air conditioner', 'Split & window AC', ['AC General Service' => 499, 'AC Cooling Problem' => 299, 'AC Gas Charging' => 2499, 'AC Installation' => 1499, 'AC Uninstallation' => 799]],
             'refrigerator' => ['Refrigerator', 'Fridges & deep freezers'],

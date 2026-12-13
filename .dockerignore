@@ -20,3 +20,4 @@ public/hot
 public/css/filament
 public/fonts/filament
 public/js/filament
+!render-start.sh

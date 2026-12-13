@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: repair-group
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile.vercel
+    dockerCommand: /bin/sh /app/render-start.sh
+    healthCheckPath: /up
+    envVars:
+      - key: APP_ENV
+        value: demo
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_NAME
+        value: Repair Group
+      - key: REPAIR_SECRET
+        generateValue: true
+      - key: DB_URL
+        sync: false
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_SSLMODE
+        value: require
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: MAIL_MAILER
+        value: array
