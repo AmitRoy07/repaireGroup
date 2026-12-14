@@ -7,7 +7,7 @@
             <h1>{{ $banner->title }}</h1><p>{{ $banner->description }}</p>
             <a class="btn" href="{{ preg_match('~^/[a-zA-Z0-9/#_-]*$~D',$banner->cta_link ?? '') && !str_starts_with($banner->cta_link,'//') ? $banner->cta_link : '/services' }}">{{ $banner->cta_label ?: site_copy('home', 'banner_default_action') }} →</a>
             @else
-            <h1>{{ site_copy('home', 'hero_title') }}<br>{{ site_copy('home', 'hero_second_line') }} <em>{{ site_copy('home', 'hero_highlight') }}</em></h1>
+            <h1>{{ site_copy('home', 'hero_title') }} <br>{{ site_copy('home', 'hero_second_line') }} <em>{{ site_copy('home', 'hero_highlight') }}</em></h1>
             <p>{{ site_copy('home', 'hero_description') }}</p>
             <div class="hero-actions">
                 <a class="btn" href="#services">{{ site_copy('home', 'find_a_service') }}</a>

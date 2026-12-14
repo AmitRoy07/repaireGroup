@@ -77,3 +77,8 @@
 - [x] Pass all 26 Laravel tests, including admin updates, uploads and settings, and public copy and SEO rendering.
 - [x] Complete a booking and submit AMC, commercial and contact enquiries in Edge with an isolated database. Verify the delayed booking indicator, confirmation reference, and missing-page behavior.
 - [x] Capture representative public and signed-in admin screens at 390, 768, and 1440 px. Inspect homepage, booking, dashboard, and settings captures. Correct the header CTA wrapping and verify one line with no document overflow at 360, 375, 390, 480, and 768 px.
+
+## Public copy and mobile action review
+
+- [x] Clarify default demo and contact copy, correct homepage heading spacing, and remove the duplicate footer booking arrow.
+- [x] Check 12 routes in Edge at 390 px, including both sticky action hover states. Build and all 26 Laravel tests passed.

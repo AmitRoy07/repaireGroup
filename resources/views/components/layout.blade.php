@@ -65,7 +65,7 @@
         <div class="footer-brand">
             <a class="footer-brand__name" href="/">{{ $business->business_name }}</a>
             <p>{{ $business->areas ?? 'Kolkata and surrounding areas' }}</p>
-            <a class="footer-book" href="/services">{{ site_copy('shared', 'book_a_service') }} <span aria-hidden="true">→</span></a>
+            <a class="footer-book" href="/services">{{ site_copy('shared', 'book_a_service') }}</a>
         </div>
         <nav class="footer-links" aria-label="{{ site_copy('shared', 'services') }}">
             <h2>{{ site_copy('shared', 'services') }}</h2>

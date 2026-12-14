@@ -168,9 +168,25 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
 .footer-links a:hover, .footer-bottom a:hover { color: white; }
 .footer-bottom { border-color: #ffffff2b; }
 .mobile-actions { background: var(--paper); border-top: 1px solid var(--edge); box-shadow: 0 -5px 20px #32281b12; }
-.mobile-actions a { border-radius: 999px; background: var(--brand); }
+.mobile-actions a {
+    border-radius: 999px;
+    background: var(--brand);
+    transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
 .mobile-actions a:last-child { background: var(--teal); }
 .mobile-actions a:is(:hover, :focus-visible) { color: white; }
+.mobile-actions a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+@media (hover: hover) {
+    .mobile-actions a:hover {
+        background-color: #792500;
+        box-shadow: 0 4px 10px #32281b33;
+    }
+    .mobile-actions a:last-child:hover { background-color: #005650; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .mobile-actions a:hover { transform: translateY(-2px); }
+}
 .load-notice { border-color: var(--edge); border-radius: 999px; color: var(--ink); }
 .load-spinner { border-color: #ecd8ca; border-top-color: var(--brand); }
 
