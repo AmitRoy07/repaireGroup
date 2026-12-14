@@ -1,20 +1,20 @@
 // Repair Group design system from the approved Stitch direction.
 :root {
     color-scheme: light;
-    --ink: #20262b;
-    --navy: #20262b;
-    --blue: #0051af;
-    --red: #9b2f00;
-    --brand: #9b2f00;
-    --brand-hover: #7c2600;
-    --teal: #006a63;
-    --paper: #fbf9f6;
-    --surface: #fffefa;
-    --surface-muted: #f3eee7;
-    --edge: #e4ddd3;
-    --edge-strong: #d1c6b9;
+    --ink: #10253c;
+    --navy: #10253c;
+    --blue: #124797;
+    --red: #bb1422;
+    --brand: #bb1422;
+    --brand-hover: #94101b;
+    --teal: #124797;
+    --paper: #f3f6fb;
+    --surface: #ffffff;
+    --surface-muted: #eaf0f8;
+    --edge: #dce5f1;
+    --edge-strong: #b8c7da;
     --gutter: clamp(20px, 4.1vw, 72px);
-    --section-space: clamp(64px, 8vw, 104px);
+    --section-space: clamp(32px, 5vw, 64px);
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
@@ -29,7 +29,7 @@ small { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .
 small:before { background: var(--brand); }
 a { color: inherit; text-underline-offset: .2em; }
 a:hover { color: var(--brand); }
-:focus-visible { outline: 3px solid #0051af; outline-offset: 4px; }
+:focus-visible { outline: 3px solid #124797; outline-offset: 4px; }
 
 .strip { background: var(--surface-muted); color: #4d5559; padding-block: 8px; }
 .strip a { color: var(--brand); }
@@ -63,17 +63,17 @@ button:not(.btn) { color: var(--ink); }
 .catalogue-heading h2 { margin-top: 12px; }
 .catalogue-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .catalogue-grid .appliance { min-height: 200px; padding: 24px; border-color: var(--edge); border-radius: 20px; background: var(--surface); }
-.catalogue-grid .appliance:hover, .pathway:hover { border-color: #c88868; box-shadow: 0 14px 32px #5d32120d; }
-.catalogue-grid .appliance :is(img, svg) { width: 56px; height: 56px; padding: 7px; border-radius: 16px; background: #f5ece3; color: var(--brand); }
+.catalogue-grid .appliance:hover, .pathway:hover { border-color: #7196ce; box-shadow: 0 14px 32px #5d32120d; }
+.catalogue-grid .appliance :is(img, svg) { width: 56px; height: 56px; padding: 7px; border-radius: 16px; background: #eaf0f8; color: var(--brand); }
 .catalogue-grid .appliance strong { color: var(--ink); font-family: 'Radio Canada Big', sans-serif; font-size: 20px; }
 .catalogue-grid .appliance p { margin: 5px 0 0; color: #62676a; font-size: 14px; line-height: 1.5; }
 .catalogue-grid .catalogue-arrow { color: var(--brand); }
 .catalogue-grid .catalogue-help { background: var(--surface-muted); }
 .search input { border-radius: 999px; background: var(--surface); }
-.trust-band { background: #f3eee7; }
+.trust-band { background: #eaf0f8; }
 .trust-band__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding-block: 30px; }
 .trust-point { display: flex; align-items: flex-start; gap: 13px; }
-.trust-point > span { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: #fffefa; color: var(--teal); }
+.trust-point > span { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: #ffffff; color: var(--teal); }
 .trust-point svg { width: 20px; height: 20px; }
 .trust-point h3 { margin: 2px 0 5px; font-size: 19px; }
 .trust-point p { margin: 0; font-size: 13px; line-height: 1.55; }
@@ -101,9 +101,9 @@ button:not(.btn) { color: var(--ink); }
 .site-hero p { max-width: 530px; color: #535a60; font-size: clamp(16px, 1.6vw, 19px); }
 .hero-actions { margin-block: 24px; }
 .hero-actions a:not(.btn) { color: var(--teal); }
-.hero-media { border: 1px solid var(--edge); border-radius: 28px; background: #efe5d9; box-shadow: 0 20px 50px #2e241412; }
+.hero-media { border: 1px solid var(--edge); border-radius: 28px; background: #eaf0f8; box-shadow: 0 20px 50px #2e241412; }
 .site-hero .hero-media img { min-height: 320px; max-height: 550px; aspect-ratio: 1.08; object-position: center; }
-.hero-media::after { height: 24%; background: linear-gradient(transparent, #20262b35); }
+.hero-media::after { height: 24%; background: linear-gradient(transparent, #10253c35); }
 .hero-motion { color: #fff1e7; }
 
 .area-check { max-width: 540px; margin-top: 28px; padding: 16px; border: 1px solid var(--edge); border-radius: 18px; background: var(--surface); box-shadow: 0 12px 35px #32281b0a; }
@@ -113,7 +113,7 @@ button:not(.btn) { color: var(--ink); }
 .area-check__controls .btn { min-height: 46px; padding-inline: 16px; white-space: nowrap; }
 .area-check__result { display: none; margin: 10px 2px 0; font-size: 13px; line-height: 1.45; }
 .area-check__result:not(:empty) { display: block; }
-.area-check__result[data-state='success'] { color: #006a63; }
+.area-check__result[data-state='success'] { color: #124797; }
 .area-check__result[data-state='error'] { color: #a12e1a; }
 .area-check__result[data-state='neutral'] { color: #535a60; }
 
@@ -148,10 +148,10 @@ button:not(.btn) { color: var(--ink); }
 .service > div:last-child > span { font-family: 'Fira Code', monospace; }
 .service b { color: var(--brand); }
 .booking { gap: 22px; }
-.booking aside { border: 1px solid var(--edge); border-radius: 22px; background: #f3eee7; }
+.booking aside { border: 1px solid var(--edge); border-radius: 22px; background: #eaf0f8; }
 .booking form { border-radius: 22px; }
-input, textarea, select { border-color: var(--edge-strong); border-radius: 12px; background: #fffefa; }
-input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 3px solid #0051af24; }
+input, textarea, select { border-color: var(--edge-strong); border-radius: 12px; background: #ffffff; }
+input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 3px solid #12479724; }
 .slots span { border-color: var(--edge-strong); border-radius: 999px; }
 .slots input:checked + span { border-color: var(--teal); background: var(--teal); }
 .outcome { border-color: var(--edge); border-radius: 24px; background: var(--surface); box-shadow: 0 12px 38px #32281b0a; }
@@ -179,10 +179,10 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
 
 @media (hover: hover) {
     .mobile-actions a:hover {
-        background-color: #792500;
+        background-color: #94101b;
         box-shadow: 0 4px 10px #32281b33;
     }
-    .mobile-actions a:last-child:hover { background-color: #005650; }
+    .mobile-actions a:last-child:hover { background-color: #0c3575; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .mobile-actions a:hover { transform: translateY(-2px); }
@@ -226,4 +226,38 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+/* Shared presentation for the four Stitch screens. */
+.strip { background: #092540; color: white; }
+.strip a { color: white; }
+.sticky-site-header, .site-header { background: white; }
+.site-hero, .page-banner { background: var(--blue); color: white; }
+.site-hero h1, .site-hero h1 em, .site-hero small, .site-hero > .wrap > div > p,
+.hero-actions a:not(.btn), .page-banner h1, .page-banner p, .page-banner a { color: white; }
+.site-hero h1 { font-size: clamp(36px, 5.2vw, 65px); line-height: 1.08; }
+.site-hero .hero-media img { aspect-ratio: 1.55; min-height: 0; }
+.hero-motion, .hero-media::after { display: none; }
+.hero-media, .btn, .catalogue-grid .appliance, .booking form, .booking aside { border-radius: 10px; }
+.page-banner { padding-block: clamp(26px, 5vw, 54px); }
+.page-banner__inner { display: grid; align-items: center; gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(0, .65fr); }
+.page-banner h1 { margin: 10px 0; font-size: clamp(32px, 5vw, 54px); }
+.page-banner__media { display: grid; place-items: center; overflow: hidden; background: white; min-height: 120px; border-radius: 10px; color: var(--blue); }
+.page-banner__media img { width: 100%; max-height: 205px; object-fit: cover; }
+.page-banner__media svg { width: 100px; height: 100px; }
+.service-results .service { background: white; border-radius: 10px; }
+.site-footer { background: #092540; }
+@media (min-width: 1000px) {
+    #services:not(.category-selection) .catalogue-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .category-selection .catalogue-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    .page-banner__inner { grid-template-columns: minmax(0, 1fr); }
+    .page-banner__media img { max-height: 160px; }
+}.service-results { display: grid; gap: 20px; align-items: start; }
+.service-results__aside { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--edge); border-radius: 10px; background: white; }
+.service-results__aside img { width: 100%; height: auto; border-radius: 8px; }
+.service-results__list { min-width: 0; }
+@media (min-width: 820px) {
+    .service-results { grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr); }
 }

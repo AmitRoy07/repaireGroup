@@ -55,7 +55,8 @@ class UserResource extends BusinessResource
         return static::basicTable($table)->columns([
             TextColumn::make('name')->searchable(),
             TextColumn::make('email')->searchable(),
-            TextColumn::make('admin_role')->badge(),
+            TextColumn::make('admin_role')->label('Role')->badge()
+                ->formatStateUsing(fn (string $state): string => $state === 'owner' ? 'Super Admin' : 'Employee'),
             IconColumn::make('is_admin')->boolean(),
         ])->recordActions([
             EditAction::make()->slideOver()->using(function (User $record, array $data): User {

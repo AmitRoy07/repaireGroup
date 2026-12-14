@@ -35,3 +35,9 @@ Production canonicals and sitemap URLs use APP_URL. Set it to the final HTTPS or
 This editor covers the copy in the existing public templates. Page layouts, navigation destinations other than banner links, booking rules, framework validation messages and assets managed by the application remain in code.
 
 Homepage service price tabs and the catalogue are generated from active Categories and Services. Change a price in Services; the public page and booking form both read the server-side service price. Manage the homepage PIN checker through Service Areas. An empty or inactive service-area list is shown as unconfigured or unavailable, not as guaranteed coverage. The homepage expectation cards are editable under Site Pages → Home.
+
+## Super Admin and Employee accounts
+
+Super Admin manages accounts, site content, pricing, settings and exports. Employee can view and update existing bookings, enquiries, customers and appliance records. The database keeps the existing owner and staff role values.
+
+For a local preview, copy the example credentials file to database/seeders/local-admin.php and enter a different email and private password for each role. Run php artisan db:seed --class=LocalAdminSeeder against the local database. The credentials file is ignored by Git. On the live site, provision the Super Admin through the deployment's private access path, then create the Employee under Admin users. Use the private password values at setup if the two environments need matching logins.

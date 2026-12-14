@@ -10,19 +10,11 @@
             <h1>{{ site_copy('home', 'hero_title') }} <br>{{ site_copy('home', 'hero_second_line') }} <em>{{ site_copy('home', 'hero_highlight') }}</em></h1>
             <p>{{ site_copy('home', 'hero_description') }}</p>
             <div class="hero-actions">
-                <a class="btn" href="#services">{{ site_copy('home', 'find_a_service') }}</a>
+                <a class="btn" href="/services">{{ site_copy('home', 'find_a_service') }}</a>
                 <a href="#process">{{ site_copy('home', 'how_it_works') }}</a>
             </div>
             @endif
-            <form class="area-check" action="{{ route('service-areas.check') }}" method="post" data-area-check data-pending="Checking your service area…">
-                @csrf
-                <label for="home-pin">{{ site_copy('home', 'check_service_in_your_area') }}</label>
-                <div class="area-check__controls">
-                    <input id="home-pin" name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[1-9][0-9]{5}" placeholder="{{ site_copy('home', 'enter_six_digit_pin') }}" required>
-                    <button class="btn" type="submit" data-checking-label="{{ site_copy('home', 'checking_availability') }}">{{ site_copy('home', 'check_availability') }}</button>
-                </div>
-                <p class="area-check__result" data-area-result role="status" aria-live="polite" data-state="{{ session('area_check_status', $errors->has('pin') ? 'error' : '') }}">{{ session('area_check_message', $errors->first('pin')) }}</p>
-            </form>
+
         </div>
         <div class="hero-media">
         <img src="{{ $banner?->image ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($banner->image) : '/service.webp' }}" width="1536" height="1024" fetchpriority="high" alt="{{ $banner?->image ? $banner->title : site_copy('home', 'hero_image_description') }}">
@@ -119,6 +111,15 @@
     <a href="/reviews">{{ site_copy('home', 'all_reviews') }}</a>
 </section>
 @endif
+<section class="wrap blockspace" aria-label="{{ site_copy('home', 'check_service_in_your_area') }}"><form class="area-check" action="{{ route('service-areas.check') }}" method="post" data-area-check data-pending="Checking your service area…">
+                @csrf
+                <label for="home-pin">{{ site_copy('home', 'check_service_in_your_area') }}</label>
+                <div class="area-check__controls">
+                    <input id="home-pin" name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[1-9][0-9]{5}" placeholder="{{ site_copy('home', 'enter_six_digit_pin') }}" required>
+                    <button class="btn" type="submit" data-checking-label="{{ site_copy('home', 'checking_availability') }}">{{ site_copy('home', 'check_availability') }}</button>
+                </div>
+                <p class="area-check__result" data-area-result role="status" aria-live="polite" data-state="{{ session('area_check_status', $errors->has('pin') ? 'error' : '') }}">{{ session('area_check_message', $errors->first('pin')) }}</p>
+            </form></section>
 <section class="coverage">
     <div class="wrap coverage__inner">
         <div><h2>{{ site_copy('home', 'check_your_service_area') }}</h2><p>{{ site_copy('home', 'share_your_pin_code_copy_19') }}</p></div>

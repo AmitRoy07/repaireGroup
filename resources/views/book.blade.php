@@ -1,7 +1,12 @@
 <x-layout :title="site_copy('book', 'browser_title')">
+<x-page-banner :title="site_copy('book', 'request_a_visit')">
+    <x-slot:breadcrumb>
+        <a href="/services/{{ $service->category->slug }}">{{ site_copy('book', 'change_service') }}</a>
+    </x-slot:breadcrumb>
+    <p>{{ site_copy('book', 'booking_note') }}</p>
+    <x-slot:media><x-appliance-icon :slug="$service->category->slug"/></x-slot:media>
+</x-page-banner>
 <section class="wrap blockspace">
-    <a href="/services/{{ $service->category->slug }}">{{ site_copy('book', 'change_service') }}</a>
-    <h1 class="page-title">{{ site_copy('book', 'request_a_visit') }}</h1>
     <div class="booking">
         <aside class="card">
             <small>{{ site_copy('book', 'your_service') }}</small>

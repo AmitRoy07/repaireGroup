@@ -1,7 +1,12 @@
 <?php
 
 return [
-    'name' => 'Local Administrator',
+    'name' => 'Local Super Admin',
     'email' => 'admin@example.test',
-    'password' => 'Amit@1234',
+    'password' => '',
+    'employee' => [
+        'name' => 'Local Employee',
+        'email' => 'employee@example.test',
+        'password' => '',
+    ],
 ];

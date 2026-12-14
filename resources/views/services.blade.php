@@ -1,18 +1,29 @@
 <x-layout :title="$category->name">
-<section class="wrap blockspace">
-    <div role="navigation" aria-label="{{ site_copy('services', 'breadcrumb') }}"><a href="/">{{ site_copy('services', 'home') }}</a> / <a href="/services">{{ site_copy('services', 'all_services') }}</a> / {{ $category->name }}</div>
-    <div class="service-heading">
-    <div>
-    <h1 class="page-title">{{ $category->name }}</h1>
-    <p>{{ $category->summary }} @unless(app()->isProduction())· {{ site_copy('services', 'sample_prices') }}  @endunless</p>
+<x-page-banner :title="$category->name">
+    <x-slot:breadcrumb>
+        <nav aria-label="{{ site_copy('services', 'breadcrumb') }}">
+            <a href="/">{{ site_copy('services', 'home') }}</a> / <a href="/services">{{ site_copy('services', 'all_services') }}</a>
+        </nav>
+    </x-slot:breadcrumb>
+    <p>{{ $category->summary }}</p>
     @if($category->description)<p>{{ $category->description }}</p>@endif
-    </div>
-    @if($category->banner || $category->image)
-    <img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($category->banner ?: $category->image) }}" alt="{{ $category->name }}">
-    @else
-    <x-appliance-icon :slug="$category->slug" />
-    @endif
-    </div>
+    <x-slot:media>
+        @if($category->banner || $category->image)
+            <img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($category->banner ?: $category->image) }}" alt="">
+        @else
+            <x-appliance-icon :slug="$category->slug"/>
+        @endif
+    </x-slot:media>
+</x-page-banner>
+<section class="wrap blockspace service-results">
+    <aside class="service-results__aside">
+        <img src="/service.webp" alt="" loading="lazy" width="480" height="320">
+        @foreach($questions as $faq)
+            <details><summary>{{ $faq->question }}</summary><p>{{ $faq->answer }}</p></details>
+        @endforeach
+        <a href="/contact">{{ site_copy('services', 'ask_about_this_service') }}</a>
+    </aside>
+    <div class="service-results__list">
     @forelse($services as $s)
         <article class="card service flex flex-wrap items-center justify-between gap-4 mb-4">
             <div>@if($s->image)<img loading="lazy" src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($s->image) }}" width="80" height="80" alt="">@endif<strong>{{ $s->name }}</strong>{{ $s->description ?? $s->summary }}
@@ -30,9 +41,6 @@
         </article>
     @empty <p>{{ site_copy('services', 'no_services_available') }}</p>
     @endforelse
-    @foreach($questions as $faq)
-        <details><summary>{{ $faq->question }}</summary><p>{{ $faq->answer }}</p></details>
-    @endforeach
-    <a href="/contact">{{ site_copy('services', 'ask_about_this_service') }}</a>
+    </div>
 </section>
 </x-layout>

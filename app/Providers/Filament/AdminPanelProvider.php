@@ -27,7 +27,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()->brandName('Repair Group')->font('Plus Jakarta Sans')->darkMode(false)->profile(isSimple: false)->databaseTransactions()
             ->colors([
-                'primary' => Color::hex('#9B2F00'),
+                'primary' => Color::hex('#124797'),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
