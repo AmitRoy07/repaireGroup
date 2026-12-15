@@ -357,3 +357,51 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
 @media (max-width: 560px) {
     .page-banner__media img.appliance-photo--fallback { height: 145px; }
 }
+
+.booking-service-photo {
+    margin-top: 14px;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    background: var(--surface-muted);
+}
+.booking-service-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.8;
+    object-fit: cover;
+}
+.booking-service-photo img.appliance-photo--fallback {
+    object-fit: contain;
+}
+.service-results__aside h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+.service-inclusions {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+}
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.site-hero .hero-actions a:not(.btn) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #ffffffa6;
+    border-radius: 8px;
+    color: white;
+    font-weight: 700;
+}
+.site-hero .hero-actions a:not(.btn):hover {
+    background: #ffffff20;
+}

@@ -5,7 +5,14 @@
             <small>{{ site_copy('home', 'appliance_services_in_kolkata') }}</small>
             @if($banner)
             <h1>{{ $banner->title }}</h1><p>{{ $banner->description }}</p>
-            <a class="btn" href="{{ preg_match('~^/[a-zA-Z0-9/#_-]*$~D',$banner->cta_link ?? '') && !str_starts_with($banner->cta_link,'//') ? $banner->cta_link : '/services' }}">{{ $banner->cta_label ?: site_copy('home', 'banner_default_action') }} →</a>
+            <div class="hero-actions">
+                <a class="btn" href="{{ preg_match('~^/[a-zA-Z0-9/#_-]*$~D',$banner->cta_link ?? '') && !str_starts_with($banner->cta_link,'//') ? $banner->cta_link : '/services' }}">{{ $banner->cta_label ?: site_copy('home', 'banner_default_action') }} →</a>
+                @if($business->phone)
+                    <a href="tel:{{ preg_replace('/[^+0-9]/', '', $business->phone) }}">{{ site_copy('shared', 'call_now') }}</a>
+                @else
+                    <a href="/contact">{{ site_copy('shared', 'contact_us') }}</a>
+                @endif
+            </div>
             @else
             <h1>{{ site_copy('home', 'hero_title') }} <br>{{ site_copy('home', 'hero_second_line') }} <em>{{ site_copy('home', 'hero_highlight') }}</em></h1>
             <p>{{ site_copy('home', 'hero_description') }}</p>

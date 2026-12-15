@@ -12,7 +12,10 @@
     <div class="booking">
         <aside class="card">
             <small>{{ site_copy('book', 'your_service') }}</small>
-            <x-service-identity :service="$service" :category="$service->category"/>
+            <div class="booking-service-photo">
+                <x-appliance-photo :slug="$service->category->slug" :image="$service->image ?: $service->category->image" :width="480" :height="260"/>
+            </div>
+            <x-service-identity :service="$service" :category="$service->category" :show-image="false"/>
             <p class="selected-service-price">{{ $service->starting_from ? site_copy('shared', 'from') : '' }} ₹{{ $service->amount() }}</p>
             @if($service->inclusions)
                 <h3>{{ site_copy('services', 'included') }}</h3>

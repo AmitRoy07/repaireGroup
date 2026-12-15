@@ -14,6 +14,17 @@
 <section class="wrap blockspace service-results">
     <aside class="service-results__aside">
         <img src="/service.webp" alt="" loading="lazy" width="480" height="320">
+        @php($inclusions = $services->pluck('inclusions')->filter()->unique())
+        @if($inclusions->isNotEmpty())
+            <div>
+                <h2>{{ site_copy('services', 'included') }}</h2>
+                <ul class="service-inclusions">
+                    @foreach($inclusions as $inclusion)
+                        <li>{{ $inclusion }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
         <a href="/contact">{{ site_copy('services', 'ask_about_this_service') }}</a>
     </aside>
     <div class="service-results__list">
