@@ -1,24 +1,37 @@
 <x-layout>
 <x-cms-layout page="home">
 <x-slot:hero>
-<section class="hero site-hero">
-    <div class="wrap site-hero__grid">
-        <div>
-            <small>{{ site_copy('home', 'appliance_services_in_kolkata') }}</small>
-            <h1>{{ site_copy('home', 'hero_heading') }}</h1>
-            <p>{{ site_copy('home', 'hero_description') }}</p>
-            <div class="hero-actions">
+<section class="home-hero site-hero" aria-labelledby="home-hero-title">
+    <div class="home-hero__grid">
+        <div class="home-hero__content">
+            <small class="home-hero__eyebrow">{{ site_copy('home', 'appliance_services_in_kolkata') }}</small>
+            <h1 class="home-hero__title" id="home-hero-title">{{ site_copy('home', 'hero_heading') }}</h1>
+            <p class="home-hero__description">{{ site_copy('home', 'hero_description') }}</p>
+            <div class="home-hero__actions">
                 <a class="btn" href="{{ app(\App\Services\SiteContent::class)->localLink(site_copy('home', 'hero_button_link')) ?? '/services' }}">{{ site_copy('home', 'hero_button_label') }}</a>
                 @if($business->phone)
-                    <a href="tel:{{ preg_replace('/[^+0-9]/', '', $business->phone) }}">{{ site_copy('shared', 'call_now') }}</a>
+                    <a class="home-hero__secondary" href="tel:{{ preg_replace('/[^+0-9]/', '', $business->phone) }}"><x-site-icon name="phone"/> {{ site_copy('shared', 'call_now') }}</a>
                 @else
-                    <a href="/contact">{{ site_copy('shared', 'contact_us') }}</a>
+                    <a class="home-hero__secondary" href="/contact">{{ site_copy('shared', 'contact_us') }}</a>
                 @endif
             </div>
+            <svg class="home-hero__curve" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="#80b9eb" d="M0 0H86C-18 140 145 255 43 400H0Z"/>
+                <path fill="#0d47a1" d="M0 0H72C-32 140 131 255 29 400H0Z"/>
+            </svg>
         </div>
-        <div class="hero-media">
+        <div class="home-hero__visual">
         @php($defaultHeroImage = app(\App\Services\SiteContent::class)->pageImage('home'))
-        <img @class(['hero-media__default' => ! $defaultHeroImage]) src="{{ $defaultHeroImage ?? asset('appliance-photos/home-compact.jpg') }}" width="1456" height="600" fetchpriority="high" alt="{{ site_copy('home', 'hero_image_description') }}">
+        <picture>
+            @unless($defaultHeroImage)
+                <source media="(max-width: 760px)" srcset="{{ asset('appliance-photos/home-compact.jpg') }}">
+            @endunless
+            <img src="{{ $defaultHeroImage ?? asset('appliance-photos/home-lineup.jpg') }}" width="1536" height="1024" fetchpriority="high" alt="{{ site_copy('home', 'hero_image_description') }}">
+        </picture>
+        <svg class="home-hero__mobile-curve" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#80b9eb" d="M0 0H600V15C400 53 200 5 0 29Z"/>
+            <path fill="#0d47a1" d="M0 0H600V6C400 44 200 -4 0 20Z"/>
+        </svg>
         </div>
     </div>
 </section>
