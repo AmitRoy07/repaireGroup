@@ -1,3 +1,7 @@
+import $ from 'jquery';
+import 'slick-carousel';
+import 'slick-carousel/slick/slick.css';
+
 const stickyHeader = document.querySelector('[data-sticky-header]');
 const headerTop = document.querySelector('[data-header-top]');
 
@@ -57,29 +61,26 @@ document.querySelectorAll('[data-service-slider]').forEach(slider => {
     const previous = slider.querySelector('[data-slider-prev]');
     const next = slider.querySelector('[data-slider-next]');
 
-    function updateControls() {
-        const end = track.scrollWidth - track.clientWidth;
-        controls.hidden = end <= 1;
-        previous.disabled = track.scrollLeft <= 1;
-        next.disabled = track.scrollLeft >= end - 1;
-    }
+    if (!track.querySelector('.appliance')) return;
 
-    function move(direction) {
-        const card = track.querySelector('.appliance');
-        if (!card) return;
-        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        track.scrollBy({
-            left: direction * (card.getBoundingClientRect().width + gap),
-            behavior: reducedMotion ? 'instant' : 'smooth',
-        });
-    }
-
-    previous.addEventListener('click', () => move(-1));
-    next.addEventListener('click', () => move(1));
-    track.addEventListener('scroll', updateControls, { passive: true });
-    new ResizeObserver(updateControls).observe(track);
-    updateControls();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const carousel = $(track);
+    carousel.on('init reInit breakpoint', (_event, slick) => {
+        controls.hidden = slick.slideCount <= slick.options.slidesToShow;
+    });
+    carousel.slick({
+        slidesToShow: 5,
+        slidesToScroll: 1,
+        infinite: false,
+        prevArrow: $(previous),
+        nextArrow: $(next),
+        speed: reducedMotion ? 0 : 350,
+        responsive: [
+            { breakpoint: 1100, settings: { slidesToShow: 4 } },
+            { breakpoint: 1000, settings: { slidesToShow: 3 } },
+            { breakpoint: 600, settings: { slidesToShow: 2 } },
+        ],
+    });
 });
 
 const visit = document.querySelector('#visit');

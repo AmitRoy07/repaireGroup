@@ -85,6 +85,13 @@
 
 ## Stitch blue and red refresh
 
+
 - Reuse one page banner for the category, service and booking screens and retain the existing booking submission flow.
 - Align the homepage, shared navigation, footer and admin colors to the new design.
 - Restrict Employee access to operational records and include both roles in the private local seed configuration.
+
+## Homepage service slider and trust section
+
+- [x] Center appliance labels and use responsive Slick Carousel with keyboard and swipe navigation.
+- [x] Add admin management for homepage trust cards, including icons, order and publication status.
+- [x] Display the first published customer review by position, with an optional photo and star rating managed in Customer Reviews.

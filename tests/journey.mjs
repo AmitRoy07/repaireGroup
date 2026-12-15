@@ -7,10 +7,13 @@ try {
     page.setDefaultTimeout(5000);
     await page.goto('http://127.0.0.1:8000');
     const slider = page.locator('#home-service-track');
+    await page.waitForSelector('#home-service-track.slick-initialized');
+    assert.equal(await slider.locator('.appliance__details').first().evaluate(el => getComputedStyle(el).textAlign), 'center');
     await page.getByRole('button', {name:'Next services'}).click();
-    await page.waitForFunction(() => document.querySelector('#home-service-track').scrollLeft > 5);
+    await page.waitForSelector('#home-service-track .slick-current[data-slick-index="1"]');
+    await page.waitForFunction(() => !document.querySelector('#home-service-track').slick.animating);
     await page.getByRole('button', {name:'Previous services'}).click();
-    await page.waitForFunction(() => document.querySelector('#home-service-track').scrollLeft < 2);
+    await page.waitForSelector('#home-service-track .slick-current[data-slick-index="0"]');
     assert.equal(await slider.locator('.appliance').count(), 6);
     const toggle = page.getByRole('button',{name:'Menu'});
     await toggle.press('Enter');

@@ -7,6 +7,7 @@ use App\Models\Banner;
 use App\Models\Category;
 use App\Models\Setting;
 use App\Models\Testimonial;
+use App\Models\TrustPoint;
 use App\Services\SiteContent;
 
 class SiteController extends Controller
@@ -39,7 +40,8 @@ class SiteController extends Controller
             'business' => Setting::first() ?? new Setting(['business_name' => 'Repair Group']),
             'categories' => $this->categories(),
             'banner' => Banner::whereActive(true)->orderBy('position')->first(),
-            'reviews' => Testimonial::whereActive(true)->orderBy('position')->limit(3)->get(),
+            'reviews' => Testimonial::whereActive(true)->orderBy('position')->orderBy('id')->limit(1)->get(),
+            'trustPoints' => TrustPoint::whereActive(true)->orderBy('position')->orderBy('id')->get(),
         ]);
     }
 

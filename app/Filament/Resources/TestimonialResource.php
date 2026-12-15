@@ -17,6 +17,8 @@ class TestimonialResource extends BusinessResource
 
     protected static ?int $navigationSort = 6;
 
+    protected static ?string $navigationLabel = 'Customer Reviews';
+
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chat-bubble-left-right';
 
     public static function form(Schema $schema): Schema
@@ -24,7 +26,7 @@ class TestimonialResource extends BusinessResource
         return $schema->components([
             TextInput::make('name')->maxLength(255)->required(),
             Textarea::make('review')->columnSpanFull()->maxLength(8000)->required(),
-            static::image(),
+            static::image()->helperText('Optional customer photo.'),
             TextInput::make('rating')->integer()->minValue(1)->maxValue(5),
             ...static::publication(),
         ])->columns(2);

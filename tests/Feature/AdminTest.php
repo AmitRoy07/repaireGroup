@@ -10,6 +10,7 @@ use App\Filament\Resources\Pages\ManageServices;
 use App\Filament\Resources\Pages\ManageSettings;
 use App\Filament\Resources\Pages\ManageTechnicians;
 use App\Filament\Resources\Pages\ManageTestimonials;
+use App\Filament\Resources\Pages\ManageTrustPoints;
 use App\Filament\Resources\Pages\ManageUsers;
 use App\Filament\Resources\SettingResource;
 use App\Filament\Widgets\RecentBookings;
@@ -71,7 +72,7 @@ class AdminTest extends TestCase
         $this->get('/admin')->assertRedirect('/admin/login');
         $this->actingAs(User::factory()->create())->get('/admin/bookings')->assertForbidden();
         $this->owner();
-        foreach (['', '/categories', '/services', '/bookings', '/enquiries', '/banners', '/testimonials', '/settings', '/profile'] as $path) {
+        foreach (['', '/categories', '/services', '/bookings', '/enquiries', '/banners', '/testimonials', '/trust-points', '/settings', '/profile'] as $path) {
             $this->get('/admin'.$path)->assertOk();
         }
         $this->get('/admin/faqs')->assertNotFound();
@@ -85,6 +86,7 @@ class AdminTest extends TestCase
             [ManageServices::class, 'services', ['name' => 'Example', 'slug' => 'example', 'summary' => 'Description', 'category_id' => Category::first()->id, 'price' => 120, 'offer_price' => 80]],
             [ManageBanners::class, 'banners', ['title' => 'Banner title', 'description' => 'Description', 'cta_link' => '/services']],
             [ManageTestimonials::class, 'testimonials', ['name' => 'Test only', 'review' => 'Demo review', 'rating' => 4]],
+            [ManageTrustPoints::class, 'trust_points', ['title' => 'Test benefit', 'icon' => 'shield']],
             [ManageSettings::class, 'settings', ['business_name' => 'Demo Company', 'phone' => '9000000000']],
         ] as [$page,$table,$data]) {
             Livewire::test($page)->callAction('create', $data)->assertHasNoActionErrors();

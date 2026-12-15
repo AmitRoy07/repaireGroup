@@ -10,6 +10,7 @@ use App\Models\Service;
 use App\Models\ServiceArea;
 use App\Models\Setting;
 use App\Models\Testimonial;
+use App\Models\TrustPoint;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -18,6 +19,17 @@ use Tests\TestCase;
 class BusinessTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_homepage_uses_published_trust_points_and_first_review(): void
+    {
+        TrustPoint::create(['title' => 'Published benefit', 'icon' => 'shield', 'active' => true]);
+        TrustPoint::create(['title' => 'Hidden benefit', 'icon' => 'clock', 'active' => false]);
+        Testimonial::create(['name' => 'First reviewer', 'review' => 'First review', 'active' => true, 'position' => 1]);
+        Testimonial::create(['name' => 'Later reviewer', 'review' => 'Later review', 'active' => true, 'position' => 2]);
+
+        $this->get('/')->assertOk()->assertSee('Published benefit')->assertDontSee('Hidden benefit')
+            ->assertSee('First review')->assertDontSee('Later review');
+    }
 
     public function test_admin_authorization_requires_explicit_grant(): void
     {

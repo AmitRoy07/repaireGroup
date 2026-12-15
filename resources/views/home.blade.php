@@ -50,18 +50,12 @@
 <div class="wrap home-confidence home-confidence--with-reviews">
 <section aria-labelledby="trust-title">
     <h2 id="trust-title">{{ site_copy('home', 'why_choose') }}</h2>
+    <p class="sr-only">{{ site_copy('home', 'details_before_a_request_copy') }}</p>
     <div class="trust-band__grid">
-        @foreach([
-            ['shield', 'service_details', 'details_before_a_request_copy'],
-            ['tools', 'starting_prices', null],
-            ['clock', 'preferred_times', 'choose_a_preferred_time_copy'],
-            ['building', 'home_office', null],
-            ['award', 'team_confirmation', 'confirmation_by_the_team_copy'],
-        ] as [$icon, $title, $description])
+        @foreach($trustPoints as $point)
         <article class="trust-point">
-            <x-home-symbol :name="$icon"/>
-            <h3>{{ site_copy('home', $title) }}</h3>
-            @if($description)<p class="sr-only">{{ site_copy('home', $description) }}</p>@endif
+            <x-home-symbol :name="$point->icon"/>
+            <h3>{{ $point->title }}</h3>
         </article>
         @endforeach
     </div>
@@ -73,6 +67,8 @@
     <a class="home-review-card" href="/reviews">
         @if($review->image)
             <img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($review->image) }}" alt="" loading="lazy" width="52" height="52">
+        @else
+            <span class="review-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($review->name, 0, 1)) }}</span>
         @endif
         <div>
             <strong>{{ $review->name }}</strong>
