@@ -22,7 +22,7 @@ return [
         'explore_services' => 'Explore services →',
     ],
     'home' => [
-        'hero_image_description' => 'Technician removing the filter from a wall-mounted AC',
+        'hero_image_description' => 'Refrigerator, washing machine, microwave, and split air conditioner',
         'banner_default_action' => 'Find a service',
         'seo_default_title' => 'Appliance repair in Kolkata',
         'seo_default_description' => 'Browse appliance services in Kolkata, check starting prices and request a home or office visit.',

@@ -5,11 +5,7 @@
     </x-slot:breadcrumb>
     <p>{{ site_copy('book', 'booking_note') }}</p>
     <x-slot:media>
-        @if($image = $service->image ?: $service->category->image)
-            <img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($image) }}" alt="">
-        @else
-            <x-appliance-icon :slug="$service->category->slug"/>
-        @endif
+        <x-appliance-photo :slug="$service->category->slug" :image="$service->image ?: $service->category->image" loading="eager"/>
     </x-slot:media>
 </x-page-banner>
 <section class="wrap blockspace">

@@ -344,3 +344,16 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
 @media (min-width: 1024px) {
     .home-confidence--with-reviews { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 }
+
+.home-services .catalogue-heading { justify-content: center; text-align: center; }
+.home-services .catalogue-grid .appliance img { width: 100%; max-width: 112px; height: 84px; border-radius: 8px; }
+.catalogue-grid .appliance img.appliance-photo--fallback { padding: 0; }
+.page-banner__media:empty, .service-identity__media:empty { display: none; }
+.page-banner__inner:not(:has(.page-banner__media img)),
+.service-identity:not(:has(img)),
+.category-selection .appliance--select:not(:has(img)) { grid-template-columns: minmax(0, 1fr); }
+.page-banner__media img.appliance-photo--fallback { object-fit: contain; height: 205px; }
+.service-identity__media img.appliance-photo--fallback { padding: 0; border-radius: inherit; }
+@media (max-width: 560px) {
+    .page-banner__media img.appliance-photo--fallback { height: 145px; }
+}

@@ -8,11 +8,7 @@
     <p>{{ $category->summary }}</p>
     @if($category->description)<p>{{ $category->description }}</p>@endif
     <x-slot:media>
-        @if($category->banner || $category->image)
-            <img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($category->banner ?: $category->image) }}" alt="">
-        @else
-            <x-appliance-icon :slug="$category->slug"/>
-        @endif
+        <x-appliance-photo :slug="$category->slug" :image="$category->banner ?: $category->image" loading="eager"/>
     </x-slot:media>
 </x-page-banner>
 <section class="wrap blockspace service-results">
