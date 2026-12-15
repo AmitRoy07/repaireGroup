@@ -69,7 +69,9 @@ document.querySelectorAll('[data-service-slider]').forEach(slider => {
         controls.hidden = slick.slideCount <= slick.options.slidesToShow;
     });
     carousel.slick({
-        slidesToShow: 5,
+        slidesToShow: Number(slider.dataset.desktop) || 5,
+        autoplay: slider.dataset.autoplay === '1' && !reducedMotion,
+        autoplaySpeed: (Number(slider.dataset.interval) || 5) * 1000,
         slidesToScroll: 1,
         infinite: false,
         prevArrow: $(previous),

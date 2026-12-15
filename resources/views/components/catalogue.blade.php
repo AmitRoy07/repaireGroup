@@ -13,7 +13,11 @@
         data-singular="{{ site_copy('shared', 'search_match_singular') }}"
         data-plural="{{ site_copy('shared', 'search_match_plural') }}"></div>
     @if($slider)
-    <div class="service-slider" data-service-slider>
+    @php($sliderSettings = app(\App\Services\SiteContent::class)->pages()->get('home')?->copy ?? [])
+    <div class="service-slider" data-service-slider
+        data-autoplay="{{ ! empty($sliderSettings['slider_autoplay']) ? '1' : '0' }}"
+        data-interval="{{ max(3, min(30, (int) ($sliderSettings['slider_speed'] ?? 5))) }}"
+        data-desktop="{{ max(1, min(6, (int) ($sliderSettings['slider_desktop'] ?? 5))) }}">
     @endif
     <div @class(['catalogue-grid', 'service-slider__track' => $slider]) @if($slider) id="home-service-track" @endif>
         @forelse($categories as $c)

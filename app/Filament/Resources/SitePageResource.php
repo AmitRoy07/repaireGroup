@@ -61,6 +61,15 @@ class SitePageResource extends BusinessResource
                     ['ac', 'refrigerator', 'washing-machine', 'microwave', 'geyser', 'tv', 'office-ac', 'other'],
                 ))->columns(2)->columnSpanFull()->collapsed(),
             ] : []),
+            ...($group === 'home' ? [
+                Section::make('Service slider')->schema([
+                    Toggle::make('copy.slider_autoplay')->label('Autoplay'),
+                    TextInput::make('copy.slider_speed')->label('Time between slides (seconds)')
+                        ->numeric()->minValue(3)->maxValue(30)->default(5),
+                    TextInput::make('copy.slider_desktop')->label('Cards on desktop')
+                        ->integer()->minValue(1)->maxValue(6)->default(5),
+                ])->columns(3)->columnSpanFull(),
+            ] : []),
             ...($layout ? [
                 static::layoutField('copy.layout', 'Page layout', $layout, $group),
                 ...array_map(
