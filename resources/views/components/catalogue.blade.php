@@ -24,7 +24,7 @@
         <a @class(['card appliance', 'appliance--select' => $selection]) href="/services/{{ $c->slug }}" @if($selection) data-search="{{ $c->slug }} {{ $c->services->pluck('name')->join(' ') }}" @endif>
             @if($slider)<div class="service-tile-content">@endif
             <span class="catalogue-arrow" aria-hidden="true">↗</span>
-            <x-appliance-photo :slug="$c->slug" :image="$c->image" :width="150" :height="150"/>
+            <x-appliance-photo :slug="$c->slug" :image="$c->image" :width="150" :height="150" :sizes="$slider ? '(max-width: 599px) 144px, 96px' : null"/>
             <div class="appliance__details">
                 <strong>{{ $c->name }}</strong>
                 @if($selection)
