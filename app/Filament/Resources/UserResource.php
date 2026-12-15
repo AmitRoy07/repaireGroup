@@ -6,7 +6,7 @@ use App\Filament\BusinessResource;
 use App\Models\User;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\Checkbox;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -46,7 +46,9 @@ class UserResource extends BusinessResource
             TextInput::make('email')->email()->required()->maxLength(255)->unique(ignoreRecord: true),
             TextInput::make('password')->password()->required(fn (string $operation): bool => $operation === 'create')->minLength(14)->maxLength(72)
                 ->dehydrated(fn (?string $state): bool => filled($state)),
-            Toggle::make('is_admin')->label('Admin access enabled')->default(true),
+            Checkbox::make('is_admin')->label('Allow employee admin access')
+                ->helperText('Check to allow sign-in to the employee dashboard. Uncheck to revoke access.')
+                ->default(false),
         ]);
     }
 
@@ -57,7 +59,7 @@ class UserResource extends BusinessResource
             TextColumn::make('email')->searchable(),
             TextColumn::make('admin_role')->label('Role')->badge()
                 ->formatStateUsing(fn (string $state): string => $state === 'owner' ? 'Super Admin' : 'Employee'),
-            IconColumn::make('is_admin')->boolean(),
+            IconColumn::make('is_admin')->label('Access granted')->boolean(),
         ])->recordActions([
             EditAction::make()->slideOver()->using(function (User $record, array $data): User {
                 abort_unless(static::canEdit($record), 403);

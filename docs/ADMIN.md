@@ -20,7 +20,7 @@ The Render health endpoint returned HTTP 200. Opening /admin while signed out re
 | Super Admin | All admin modules, including content, pricing, settings, user accounts and booking exports |
 | Employee | View and edit existing bookings, enquiries, customers and appliance records |
 
-To add an Employee as Super Admin, open **Admin users → Create**, enter their name, unique email and password, and leave **Admin access enabled** on. Passwords must be at least 14 characters. To revoke access, edit the Employee and turn that switch off. The admin user form manages Employee accounts. Provision additional Super Admin accounts through the private `php artisan repair:admin` workflow. Keep credentials in a private password manager.
+To add an Employee as Super Admin, open **Admin users → Create**, enter their name, unique email and password, and check **Allow employee admin access**. The checkbox starts unchecked. Passwords must be at least 14 characters. To revoke access, edit the Employee and uncheck it. The admin user form manages Employee accounts. Provision additional Super Admin accounts through the private `php artisan repair:admin` workflow. Keep credentials in a private password manager.
 
 ## Handle customer requests
 

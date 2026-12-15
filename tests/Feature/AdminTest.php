@@ -219,6 +219,12 @@ class AdminTest extends TestCase
         Livewire::test(ManageUsers::class)->callTableAction('edit', $staff, ['is_admin' => false])
             ->assertHasNoTableActionErrors();
         $this->assertFalse($staff->fresh()->is_admin);
+        $this->flushSession()->actingAs($staff->fresh())->get('/admin/bookings')->assertForbidden();
+        $this->flushSession()->actingAs($owner);
+        Livewire::test(ManageUsers::class)->callTableAction('edit', $staff, ['is_admin' => true])
+            ->assertHasNoTableActionErrors();
+        $this->assertTrue($staff->fresh()->is_admin);
+        $this->flushSession()->actingAs($staff->fresh())->get('/admin/bookings')->assertOk();
     }
 
     public function test_updates(): void
