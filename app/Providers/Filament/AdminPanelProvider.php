@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -25,7 +26,9 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()->brandName('Repair Group')->font('Plus Jakarta Sans')->darkMode(false)->profile(isSimple: false)->databaseTransactions()
+            ->login()->brandName('Repair Group')->font('Plus Jakarta Sans')
+            ->darkMode()->themeSwitcher()->defaultThemeMode(ThemeMode::System)
+            ->profile(isSimple: false)->databaseTransactions()
             ->colors([
                 'primary' => Color::hex('#124797'),
             ])

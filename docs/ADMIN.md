@@ -11,6 +11,8 @@ Repair Group accepts appliance service bookings and contact, maintenance and com
 
 Sign in with your assigned email and password. Open **Profile** to change your password. For account setup, see [Deployment](DEPLOYMENT.md). The menu reflects your role and the version deployed in that environment.
 
+Use the admin user menu's theme switcher to select **Light**, **Dark**, or **System**. System follows your device appearance by default.
+
 ### Live verification
 
 The Render health endpoint returned HTTP 200. Opening /admin while signed out redirected to /admin/login, which displayed the sign-in form. The public Services page also returned HTTP 200 and still serves an older header than the checkout. Treat the feature list below as a guide to the checked-out source. Sign-in with either live role, deployed menus and live email delivery still need authenticated verification.

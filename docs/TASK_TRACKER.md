@@ -7,6 +7,7 @@
 - [ ] Windows Application Control prevents loading intl on the development machine, including a verified PHP 8.4 build. Composer confirmed Filament 5 requires it. The local install skipped this requirement. Use an approved runtime with intl before production.
 
 ## 02 · Foundation · High priority · Implemented
+- [x] Enabled light, dark and system appearance selection in the admin panel.
 - [x] All nine core tables, sample catalogue, Eloquent relationships, Livewire 4, tested admin authorization gate, Blade and Vite build.
 - [x] Installed Filament 5, connected the gate, verified real sign-in and checked denial for non-admins.
 
