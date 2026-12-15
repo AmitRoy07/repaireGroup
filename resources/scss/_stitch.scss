@@ -261,3 +261,57 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
 @media (min-width: 820px) {
     .service-results { grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr); }
 }
+
+.category-selection .appliance--select {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    min-height: 118px;
+    padding: 16px;
+}
+.category-selection .appliance--select :is(img, svg) {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    margin: 0;
+    border-radius: 8px;
+}
+.appliance--select .catalogue-arrow { display: none; }
+.category-selection .appliance--select[hidden] { display: none; }
+.appliance--select .appliance__select {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: var(--blue);
+    color: white;
+    font-size: 12px;
+    font-weight: 750;
+}
+@media (max-width: 560px) {
+    .category-selection .catalogue-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Homepage service tiles and shortcuts use the compact Stitch arrangement. */
+.home-services { padding-bottom: 18px; }
+.home-services .catalogue-heading { margin-bottom: 18px; }
+.home-services .catalogue-heading h2 { margin-top: 0; }
+.home-services .catalogue-grid .appliance {
+    min-height: 136px;
+    padding: 14px;
+    text-align: center;
+}
+.home-services .catalogue-grid .appliance :is(img, svg) {
+    margin-inline: auto;
+    object-fit: contain;
+}
+.home-services .catalogue-grid .appliance strong { font-size: 16px; }
+.home-services .catalogue-grid .appliance p { font-size: 12px; }
+.service-pathways { margin-bottom: 24px; }
+.service-pathways .pathway {
+    min-height: 0;
+    padding: 16px 20px;
+    border-radius: 10px;
+}
+.service-pathways .pathway h2 { font-size: clamp(19px, 2.2vw, 26px); }

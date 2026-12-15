@@ -26,8 +26,12 @@
         </div>
     </div>
 </section>
-<section class="wrap blockspace" id="services">
+<section class="wrap blockspace home-services" id="services">
     <x-catalogue :categories="$categories"/>
+</section>
+<section class="wrap service-pathways grid md:grid-cols-2">
+    <a class="card pathway" href="/amc"><small>{{ site_copy('home', 'amc_camc') }}</small><h2>{{ site_copy('home', 'plan_for_regular_care') }}</h2><p>{{ site_copy('home', 'compare_annual_servicing_and_copy_9') }}</p></a>
+    <a class="card pathway" href="/commercial"><small>{{ site_copy('home', 'for_businesses') }}</small><h2>{{ site_copy('home', 'commercial_cooling') }}</h2><p>{{ site_copy('home', 'explore_office_ac_building_copy_11') }}</p></a>
 </section>
 <section class="trust-band">
     <div class="wrap trust-band__grid">
@@ -72,10 +76,7 @@
     </div>
 </section>
 @endif
-<section class="wrap service-pathways grid md:grid-cols-2">
-    <a class="card pathway" href="/amc"><small>{{ site_copy('home', 'amc_camc') }}</small><h2>{{ site_copy('home', 'plan_for_regular_care') }}</h2><p>{{ site_copy('home', 'compare_annual_servicing_and_copy_9') }}</p></a>
-    <a class="card pathway" href="/commercial"><small>{{ site_copy('home', 'for_businesses') }}</small><h2>{{ site_copy('home', 'commercial_cooling') }}</h2><p>{{ site_copy('home', 'explore_office_ac_building_copy_11') }}</p></a>
-</section>
+
 <section id="process"><div class="wrap blockspace">
     <small>{{ site_copy('home', 'how_it_works_2') }}</small><h2>{{ site_copy('home', 'request_a_visit_in_three_steps') }}</h2>
     <ol class="grid md:grid-cols-3 gap-6">

@@ -178,6 +178,7 @@ return [
         'browser_title' => 'Appliance services',
         'seo_default_description' => 'Browse appliance repairs, compare starting prices and select a service for your home or office.',
         'all_appliance_services' => 'All appliance services',
+        'select_appliance' => 'Select',
     ],
     'confirmation' => [
         'browser_title' => 'Request received',

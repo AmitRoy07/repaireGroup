@@ -1,4 +1,4 @@
-@props(['categories'])
+@props(['categories', 'selection' => false])
     <div class="catalogue-heading">
         <div><small>{{ site_copy('shared', 'our_services') }}</small><h2 class="mb-0!">{{ site_copy('shared', 'browse_repair_services') }}</h2></div>
         <label class="search" hidden><span class="sr-only">{{ site_copy('shared', 'search_appliances_and_services') }}</span>
@@ -12,11 +12,16 @@
         data-plural="{{ site_copy('shared', 'search_match_plural') }}"></div>
     <div class="catalogue-grid">
         @forelse($categories as $c)
-        <a class="card appliance" href="/services/{{ $c->slug }}" data-search="{{ $c->slug }} {{ $c->services->pluck('name')->join(' ') }}">
+        <a @class(['card appliance', 'appliance--select' => $selection]) href="/services/{{ $c->slug }}" data-search="{{ $c->slug }} {{ $c->services->pluck('name')->join(' ') }}">
             <span class="catalogue-arrow" aria-hidden="true">↗</span>
             @if($c->image)<img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($c->image) }}" alt="" loading="lazy" width="80" height="80">@else
             <x-appliance-icon :slug="$c->slug" />@endif
-            <strong>{{ $c->name }}</strong><p>{{ $c->summary }}</p>@if($c->types)<p>{{ $c->types }}</p>@endif
+            <div class="appliance__details">
+                <strong>{{ $c->name }}</strong>
+                <p>{{ $c->summary }}</p>
+                @if($c->types)<p>{{ $c->types }}</p>@endif
+                @if($selection)<span class="appliance__select">{{ site_copy('categories', 'select_appliance') }} <span aria-hidden="true">→</span></span>@endif
+            </div>
         </a>
         @empty <p>{{ site_copy('shared', 'there_are_no_services_available_right_now') }}</p>
         @endforelse

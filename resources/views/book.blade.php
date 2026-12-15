@@ -4,7 +4,13 @@
         <a href="/services/{{ $service->category->slug }}">{{ site_copy('book', 'change_service') }}</a>
     </x-slot:breadcrumb>
     <p>{{ site_copy('book', 'booking_note') }}</p>
-    <x-slot:media><x-appliance-icon :slug="$service->category->slug"/></x-slot:media>
+    <x-slot:media>
+        @if($image = $service->image ?: $service->category->image)
+            <img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($image) }}" alt="">
+        @else
+            <x-appliance-icon :slug="$service->category->slug"/>
+        @endif
+    </x-slot:media>
 </x-page-banner>
 <section class="wrap blockspace">
     <div class="booking">

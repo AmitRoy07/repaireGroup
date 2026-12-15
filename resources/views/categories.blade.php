@@ -3,6 +3,6 @@
         <x-slot:media><img src="/service.webp" alt="" width="480" height="230"></x-slot:media>
     </x-page-banner>
     <section class="wrap blockspace category-selection" id="services">
-        <x-catalogue :categories="$categories"/>
+        <x-catalogue :categories="$categories" selection/>
     </section>
 </x-layout>
