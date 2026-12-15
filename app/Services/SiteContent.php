@@ -11,6 +11,17 @@ use Illuminate\Support\Facades\Storage;
 
 class SiteContent
 {
+    public function requiredSection(string $page, ?string $group, string $type): bool
+    {
+        return in_array("$page.$group.$type", [
+            'book..booking', 'book.booking.form', 'confirmation..confirmation',
+            'services.results.prices', 'categories..catalogue',
+            'contact.contact.enquiry', 'amc.amc.enquiry', 'commercial.commercial.enquiry',
+            'owner_email..heading', 'owner_email..message', 'owner_email..reference',
+            'customer_email..heading', 'customer_email..message', 'customer_email..reference',
+        ], true);
+    }
+
     public function layoutSections(string $page, ?string $group = null): array
     {
         $copy = $this->pages()->get($page)?->copy ?? [];
@@ -24,7 +35,9 @@ class SiteContent
             if ($type === 'text' && filled($section['body'] ?? null)) {
                 $sections[] = $section;
             } elseif (isset($builtIn[$type]) && ! isset($used[$type])) {
-                $sections[] = ['type' => $type];
+                if (empty($section['hidden']) || $this->requiredSection($page, $group, $type)) {
+                    $sections[] = ['type' => $type];
+                }
                 $used[$type] = true;
             }
         }

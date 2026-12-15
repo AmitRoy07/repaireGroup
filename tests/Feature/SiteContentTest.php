@@ -16,6 +16,21 @@ class SiteContentTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_optional_sections_can_be_hidden_while_booking_form_remains(): void
+    {
+        SitePage::where('key', 'home')->firstOrFail()->update(['copy' => [
+            'layout' => [['type' => 'pathways', 'hidden' => true]],
+        ]]);
+        SitePage::where('key', 'book')->firstOrFail()->update(['copy' => [
+            'layout_groups' => ['booking' => [['type' => 'form', 'hidden' => true]]],
+        ]]);
+
+        $content = app(\App\Services\SiteContent::class);
+        $this->assertNotContains('pathways', array_column($content->layoutSections('home'), 'type'));
+        $this->assertContains('form', array_column($content->layoutSections('book', 'booking'), 'type'));
+        $this->get('/')->assertOk()->assertDontSee('class="wrap service-pathways', false);
+    }
+
     public function test_admin_reorders_builtin_sections_and_inserts_copy(): void
     {
         $this->seed();

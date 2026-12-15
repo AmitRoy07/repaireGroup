@@ -62,9 +62,9 @@ class SitePageResource extends BusinessResource
                 ))->columns(2)->columnSpanFull()->collapsed(),
             ] : []),
             ...($layout ? [
-                static::layoutField('copy.layout', 'Page layout', $layout),
+                static::layoutField('copy.layout', 'Page layout', $layout, $group),
                 ...array_map(
-                    fn (string $key) => static::layoutField('copy.layout_groups.'.$key, $layout[$key].' layout', $layoutGroups[$key]),
+                    fn (string $key) => static::layoutField('copy.layout_groups.'.$key, $layout[$key].' layout', $layoutGroups[$key], $group, $key),
                     array_keys($layoutGroups),
                 ),
             ] : []),
@@ -104,6 +104,10 @@ class SitePageResource extends BusinessResource
                         Toggle::make('copy.hide_footer_social')->label('Hide footer social links'),
                         Select::make('copy.footer_layout')->label('Footer layout')
                             ->options(['inline' => 'Inline', 'stacked' => 'Stacked'])->default('inline'),
+                        Select::make('copy.header_style')->label('Header behavior')
+                            ->options(['sticky' => 'Sticky', 'static' => 'Scroll with page'])->default('sticky'),
+                        ColorPicker::make('copy.header_background')->label('Header background')->hex()->regex('/^#[0-9a-fA-F]{6}$/D'),
+                        ColorPicker::make('copy.footer_background')->label('Footer background')->hex()->regex('/^#[0-9a-fA-F]{6}$/D'),
                     ])->columnSpanFull(),
             ] : []),
             ...($legalPage ? [
@@ -146,12 +150,15 @@ class SitePageResource extends BusinessResource
         ]);
     }
 
-    private static function layoutField(string $name, string $label, array $sections): Repeater
+    private static function layoutField(string $name, string $label, array $sections, string $page, ?string $group = null): Repeater
     {
         return Repeater::make($name)->label($label)
-            ->helperText('Drag rows to change their order. Add a Text section for extra content. Omitted built-in sections are added at the end.')
+            ->helperText('Drag rows to change their order. Add text or hide optional sections. Required sections remain visible. Omitted built-in sections are added at the end.')
             ->schema([
                 Select::make('type')->label('Section')->options($sections + ['text' => 'Text section'])->required()->live(),
+                Toggle::make('hidden')->label('Hide section')
+                    ->visible(fn (\Filament\Schemas\Components\Utilities\Get $get) =>
+                        $get('type') !== 'text' && ! app(SiteContent::class)->requiredSection($page, $group, $get('type') ?? '')),
                 TextInput::make('heading')->maxLength(200)
                     ->visible(fn (\Filament\Schemas\Components\Utilities\Get $get) => $get('type') === 'text'),
                 Textarea::make('body')->required()->maxLength(12000)

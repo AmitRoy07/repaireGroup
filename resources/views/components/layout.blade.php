@@ -12,6 +12,8 @@
     $shared = $siteContent->pages()->get('shared')?->copy ?? [];
     $bookingPath = $siteContent->localLink($shared['booking_destination'] ?? null) ?? '/services';
     $contactPath = $siteContent->localLink($shared['contact_destination'] ?? null) ?? '/contact';
+    $headerBackground = preg_match('/^#[a-f0-9]{6}$/iD', $shared['header_background'] ?? '') ? $shared['header_background'] : null;
+    $footerBackground = preg_match('/^#[a-f0-9]{6}$/iD', $shared['footer_background'] ?? '') ? $shared['footer_background'] : null;
 @endphp
 <title>{{ $meta['title'] }}</title>
 <meta name="description" content="{{ $description }}">
@@ -49,7 +51,7 @@
     <span class="load-spinner" aria-hidden="true"></span><span data-load-label></span>
 </div>
 <a class="sr-only focus:not-sr-only" href="#main">{{ site_copy('shared', 'skip_to_content') }}</a>
-<header class="sticky-site-header" data-sticky-header>
+<header @class(['sticky-site-header', 'site-header--static' => ($shared['header_style'] ?? '') === 'static']) @if($headerBackground) style="background:{{ $headerBackground }}; --paper:{{ $headerBackground }}" @endif data-sticky-header>
 <div class="site-header wrap flex items-center justify-between">
 <a class="logo" href="/">
 @if($business->logo)<img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($business->logo) }}" alt="{{ $business->business_name }}" height="44" style="max-height:44px;max-width:120px">@else
@@ -73,7 +75,7 @@
 </div>
 </header>
 <main id="main">{{ $slot }}</main>
-<footer class="site-footer">
+<footer class="site-footer" @if($footerBackground) style="background:{{ $footerBackground }}" @endif>
     <div @class(['wrap footer-compact', 'footer-compact--stacked' => ($shared['footer_layout'] ?? null) === 'stacked'])>
         <span>© {{ date('Y') }} {{ $business->business_name }} · {{ $business->areas ?? site_copy('shared', 'default_service_area') }}</span>
         <nav aria-label="Footer navigation">

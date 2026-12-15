@@ -1,4 +1,4 @@
-@props(['heading', 'reference', 'template'])
+@props(['heading', 'reference', 'template', 'kind'])
 @php
     $content = app(\App\Services\SiteContent::class);
     $appearance = $content->pages()->get($template)?->copy ?? [];
@@ -29,8 +29,10 @@
                             <p style="margin:0;"><a href="{{ route('privacy-policy') }}" style="color:#1056c7;">{{ $content->copy($template, 'privacy_label') }}</a></p>
                             @break
                         @case('text')
-                            @if(filled($section['heading'] ?? null))<h2>{{ $section['heading'] }}</h2>@endif
-                            <p style="white-space:pre-line;">{{ $section['body'] }}</p>
+                            @if(filled($section['heading'] ?? null))
+                                <h2>{{ strtr($section['heading'], [':kind' => $kind, ':reference' => $reference]) }}</h2>
+                            @endif
+                            <p style="white-space:pre-line;">{{ strtr($section['body'], [':kind' => $kind, ':reference' => $reference]) }}</p>
                             @break
                     @endswitch
                 @endforeach
