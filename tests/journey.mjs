@@ -6,6 +6,12 @@ try {
     const page = await browser.newPage({viewport:{width:360,height:800}});
     page.setDefaultTimeout(5000);
     await page.goto('http://127.0.0.1:8000');
+    const slider = page.locator('#home-service-track');
+    await page.getByRole('button', {name:'Next services'}).click();
+    await page.waitForFunction(() => document.querySelector('#home-service-track').scrollLeft > 5);
+    await page.getByRole('button', {name:'Previous services'}).click();
+    await page.waitForFunction(() => document.querySelector('#home-service-track').scrollLeft < 2);
+    assert.equal(await slider.locator('.appliance').count(), 6);
     const toggle = page.getByRole('button',{name:'Menu'});
     await toggle.press('Enter');
     assert.equal(await page.locator('#menu a:focus').count(),1);
@@ -13,8 +19,8 @@ try {
     assert.equal(await toggle.getAttribute('aria-expanded'),'false');
     assert(await toggle.evaluate(button=>button===document.activeElement));
     await toggle.click();
-    await page.getByRole('navigation').getByText('Services').click();
-    assert.equal(await page.locator('nav').isVisible(),false);
+    await page.locator('#menu').getByRole('link', {name:'Services', exact:true}).click();
+    assert.equal(await page.locator('#menu').isVisible(),false);
     const search = page.getByRole('searchbox');
     await search.fill('unknown appliance');
     assert.match(await page.locator('#results').innerText(),/No match/);
