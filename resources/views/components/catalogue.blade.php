@@ -22,6 +22,7 @@
     <div @class(['catalogue-grid', 'service-slider__track' => $slider]) @if($slider) id="home-service-track" @endif>
         @forelse($categories as $c)
         <a @class(['card appliance', 'appliance--select' => $selection]) href="/services/{{ $c->slug }}" data-search="{{ $c->slug }} {{ $c->services->pluck('name')->join(' ') }}">
+            @if($slider)<div class="service-tile-content">@endif
             <span class="catalogue-arrow" aria-hidden="true">↗</span>
             <x-appliance-photo :slug="$c->slug" :image="$c->image" :width="150" :height="150"/>
             <div class="appliance__details">
@@ -34,6 +35,7 @@
                     <span class="appliance__select">{{ site_copy('categories', 'select_appliance') }} <span aria-hidden="true">→</span></span>
                 @endif
             </div>
+            @if($slider)</div>@endif
         </a>
         @empty <p>{{ site_copy('shared', 'there_are_no_services_available_right_now') }}</p>
         @endforelse

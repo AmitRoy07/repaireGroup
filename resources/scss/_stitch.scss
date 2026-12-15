@@ -627,6 +627,20 @@ main:has(.home-services) { background: #f0f4fa; }
     text-align: center;
     line-height: 1.35;
 }
+
+.home-services .service-slider__track a.appliance {
+    display: block;
+    min-height: 0;
+    height: auto;
+    padding: 14px 12px;
+}
+.home-services .service-tile-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+.home-services .service-tile-content .appliance__details { margin: 0; }
 .pathway-icon, .header-actions .header-call, .header-actions .btn { align-items: center; }
 .pathway-icon .las, .home-confidence .trust-point .las {
     display: inline-flex;
