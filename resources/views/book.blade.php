@@ -16,9 +16,12 @@
     <div class="booking">
         <aside class="card">
             <small>{{ site_copy('book', 'your_service') }}</small>
-            <strong>{{ $service->name }}</strong>
-            <p>{{ $service->summary }}</p>
-            <strong>{{ $service->starting_from ? site_copy('shared', 'from') : '' }} ₹{{ $service->amount() }}</strong>
+            <x-service-identity :service="$service" :category="$service->category"/>
+            <p class="selected-service-price">{{ $service->starting_from ? site_copy('shared', 'from') : '' }} ₹{{ $service->amount() }}</p>
+            @if($service->inclusions)
+                <h3>{{ site_copy('services', 'included') }}</h3>
+                <p>{{ $service->inclusions }}</p>
+            @endif
             <p>@unless(app()->isProduction()){{ site_copy('book', 'sample_price') }}  @endunless {{ site_copy('book', 'no_online_payment') }} </p>
             <hr>
             <p>@if(app()->isProduction()){{ site_copy('book', 'booking_note') }} @else {{ site_copy('book', 'preview_note') }} @endif</p>

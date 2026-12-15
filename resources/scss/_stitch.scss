@@ -313,3 +313,20 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
     .site-header > .btn { padding-inline: 8px; font-size: 12px; }
     .logo__copy small { display: none; }
 }
+
+.service-identity { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 12px; }
+.service-identity__media { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 8px; background: #f1f4f9; color: #003178; }
+.service-identity__media :is(img, svg) { width: 100%; height: 100%; padding: 6px; object-fit: contain; }
+.service-identity h3 { margin: 0; font-size: 17px; letter-spacing: -.015em; }
+.service-identity p { margin: 4px 0 0; font-size: 13px; }
+.service-results__list .service-rate { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; padding: 14px 0; border: 0; border-top: 1px solid var(--edge); border-radius: 0; }
+.service-rate__description { margin: 10px 0 0; }
+.service-rate__action { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.service-rate__action > span { font-size: 14px; }
+.service-rate__action .btn { min-height: 36px; padding: 7px 12px; }
+.booking aside { background: white; }
+.booking aside .service-identity { margin: 14px 0; }
+.booking aside .selected-service-price { color: var(--brand); font-weight: 800; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+    .service-results__list .service-rate { grid-template-columns: minmax(0, 1fr); }
+}

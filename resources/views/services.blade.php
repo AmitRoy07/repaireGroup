@@ -23,13 +23,17 @@
     <div class="service-results__list">
     <h2>{{ site_copy('services', 'service_pricing') }}</h2>
     @forelse($services as $s)
-        <article class="card service flex flex-wrap items-center justify-between gap-4 mb-4">
-            <div>@if($s->image)<img loading="lazy" src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($s->image) }}" width="80" height="80" alt="">@endif<strong>{{ $s->name }}</strong>{{ $s->description ?? $s->summary }}
+        <article class="service service-rate">
+            <div>
+            <x-service-identity :service="$s" :category="$category"/>
+            @if($s->summary && $s->description && $s->summary !== $s->description)
+                <p class="service-rate__description">{{ $s->description }}</p>
+            @endif
             @foreach(['inclusions'=>site_copy('services', 'included'),'exclusions'=>site_copy('services', 'excluded'),'warranty'=>site_copy('services', 'warranty')] as $key=>$label)
                 @if($s->$key)<details><summary>{{ $label }}</summary><p>{{ $s->$key }}</p></details>@endif
             @endforeach
             </div>
-            <div class="flex items-center gap-5 flex-wrap">
+            <div class="service-rate__action">
                 <span>{{ $s->starting_from ? site_copy('shared', 'from') : '' }}
                     @if($s->offer_price !== null)<del>₹{{ $s->price }}</del>@endif
                     <b>₹{{ $s->amount() }}</b>
