@@ -562,3 +562,123 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
     .site-header .toggle { display: none; }
     .site-header > .btn { margin-left: 0; }
 }
+
+/* Homepage service and confidence sections */
+main:has(.home-services) { background: #f0f4fa; }
+.home-services { padding-block: 24px 18px; }
+.home-services .catalogue-heading h2 {
+    display: inline-block;
+    margin: 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--blue);
+    font-size: clamp(24px, 2.7vw, 36px);
+}
+.home-services .catalogue-heading { margin-bottom: 16px; }
+.home-services .service-slider__track .appliance {
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 150px;
+    padding: 12px 8px;
+    border: 1px solid #c9d5e5;
+    border-radius: 11px;
+    box-shadow: none;
+}
+.home-services .service-slider__track .appliance:hover,
+.home-services .service-slider__track .appliance:focus-visible {
+    border-color: var(--blue);
+}
+.home-services .catalogue-arrow { display: none; }
+.home-services .catalogue-grid .appliance img {
+    width: 100%;
+    max-width: 110px;
+    height: 82px;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    object-fit: contain;
+}
+.home-services .catalogue-grid .appliance strong {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+@media (min-width: 1100px) {
+    .home-services .service-slider__track { grid-auto-columns: calc((100% - 80px) / 6); }
+}
+.service-pathways { margin-bottom: 28px; }
+.service-pathways .pathway {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: white;
+    box-shadow: none;
+}
+.pathway-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    background: var(--surface-muted);
+    color: var(--blue);
+}
+.pathway-icon svg { width: 24px; height: 24px; }
+.service-pathways .pathway h2 { margin: 0 0 3px; font-size: 17px; }
+.service-pathways .pathway p { margin: 0; font-size: 13px; line-height: 1.4; }
+.pathway-arrow { color: var(--blue); font-size: 25px; }
+.home-confidence { gap: 24px; padding-bottom: 32px; }
+.home-confidence h2 { margin: 0 0 14px; font-size: clamp(19px, 2vw, 24px); }
+.home-confidence .trust-band__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+.home-confidence .trust-point {
+    place-items: center;
+    gap: 6px;
+    padding: 12px 5px;
+    text-align: center;
+    border-radius: 10px;
+}
+.home-confidence .trust-point svg { width: 25px; height: 25px; color: var(--blue); }
+.home-confidence .trust-point h3 { margin: 0; font-size: 12px; line-height: 1.35; }
+.home-review-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 80px;
+    padding: 12px 16px;
+    border: 1px solid var(--edge-strong);
+    border-radius: 12px;
+    background: white;
+}
+.home-review-card img { width: 48px; height: 48px; flex: none; border-radius: 50%; object-fit: cover; }
+.home-review-card strong { font-size: 14px; }
+.home-review-card p { margin: 3px 0 0; font-size: 13px; line-height: 1.45; }
+.review-stars { color: var(--brand); font-size: 13px; letter-spacing: 1px; }
+.site-footer { padding: 0; background: #0a2540; color: white; }
+.footer-compact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 16px;
+    font-size: 12px;
+}
+.footer-compact nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.footer-compact a { color: white; }
+.footer-compact a:hover { text-decoration: underline; }
+@media (min-width: 1024px) {
+    .home-confidence--with-reviews { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+    .home-confidence .trust-band__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .footer-compact { align-items: flex-start; flex-direction: column; }
+}
+
+.footer-compact nav { gap: 6px 10px; font-size: 11px; }
+.footer-compact nav a { font-weight: 600; }

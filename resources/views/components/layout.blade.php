@@ -70,29 +70,24 @@
 </header>
 <main id="main">{{ $slot }}</main>
 <footer class="site-footer">
-    <div class="wrap footer-grid">
-        <div class="footer-brand">
-            <a class="footer-brand__name" href="/">{{ $business->business_name }}</a>
-            <p>{{ $business->areas ?? 'Kolkata and surrounding areas' }}</p>
-            <a class="footer-book" href="/services">{{ site_copy('shared', 'book_a_service') }}</a>
-        </div>
-        <nav class="footer-links" aria-label="{{ site_copy('shared', 'services') }}">
-            <h2>{{ site_copy('shared', 'services') }}</h2>
-            <a href="/services">{{ site_copy('shared', 'all_services') }}</a><a href="/amc">{{ site_copy('shared', 'maintenance_plans') }}</a><a href="/commercial">{{ site_copy('shared', 'commercial_hvac') }}</a>
-        </nav>
-        <nav class="footer-links" aria-label="{{ site_copy('shared', 'about_us') }}">
-            <h2>{{ site_copy('shared', 'about_us') }}</h2>
-            <a href="/about">{{ site_copy('shared', 'about_us') }}</a><a href="/reviews">{{ site_copy('shared', 'customer_reviews') }}</a><a href="/contact">{{ site_copy('shared', 'contact_us') }}</a><x-contact-links :business="$business"/>
+    <div class="wrap footer-compact">
+        <span>© {{ date('Y') }} {{ $business->business_name }} · {{ $business->areas ?? site_copy('shared', 'default_service_area') }}</span>
+        <nav aria-label="Footer navigation">
+            <a href="/services">{{ site_copy('shared', 'all_services') }}</a>
+            <a href="/amc">{{ site_copy('shared', 'maintenance_plans') }}</a>
+            <a href="/commercial">{{ site_copy('shared', 'commercial_hvac') }}</a>
+            <a href="/about">{{ site_copy('shared', 'about_us') }}</a>
+            <a href="/reviews">{{ site_copy('shared', 'customer_reviews') }}</a>
+            <a href="/contact">{{ site_copy('shared', 'contact_us') }}</a>
+            <x-contact-links :business="$business"/>
+            <a href="{{ route('privacy-policy') }}">{{ site_copy('privacy_policy', 'title') }}</a>
+            <a href="{{ route('terms-and-conditions') }}">{{ site_copy('terms_and_conditions', 'title') }}</a>
         @foreach($business->social_links ?? [] as $network=>$link)
             @if(is_string($link) && str_starts_with($link,'https://') && filter_var($link,FILTER_VALIDATE_URL))
                 <a href="{{ $link }}" rel="noopener noreferrer">{{ $network }} ↗</a>
             @endif
         @endforeach
         </nav>
-    </div>
-    <div class="wrap footer-bottom">
-        <span>© {{ date('Y') }} {{ $business->business_name }}</span>
-        <nav aria-label="Legal information"><a href="{{ route('privacy-policy') }}">{{ site_copy('privacy_policy', 'title') }}</a><a href="{{ route('terms-and-conditions') }}">{{ site_copy('terms_and_conditions', 'title') }}</a></nav>
     </div>
 </footer>
 @unless(request()->is('book/*','confirmation'))

@@ -36,30 +36,57 @@
     <x-catalogue :categories="$categories->where('slug', '!=', 'office-ac')" slider/>
 </section>
 <section class="wrap service-pathways grid md:grid-cols-2">
-    <a class="card pathway" href="/amc"><small>{{ site_copy('home', 'amc_camc') }}</small><h2>{{ site_copy('home', 'plan_for_regular_care') }}</h2><p>{{ site_copy('home', 'compare_annual_servicing_and_copy_9') }}</p></a>
-    <a class="card pathway" href="/commercial"><small>{{ site_copy('home', 'for_businesses') }}</small><h2>{{ site_copy('home', 'commercial_cooling') }}</h2><p>{{ site_copy('home', 'explore_office_ac_building_copy_11') }}</p></a>
+    <a class="card pathway" href="/amc">
+        <span class="pathway-icon"><x-home-symbol name="calendar"/></span>
+        <div><h2>{{ site_copy('home', 'amc_camc') }}</h2><p>{{ site_copy('home', 'compare_annual_servicing_and_copy_9') }}</p></div>
+        <span class="pathway-arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="card pathway" href="/commercial">
+        <span class="pathway-icon"><x-home-symbol name="building"/></span>
+        <div><h2>{{ site_copy('home', 'tender_projects') }}</h2><p>{{ site_copy('home', 'explore_office_ac_building_copy_11') }}</p></div>
+        <span class="pathway-arrow" aria-hidden="true">›</span>
+    </a>
 </section>
-<div @class(['wrap home-confidence', 'home-confidence--with-reviews' => $reviews->isNotEmpty()])>
+<div class="wrap home-confidence home-confidence--with-reviews">
 <section aria-labelledby="trust-title">
     <h2 id="trust-title">{{ site_copy('home', 'why_choose') }}</h2>
     <div class="trust-band__grid">
         @foreach([
-            ['details_before_a_request', 'details_before_a_request_copy'],
-            ['choose_a_preferred_time', 'choose_a_preferred_time_copy'],
-            ['confirmation_by_the_team', 'confirmation_by_the_team_copy'],
-        ] as [$title, $description])
+            ['shield', 'service_details', 'details_before_a_request_copy'],
+            ['tools', 'starting_prices', null],
+            ['clock', 'preferred_times', 'choose_a_preferred_time_copy'],
+            ['building', 'home_office', null],
+            ['award', 'team_confirmation', 'confirmation_by_the_team_copy'],
+        ] as [$icon, $title, $description])
         <article class="trust-point">
-            <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5 9.5 17 19 7.5"/><circle cx="12" cy="12" r="9"/></svg></span>
-            <div><h3>{{ site_copy('home', $title) }}</h3><p>{{ site_copy('home', $description) }}</p></div>
+            <x-home-symbol :name="$icon"/>
+            <h3>{{ site_copy('home', $title) }}</h3>
+            @if($description)<p class="sr-only">{{ site_copy('home', $description) }}</p>@endif
         </article>
         @endforeach
     </div>
 </section>
-@if($reviews->isNotEmpty())
 <section class="home-reviews" aria-labelledby="home-review-title">
-    <h2 id="home-review-title">{{ site_copy('home', 'customer_reviews') }}</h2><x-reviews :reviews="$reviews->take(1)"/>
-    <a href="/reviews">{{ site_copy('home', 'all_reviews') }}</a>
+    <h2 id="home-review-title">{{ site_copy('home', 'customer_reviews') }}</h2>
+    @if($reviews->isNotEmpty())
+    @php($review = $reviews->first())
+    <a class="home-review-card" href="/reviews">
+        @if($review->image)
+            <img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($review->image) }}" alt="" loading="lazy" width="52" height="52">
+        @endif
+        <div>
+            <strong>{{ $review->name }}</strong>
+            @if($review->rating >= 1 && $review->rating <= 5)
+                <span class="review-stars" aria-label="{{ $review->rating }} out of 5 stars">{{ str_repeat('★', (int) $review->rating) }}</span>
+            @endif
+            <p>{{ $review->review }}</p>
+        </div>
+    </a>
+    @else
+        <div class="home-review-card">
+            <p>{{ site_copy('shared', 'no_customer_reviews_have_copy_27') }}</p>
+        </div>
+    @endif
 </section>
-@endif
 </div>
 </x-layout>

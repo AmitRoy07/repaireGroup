@@ -22,6 +22,13 @@ return [
         'explore_services' => 'Explore services →',
     ],
     'home' => [
+        'services_heading' => 'Our Services',
+        'tender_projects' => 'Tender Projects',
+        'service_details' => 'Service details',
+        'starting_prices' => 'Starting prices',
+        'preferred_times' => 'Preferred times',
+        'home_office' => 'Home & Office support',
+        'team_confirmation' => 'Team confirmation',
         'hero_image_description' => 'Refrigerator, washing machine, microwave, and split air conditioner',
         'banner_default_action' => 'Find a service',
         'seo_default_title' => 'Appliance repair in Kolkata',
