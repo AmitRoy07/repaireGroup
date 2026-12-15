@@ -33,6 +33,8 @@ class SettingResource extends BusinessResource
         return $schema->components([
             TextInput::make('business_name')->maxLength(255)->default('Repair Group')->required(),
             static::image('logo'),
+            static::image('technician_image')->label('Technician photo'),
+            TextInput::make('technician_image_alt')->label('Technician photo description')->maxLength(255),
             TextInput::make('phone')->maxLength(255)->tel()->regex('/^\+?[0-9]{8,15}$/D'),
             TextInput::make('whatsapp')->maxLength(255)->regex('/^[1-9][0-9]{7,14}$/D')->helperText('Include country code, digits only'),
             TextInput::make('email')->maxLength(255)->email(),

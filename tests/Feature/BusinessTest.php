@@ -64,6 +64,23 @@ class BusinessTest extends TestCase
         $this->assertDatabaseCount('enquiries', 3);
     }
 
+    public function test_technician_photo_is_managed_from_business_settings(): void
+    {
+        $this->seed();
+        Setting::create([
+            'business_name' => 'Repair Group',
+            'technician_image' => 'business/technician.jpg',
+            'technician_image_alt' => 'Technician servicing an air conditioner',
+        ]);
+
+        foreach (['/services', '/services/ac'] as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertSee('business/technician.jpg')
+                ->assertSee('Technician servicing an air conditioner');
+        }
+    }
+
     public function test_service_area_check_and_amc_plan_publication(): void
     {
         $this->seed();

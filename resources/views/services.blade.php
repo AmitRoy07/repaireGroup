@@ -13,7 +13,7 @@
 </x-page-banner>
 <section class="wrap blockspace service-results">
     <aside class="service-results__aside">
-        <img src="/service.webp" alt="" loading="lazy" width="480" height="320">
+        <x-technician-photo :business="$business" loading="lazy" width="480" height="320"/>
         @php($inclusions = $services->pluck('inclusions')->filter()->unique())
         @if($inclusions->isNotEmpty())
             <div>

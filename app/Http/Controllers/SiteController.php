@@ -45,7 +45,10 @@ class SiteController extends Controller
 
     public function categoriesPage()
     {
-        return view('categories', ['categories' => $this->categories()]);
+        return view('categories', [
+            'categories' => $this->categories(),
+            'business' => Setting::first() ?? new Setting,
+        ]);
     }
 
     public function service(Category $category)
@@ -53,6 +56,7 @@ class SiteController extends Controller
         abort_unless($category->active, 404);
 
         return view('services', ['category' => $category,
+            'business' => Setting::first() ?? new Setting,
             'services' => $category->services()->whereActive(true)->orderBy('position')->orderBy('id')->get(),
         ]);
     }
