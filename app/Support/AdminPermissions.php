@@ -20,6 +20,7 @@ class AdminPermissions
         'trust_points' => [Models\TrustPoint::class, 'Why Choose Us'],
         'site_pages' => [Models\SitePage::class, 'Site pages and SEO'],
         'settings' => [Models\Setting::class, 'Business settings'],
+        'redirects' => [Models\RedirectRule::class, 'URL redirects'],
     ];
 
     public static function moduleFor(string $model): ?string

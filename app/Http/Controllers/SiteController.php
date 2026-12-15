@@ -8,6 +8,7 @@ use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Models\TrustPoint;
 use App\Services\SiteContent;
+use App\Services\SearchTools;
 
 class SiteController extends Controller
 {
@@ -18,15 +19,21 @@ class SiteController extends Controller
 
     public function sitemap(SiteContent $content)
     {
-        return response()->view('sitemap', ['paths' => $content->sitemapPaths()])
+        $settings = SearchTools::settings();
+        abort_unless($settings->sitemap_enabled, 404);
+
+        $paths = array_unique(array_merge($content->sitemapPaths(), SearchTools::extraPaths($settings->extra_paths)));
+        return response()->view('sitemap', ['paths' => $paths])
             ->header('Content-Type', 'application/xml; charset=UTF-8')
             ->header('X-Robots-Tag', app()->isProduction() ? 'index, follow' : 'noindex');
     }
 
     public function robots()
     {
-        $rules = "User-agent: *\nDisallow: /admin\nDisallow: /confirmation\nDisallow: /book/\nDisallow: /enquiries/\n";
-        if (app()->isProduction()) {
+        $settings = SearchTools::settings();
+        $rules = rtrim($settings->robots_rules ?? SearchTools::DEFAULT_ROBOTS)."\n";
+        if (app()->isProduction() && $settings->sitemap_enabled && $settings->include_sitemap_in_robots
+            && ! preg_match('/^\s*Sitemap:/im', $rules)) {
             $rules .= 'Sitemap: '.rtrim(config('app.url'), '/')."/sitemap.xml\n";
         }
 

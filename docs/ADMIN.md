@@ -104,6 +104,14 @@ This is a structured CMS. Use **Page layout** to reorder built-in blocks and ins
 | Bundled illustration and fallback photos | `public/appliances.svg`, `public/appliance-photos/` and `public/service.webp` |
 | Email wrapper markup and mail transport | `app/Mail/`, `resources/views/emails/` and `resources/views/components/email-layout.blade.php` |
 
+## Search settings, redirects and appearance
+
+Open **Search engine settings** as a Super Admin to enable or disable `/sitemap.xml`, edit the rules served at `/robots.txt`, and choose whether the sitemap is listed in robots.txt. Published, indexable pages are included automatically. Add extra public paths one per line when needed. The sitemap reference is included in production only. Keep administrative and booking paths disallowed in the crawler rules.
+
+Open **URL redirects** to create a local old path and its new local path. Choose 301 for a permanent move or 302 for a temporary move. Disable a rule to stop it. External URLs, reserved application paths and redirect loops are rejected. Redirects apply to GET and HEAD requests. Employee access can be granted through the URL redirects view and manage permissions.
+
+Use the moon or sun button in the admin header to switch between dark and light themes. The selection is saved in the current browser. The profile menu also offers the system theme.
+
 ## Notifications and hosting
 
 The Laravel and Filament app runs on Render. The deployment uses PostgreSQL through its configured Neon database connection. Admin changes are saved in that environment. Local changes use a separate database.

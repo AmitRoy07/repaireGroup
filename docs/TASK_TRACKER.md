@@ -1,5 +1,7 @@
 # Repair Group milestone checklist
 
+- [x] Added admin-managed sitemap and robots.txt settings, public URL redirects and a header theme toggle.
+
 12 December 2026 · Local preview. See REQUIREMENTS.md sections 6, 20 and 24 for the public templates, phase order and acceptance criteria.
 
 ## 01 · Environment · High priority · Local exception

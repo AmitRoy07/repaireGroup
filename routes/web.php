@@ -3,10 +3,12 @@
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\SiteController;
+use App\Http\Middleware\ApplyRedirectRules;
 use App\Models\ServiceArea;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+Route::middleware(ApplyRedirectRules::class)->group(function () {
 Route::get('/', [SiteController::class, 'home']);
 Route::get('/services', [SiteController::class, 'categoriesPage']);
 Route::get('/services/{category:slug}', [SiteController::class, 'service']);
@@ -41,3 +43,5 @@ Route::post('/book/{service}', [BookingController::class, 'store'])->middleware(
 Route::get('/confirmation', [BookingController::class, 'show']);
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap']);
 Route::get('/robots.txt', [SiteController::class, 'robots']);
+Route::any('/{unmatched}', fn () => abort(404))->where('unmatched', '.*')->fallback();
+});
