@@ -680,7 +680,7 @@ main:has(.home-services) { background: #f0f4fa; }
     background: var(--surface-muted);
     color: var(--blue);
 }
-.pathway-icon svg { width: 24px; height: 24px; }
+.pathway-icon svg { width: 24px; height: 24px; margin: 0; }
 .service-pathways .pathway h2 { margin: 0 0 3px; font-size: 17px; }
 .service-pathways .pathway p { margin: 0; font-size: 13px; line-height: 1.4; }
 .pathway-arrow { color: var(--blue); font-size: 25px; }
