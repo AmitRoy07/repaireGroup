@@ -9,6 +9,11 @@ use Filament\Widgets\TableWidget;
 
 class RecentBookings extends TableWidget
 {
+    public static function canView(): bool
+    {
+        return auth()->user()?->hasModulePermission('bookings') ?? false;
+    }
+
     protected static ?int $sort = 5;
 
     protected static bool $isLazy = false;

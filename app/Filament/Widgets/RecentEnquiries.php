@@ -9,6 +9,11 @@ use Filament\Widgets\TableWidget;
 
 class RecentEnquiries extends TableWidget
 {
+    public static function canView(): bool
+    {
+        return auth()->user()?->hasModulePermission('enquiries') ?? false;
+    }
+
     protected static ?int $sort = 6;
 
     protected static bool $isLazy = false;

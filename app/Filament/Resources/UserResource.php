@@ -4,9 +4,12 @@ namespace App\Filament\Resources;
 
 use App\Filament\BusinessResource;
 use App\Models\User;
+use App\Support\AdminPermissions;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\CheckboxList;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -49,6 +52,12 @@ class UserResource extends BusinessResource
             Checkbox::make('is_admin')->label('Allow employee admin access')
                 ->helperText('Check to allow sign-in to the employee dashboard. Uncheck to revoke access.')
                 ->default(false),
+            Section::make('Employee permissions')
+                ->description('Choose the modules this employee can view or manage. Manage includes viewing. Account management remains Super Admin only.')
+                ->schema([
+                    CheckboxList::make('permissions')->hiddenLabel()->options(AdminPermissions::options())
+                        ->columns(2)->default([]),
+                ])->columnSpanFull(),
         ]);
     }
 
@@ -65,6 +74,7 @@ class UserResource extends BusinessResource
                 abort_unless(static::canEdit($record), 403);
                 $record->fill($data);
                 $record->is_admin = (bool) ($data['is_admin'] ?? false);
+                $record->permissions = AdminPermissions::sanitize($data['permissions'] ?? []);
                 $record->saveOrFail();
 
                 return $record;

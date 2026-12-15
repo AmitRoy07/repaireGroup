@@ -7,6 +7,11 @@ use Filament\Widgets\ChartWidget;
 
 class BookingStatusChart extends ChartWidget
 {
+    public static function canView(): bool
+    {
+        return auth()->user()?->hasModulePermission('bookings') ?? false;
+    }
+
     protected static ?int $sort = 3;
 
     protected ?string $heading = 'Bookings by status';

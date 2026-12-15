@@ -8,6 +8,11 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class BookingOverview extends StatsOverviewWidget
 {
+    public static function canView(): bool
+    {
+        return auth()->user()?->hasModulePermission('bookings') ?? false;
+    }
+
     protected static ?int $sort = 1;
 
     protected static bool $isLazy = false;

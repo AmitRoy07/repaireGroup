@@ -20,12 +20,12 @@ class SettingResource extends BusinessResource
 
     public static function canViewAny(): bool
     {
-        return auth()->user()?->can('manage-administration') ?? false;
+        return auth()->user()?->hasModulePermission('settings') ?? false;
     }
 
     public static function canCreate(): bool
     {
-        return static::canViewAny() && ! Setting::exists();
+        return (auth()->user()?->hasModulePermission('settings', 'manage') ?? false) && ! Setting::exists();
     }
 
     public static function form(Schema $schema): Schema

@@ -7,6 +7,11 @@ use Filament\Widgets\ChartWidget;
 
 class EnquiryTypeChart extends ChartWidget
 {
+    public static function canView(): bool
+    {
+        return auth()->user()?->hasModulePermission('enquiries') ?? false;
+    }
+
     protected static ?int $sort = 4;
 
     protected ?string $heading = 'Enquiries by type';

@@ -18,9 +18,11 @@ The Render health endpoint returned HTTP 200. Opening /admin while signed out re
 | Role | Access |
 | --- | --- |
 | Super Admin | All admin modules, including content, pricing, settings, user accounts and booking exports |
-| Employee | View and edit existing bookings, enquiries, customers and appliance records |
+| Employee | Access only the modules and actions selected by the Super Admin |
 
-To add an Employee as Super Admin, open **Admin users → Create**, enter their name, unique email and password, and check **Allow employee admin access**. The checkbox starts unchecked. Passwords must be at least 14 characters. To revoke access, edit the Employee and uncheck it. The admin user form manages Employee accounts. Provision additional Super Admin accounts through the private `php artisan repair:admin` workflow. Keep credentials in a private password manager.
+To add an Employee as Super Admin, open **Admin users → Create**, enter their name, unique email and password, and check **Allow employee admin access**. Select the required checkboxes under **Employee permissions**. **View** allows opening a module. **Manage** includes viewing and permits the module's available create and edit actions. Leave both unchecked to block the module. Employees cannot manage admin accounts or export booking reports. Passwords must be at least 14 characters. To revoke all dashboard access, uncheck **Allow employee admin access**. Provision additional Super Admin accounts through the private `php artisan repair:admin` workflow. Keep credentials in a private password manager.
+
+Existing employees retain access to bookings, enquiries, customers and appliances when the permissions migration runs. Review their selections after upgrading.
 
 ## Handle customer requests
 

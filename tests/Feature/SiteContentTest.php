@@ -173,6 +173,8 @@ class SiteContentTest extends TestCase
 
     public function test_category_and_page_indexing_controls_apply_to_sitemap(): void
     {
+        // This test changes the environment to production while using the test host.
+        $this->withoutMiddleware(\Illuminate\Http\Middleware\TrustHosts::class);
         $this->seed();
         Category::whereSlug('ac')->update(['indexable' => false, 'seo_title' => 'AC SEO title', 'social_image' => 'business/ac.jpg']);
         $this->get('/sitemap.xml')->assertDontSee('/services/ac')->assertSee('/services/tv');

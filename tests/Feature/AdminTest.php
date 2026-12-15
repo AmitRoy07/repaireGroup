@@ -207,6 +207,7 @@ class AdminTest extends TestCase
             ->callAction('create', data: [
                 'name' => 'Operations staff', 'email' => 'staff@example.test',
                 'password' => 'local-test-password', 'is_admin' => true,
+                'permissions' => ['bookings_manage', 'enquiries_manage', 'customers_manage', 'appliances_manage'],
             ])->assertHasNoActionErrors();
         $staff = User::whereEmail('staff@example.test')->firstOrFail();
         $this->assertSame('staff', $staff->admin_role);

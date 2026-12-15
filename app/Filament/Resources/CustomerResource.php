@@ -37,7 +37,7 @@ class CustomerResource extends BusinessResource
             TextColumn::make('bookings_count')->counts('bookings')->sortable(),
         ])->recordActions([
             EditAction::make()->slideOver(),
-            Action::make('history')->label('Booking history')->url(fn (Customer $record): string => BookingResource::getUrl('index', [
+            Action::make('history')->label('Booking history')->visible(fn () => auth()->user()?->hasModulePermission('bookings'))->url(fn (Customer $record): string => BookingResource::getUrl('index', [
                 'filters' => ['customer' => ['value' => $record->id]],
             ])),
         ]);

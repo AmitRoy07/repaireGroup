@@ -8,6 +8,13 @@ use Filament\Widgets\ChartWidget;
 
 class RequestTrends extends ChartWidget
 {
+    public static function canView(): bool
+    {
+        $user = auth()->user();
+
+        return ($user?->hasModulePermission('bookings') && $user->hasModulePermission('enquiries')) ?? false;
+    }
+
     protected static ?int $sort = 2;
 
     protected int|string|array $columnSpan = 'full';

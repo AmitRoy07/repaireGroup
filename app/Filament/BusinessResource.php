@@ -2,10 +2,7 @@
 
 namespace App\Filament;
 
-use App\Models\Appliance;
-use App\Models\Booking;
-use App\Models\Customer;
-use App\Models\Enquiry;
+use App\Support\AdminPermissions;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
@@ -27,9 +24,20 @@ abstract class BusinessResource extends Resource
             return Response::deny();
         }
 
-        if (! $user->can('manage-administration') &&
-            (! in_array(static::getModel(), [Booking::class, Enquiry::class, Customer::class, Appliance::class], true)
-                || ! in_array($action, ['viewAny', 'view', 'update'], true))) {
+        if (static::getModel() === \App\Models\User::class) {
+            return $user->can('manage-administration')
+                ? parent::getAuthorizationResponse($action, $record)
+                : Response::deny();
+        }
+
+        $module = AdminPermissions::moduleFor(static::getModel());
+        $ability = match ($action) {
+            'viewAny', 'view' => 'view',
+            'create', 'update' => 'manage',
+            default => null,
+        };
+
+        if (! $ability || ! $user->hasModulePermission($module, $ability)) {
             return Response::deny();
         }
 

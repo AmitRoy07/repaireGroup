@@ -46,7 +46,7 @@ class ApplianceResource extends BusinessResource
             TextColumn::make('bookings_count')->counts('bookings')->label('Linked bookings'),
         ])->defaultSort('id', 'desc')->recordActions([
             EditAction::make()->slideOver(),
-            Action::make('history')->label('Service history')->url(fn (Appliance $record): string => BookingResource::getUrl('index', [
+            Action::make('history')->label('Service history')->visible(fn () => auth()->user()?->hasModulePermission('bookings'))->url(fn (Appliance $record): string => BookingResource::getUrl('index', [
                 'filters' => ['appliance' => ['value' => $record->getKey()]],
             ])),
         ]);
