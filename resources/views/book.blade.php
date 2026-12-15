@@ -1,4 +1,6 @@
 <x-layout :title="site_copy('book', 'browser_title')">
+<x-cms-layout page="book">
+<x-slot:banner>
 <x-page-banner :title="site_copy('book', 'request_a_visit')">
     <x-slot:breadcrumb>
         <a href="/services/{{ $service->category->slug }}">{{ site_copy('book', 'change_service') }}</a>
@@ -8,8 +10,12 @@
         <x-appliance-photo :slug="$service->category->slug" :image="$service->image ?: $service->category->image" loading="eager"/>
     </x-slot:media>
 </x-page-banner>
+</x-slot>
+<x-slot:booking>
 <section class="wrap blockspace">
     <div class="booking">
+<x-cms-layout page="book" group="booking">
+<x-slot:summary>
         <aside class="card">
             <small>{{ site_copy('book', 'your_service') }}</small>
             <div class="booking-service-photo">
@@ -25,6 +31,8 @@
             <hr>
             <p>@if(app()->isProduction()){{ site_copy('book', 'booking_note') }} @else {{ site_copy('book', 'preview_note') }} @endif</p>
         </aside>
+</x-slot>
+<x-slot:form>
         <form id="visit" method="post" data-pending="Sending your booking request…" class="card grid md:grid-cols-2 gap-5">
             @csrf
             <input type="hidden" name="token" value="{{ $token }}">
@@ -62,6 +70,10 @@
             </label>
             <button class="btn md:col-span-2">{{ site_copy('book', 'submit_request') }}</button>
         </form>
+</x-slot>
+</x-cms-layout>
     </div>
 </section>
+</x-slot>
+</x-cms-layout>
 </x-layout>

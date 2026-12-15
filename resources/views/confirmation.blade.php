@@ -1,4 +1,6 @@
 <x-layout :title="site_copy('confirmation', 'browser_title')">
+<x-cms-layout page="confirmation">
+<x-slot:confirmation>
     <section class="wrap blockspace">
         <div class="outcome">
             <span class="outcome-mark" aria-hidden="true">
@@ -18,4 +20,6 @@
             </div>
         </div>
     </section>
+</x-slot>
+</x-cms-layout>
 </x-layout>

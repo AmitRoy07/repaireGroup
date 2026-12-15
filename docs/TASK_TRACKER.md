@@ -97,3 +97,6 @@
 - [x] Display the first published customer review by position, with an optional photo and star rating managed in Customer Reviews.
 - [x] Tighten the header and appliance selection cards, and align Select buttons across each row.
 - [x] Audit CMS coverage and group the header contact and booking actions with responsive styling.
+- [x] Document admin access, daily workflows, CMS controls and hosting in the admin guide.
+- [x] Add CMS controls for policy section ordering, selected fallback images and transactional email copy.
+- [x] Add custom public pages, editable navigation, built-in page layouts, appliance fallback uploads and HTML email layout controls.

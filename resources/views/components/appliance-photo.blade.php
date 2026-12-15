@@ -6,11 +6,13 @@
         'ac', 'refrigerator', 'washing-machine', 'microwave', 'geyser', 'tv' => $slug,
         default => null,
     };
-    $source = $image
-        ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($image)
+    $fallbacks = app(\App\Services\SiteContent::class)->pages()->get('shared')?->copy['appliance_fallbacks'] ?? [];
+    $uploaded = $image ?: ($fallbacks[$slug] ?? ($photo ? ($fallbacks[$photo] ?? null) : ($fallbacks['other'] ?? null)));
+    $source = $uploaded
+        ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($uploaded)
         : ($photo ? asset("appliance-photos/{$photo}.jpg") : null);
 @endphp
 
 @if($source)
-    <img {{ $attributes->class(['appliance-photo--fallback' => !$image]) }} src="{{ $source }}" alt="" width="{{ $width }}" height="{{ $height }}" loading="{{ $loading }}">
+    <img {{ $attributes->class(['appliance-photo--fallback' => !$uploaded]) }} src="{{ $source }}" alt="" width="{{ $width }}" height="{{ $height }}" loading="{{ $loading }}">
 @endif

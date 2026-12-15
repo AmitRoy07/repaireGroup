@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Services\SiteContent;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -12,7 +13,9 @@ class RequestReceived extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: "Repair Group — new {$this->kind} {$this->reference}");
+        $subject = app(SiteContent::class)->emailCopy('owner_email', 'subject', $this->kind, $this->reference);
+
+        return new Envelope(subject: str_replace(["\r", "\n"], ' ', $subject));
     }
 
     public function content(): Content

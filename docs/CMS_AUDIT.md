@@ -1,22 +1,14 @@
 # CMS coverage
 
-Repair Group is a structured CMS with a fixed set of page templates. The Super Admin can manage most business content without editing code. The Employee role is limited to operational records.
+Use [the admin guide](ADMIN.md) for the operating instructions.
 
-| Content | Where to manage it |
+| Area | Admin control |
 | --- | --- |
-| Page headings, descriptions, navigation labels and form labels | Site Pages, including Shared Website Copy |
-| Page SEO titles, descriptions, social images and indexing | Site Pages and service categories |
-| Business name, logo, phone, contact details and social links | Settings |
-| Homepage banner and image | Banners |
-| Appliances, service descriptions, images and prices | Categories and Services |
-| AMC plans, customer reviews and trust cards | AMC Plans, Customer Reviews and Why Choose Us |
+| Existing page structure | Site Pages provides ordered built-in and text sections. Compound areas such as booking, contact and pricing have their own layout editors. |
+| New pages | Site Pages can create, publish and unpublish pages with images, ordered text sections and SEO. |
+| Header and footer | Shared Website Copy provides ordered menus, button destinations, header button order and placement, and footer layout and visibility controls. |
+| Legal pages | Privacy Policy and Terms & Conditions support adding, removing and reordering policy sections. |
+| Public images | Home and About have page image uploads. Shared Website Copy contains default appliance and social images. Settings manages the technician image. Banners and Categories can supply overrides. |
+| Emails | Owner Email and Customer Email have subject, HTML copy, plain-text copy, ordered HTML sections and styling controls. |
 
-## Code-managed areas
-
-- Page layouts, routes, navigation destinations and the number of sections in each template are fixed in code.
-- New arbitrary pages and drag-and-drop sections cannot be created in Site Pages.
-- Some assets, including the About page illustration, have fixed paths.
-- Email notification templates and some system messages remain in code. Analytics and Search Console configuration use environment settings.
-- Legal pages have three predefined sections with editable text.
-
-The phone button uses the number in Settings. When no number is configured, it links to Contact instead.
+Application routes, responsive CSS, booking validation, the set of built-in blocks, and the email markup that renders configured blocks are maintained in code. Built-in page blocks stay available when omitted from the layout list.

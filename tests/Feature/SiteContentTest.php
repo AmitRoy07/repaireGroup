@@ -16,6 +16,83 @@ class SiteContentTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_admin_reorders_builtin_sections_and_inserts_copy(): void
+    {
+        $this->seed();
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        Livewire::test(ManageSitePages::class)->callTableAction('edit', SitePage::where('key', 'categories')->firstOrFail(), [
+            'copy' => ['layout' => [
+                ['type' => 'catalogue'],
+                ['type' => 'text', 'heading' => 'Prepare your appliance', 'body' => 'Have the model number ready.'],
+                ['type' => 'banner'],
+            ]],
+        ])->assertHasNoTableActionErrors();
+
+        $this->get('/services')->assertOk()->assertSeeInOrder([
+            'id="services"', 'Prepare your appliance', 'class="page-banner"',
+        ], false);
+
+        Livewire::test(ManageSitePages::class)->callTableAction('edit', SitePage::where('key', 'services')->firstOrFail(), [
+            'copy' => ['layout_groups' => ['results' => [
+                ['type' => 'prices'], ['type' => 'information'],
+            ]]],
+        ])->assertHasNoTableActionErrors();
+        $this->get('/services/ac')->assertOk()->assertSeeInOrder([
+            'class="service-results__list"', 'class="service-results__aside"',
+        ], false);
+    }
+
+    public function test_admin_can_publish_a_custom_page_and_link_to_it(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        Livewire::test(ManageSitePages::class)->callAction('create', [
+            'key' => 'visit-preparation',
+            'copy' => ['title' => 'Prepare for the visit', 'sections' => [['heading' => 'Before we arrive', 'body' => 'Clear the path to the appliance.']]],
+            'published' => true,
+            'indexable' => true,
+        ])->assertHasNoActionErrors();
+
+        $this->get('/pages/visit-preparation')->assertOk()->assertSeeText('Clear the path to the appliance.');
+        $this->get('/sitemap.xml')->assertSee('/pages/visit-preparation');
+        $shared = SitePage::where('key', 'shared')->firstOrFail();
+        Livewire::test(ManageSitePages::class)->callTableAction('edit', $shared, [
+            'copy' => ['header_custom' => true, 'header_links' => [
+                ['label' => 'Visit preparation', 'url' => '/pages/visit-preparation'],
+            ], 'booking_destination' => '/services/ac'],
+        ])->assertHasNoTableActionErrors();
+
+        $this->get('/')->assertOk()->assertSee('href="/pages/visit-preparation"', false)
+            ->assertSee('class="btn" href="/services/ac"', false);
+        SitePage::where('key', 'page:visit-preparation')->firstOrFail()->update(['published' => false]);
+        $this->get('/pages/visit-preparation')->assertNotFound();
+        $this->get('/sitemap.xml')->assertDontSee('/pages/visit-preparation');
+    }
+
+    public function test_cms_images_policy_sections_and_email_copy_render(): void
+    {
+        SitePage::where('key', 'about')->firstOrFail()->update(['page_image' => 'business/about.jpg']);
+        SitePage::where('key', 'shared')->firstOrFail()->update(['social_image' => 'business/share.jpg']);
+        SitePage::where('key', 'privacy_policy')->firstOrFail()->update(['copy' => ['sections' => [
+            ['heading' => 'Second section', 'body' => 'Second policy paragraph'],
+            ['heading' => 'First section', 'body' => 'First policy paragraph'],
+        ]]]);
+        SitePage::where('key', 'customer_email')->firstOrFail()->update(['copy' => [
+            'subject' => 'Received :reference', 'body' => 'Thanks for your :kind request.',
+            'brand_background' => '#123456',
+            'layout' => [['type' => 'reference'], ['type' => 'heading'], ['type' => 'message'], ['type' => 'privacy']],
+        ]]);
+
+        $this->get('/about')->assertOk()->assertSee('business/about.jpg')->assertSee('business/share.jpg');
+        $this->get('/privacy-policy')->assertOk()->assertSeeTextInOrder(['Second section', 'First section']);
+
+        $mail = new \App\Mail\RequestConfirmation('booking', 'RG-TEST');
+        $this->assertSame('Received RG-TEST', $mail->envelope()->subject);
+        $html = $mail->render();
+        $this->assertStringContainsString('Thanks for your booking request.', $html);
+        $this->assertStringContainsString('background:#123456;', $html);
+        $this->assertLessThan(strpos($html, 'Thank you for contacting us'), strpos($html, 'RG-TEST'));
+    }
+
     public function test_templates_have_nonempty_copy_defaults(): void
     {
         $files = File::allFiles(resource_path('views'));

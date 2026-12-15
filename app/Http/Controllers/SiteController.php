@@ -80,4 +80,12 @@ class SiteController extends Controller
     {
         return view('reviews', ['reviews' => Testimonial::whereActive(true)->orderBy('position')->orderBy('id')->paginate(12)]);
     }
+
+    public function customPage(SiteContent $content, string $slug)
+    {
+        $page = $content->pages()->get('page:'.$slug);
+        abort_unless($page?->published, 404);
+
+        return view('custom-page', ['page' => $page]);
+    }
 }

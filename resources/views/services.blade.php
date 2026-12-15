@@ -1,4 +1,6 @@
 <x-layout :title="$category->name">
+<x-cms-layout page="services">
+<x-slot:banner>
 <x-page-banner :title="$category->name">
     <x-slot:breadcrumb>
         <nav aria-label="{{ site_copy('services', 'breadcrumb') }}">
@@ -11,7 +13,11 @@
         <x-appliance-photo :slug="$category->slug" :image="$category->banner ?: $category->image" loading="eager"/>
     </x-slot:media>
 </x-page-banner>
+</x-slot>
+<x-slot:results>
 <section class="wrap blockspace service-results">
+<x-cms-layout page="services" group="results">
+<x-slot:information>
     <aside class="service-results__aside">
         <x-technician-photo :business="$business" loading="lazy" width="480" height="320"/>
         @php($inclusions = $services->pluck('inclusions')->filter()->unique())
@@ -27,6 +33,8 @@
         @endif
         <a href="/contact">{{ site_copy('services', 'ask_about_this_service') }}</a>
     </aside>
+</x-slot>
+<x-slot:prices>
     <div class="service-results__list">
     <h2>{{ site_copy('services', 'service_pricing') }}</h2>
     @forelse($services as $s)
@@ -51,5 +59,9 @@
     @empty <p>{{ site_copy('services', 'no_services_available') }}</p>
     @endforelse
     </div>
+</x-slot>
+</x-cms-layout>
 </section>
+</x-slot>
+</x-cms-layout>
 </x-layout>

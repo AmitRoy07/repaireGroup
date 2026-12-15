@@ -2,10 +2,13 @@
     <article class="wrap blockspace">
         <div class="max-w-3xl">
             <h1 class="page-title">{{ site_copy($page, 'title') }}</h1>
-            @foreach([1, 2, 3] as $section)
+            @php
+                $sections = app(\App\Services\SiteContent::class)->legalSections($page);
+            @endphp
+            @foreach($sections as $section)
                 <section class="mt-8">
-                    <h2 class="text-xl font-semibold">{{ site_copy($page, "section_{$section}_heading") }}</h2>
-                    <p class="mt-2 whitespace-pre-line">{{ site_copy($page, "section_{$section}_body") }}</p>
+                    <h2 class="text-xl font-semibold">{{ $section['heading'] }}</h2>
+                    <p class="mt-2 whitespace-pre-line">{{ $section['body'] }}</p>
                 </section>
             @endforeach
             <a class="btn mt-8" href="{{ url('/contact') }}">{{ site_copy('shared', 'contact_us') }}</a>

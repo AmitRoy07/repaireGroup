@@ -1,4 +1,6 @@
 <x-layout>
+<x-cms-layout page="home">
+<x-slot:hero>
 <section class="hero site-hero">
     <div class="wrap site-hero__grid">
         <div>
@@ -28,13 +30,18 @@
 
         </div>
         <div class="hero-media">
-        <img @class(['hero-media__default' => ! $banner?->image]) src="{{ $banner?->image ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($banner->image) : '/appliance-photos/home-compact.jpg' }}" width="1456" height="600" fetchpriority="high" alt="{{ $banner?->image ? $banner->title : site_copy('home', 'hero_image_description') }}">
+        @php($defaultHeroImage = app(\App\Services\SiteContent::class)->pageImage('home'))
+        <img @class(['hero-media__default' => ! $banner?->image && ! $defaultHeroImage]) src="{{ $banner?->image ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($banner->image) : ($defaultHeroImage ?? asset('appliance-photos/home-compact.jpg')) }}" width="1456" height="600" fetchpriority="high" alt="{{ $banner?->image ? $banner->title : site_copy('home', 'hero_image_description') }}">
         </div>
     </div>
 </section>
+</x-slot>
+<x-slot:catalogue>
 <section class="wrap blockspace home-services" id="services">
     <x-catalogue :categories="$categories->where('slug', '!=', 'office-ac')" slider/>
 </section>
+</x-slot>
+<x-slot:pathways>
 <section class="wrap service-pathways grid md:grid-cols-2">
     <a class="card pathway" href="/amc">
         <span class="pathway-icon"><x-home-symbol name="calendar"/></span>
@@ -47,7 +54,11 @@
         <span class="pathway-arrow" aria-hidden="true">›</span>
     </a>
 </section>
+</x-slot>
+<x-slot:confidence>
 <div class="wrap home-confidence home-confidence--with-reviews">
+<x-cms-layout page="home" group="confidence">
+<x-slot:trust>
 <section aria-labelledby="trust-title">
     <h2 id="trust-title">{{ site_copy('home', 'why_choose') }}</h2>
     <p class="sr-only">{{ site_copy('home', 'details_before_a_request_copy') }}</p>
@@ -60,6 +71,8 @@
         @endforeach
     </div>
 </section>
+</x-slot>
+<x-slot:review>
 <section class="home-reviews" aria-labelledby="home-review-title">
     <h2 id="home-review-title">{{ site_copy('home', 'customer_reviews') }}</h2>
     @if($reviews->isNotEmpty())
@@ -84,5 +97,9 @@
         </div>
     @endif
 </section>
+</x-slot>
+</x-cms-layout>
 </div>
+</x-slot>
+</x-cms-layout>
 </x-layout>

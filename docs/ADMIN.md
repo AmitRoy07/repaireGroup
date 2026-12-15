@@ -1,43 +1,120 @@
-# Repair Group administration
+# Repair Group admin guide
 
-Open http://127.0.0.1:8000/admin/login while the local server is running. Use your administrator account. Change your password under Profile. Keep credentials outside this repository.
+Repair Group accepts appliance service bookings and contact, maintenance and commercial enquiries. The admin panel is where staff follow up on requests and the Super Admin manages the public website.
 
-## First setup
-- For a fresh installation, run `php artisan repair:admin` in a trusted terminal. The command creates a new account and does not promote existing users.
-- In Settings create one business record, then edit it for future changes. Enter a full international WhatsApp number using digits only. The notification email is for the business owner.
-- Use JPEG, PNG or WebP images up to 3 MB. Run `php artisan storage:link` once on a new machine. Only upload images approved for public viewing.
-- New content starts inactive. Set Active to publish it. Lower position values appear first. The homepage displays the first active banner and up to three active testimonials.
-- Use stable lowercase slugs with hyphens. Set offer prices at or below the standard price. Starting from indicates a minimum estimate.
+## Sign in
 
-## Daily operations
-Open Bookings to search by reference or mobile, filter by status, appointment date or category and record the confirmation call in internal notes. Update the status to Confirmed, Completed or Cancelled as appropriate. A new request is pending until confirmed by phone.
+| Environment | Admin login | Where changes appear |
+| --- | --- | --- |
+| Live | [Render admin login](https://repair-group.onrender.com/admin/login) | The hosted website and its configured database |
+| Local | [Local admin login](http://127.0.0.1:8000/admin/login) | Your local website and database while the Laravel server is running |
 
-Open Enquiries for contact, maintenance and commercial messages. Mark each Contacted or Closed when handled. Local notifications go to the log. No live email, scheduled visits or payments are enabled by this preview.
+Sign in with your assigned email and password. Open **Profile** to change your password. For account setup, see [Deployment](DEPLOYMENT.md). The menu reflects your role and the version deployed in that environment.
 
-Deactivate outdated services and categories to preserve booking records. Verify public pages after changing availability or pricing.
+### Live verification
 
-## Dashboard testing
+The Render health endpoint returned HTTP 200. Opening /admin while signed out redirected to /admin/login, which displayed the sign-in form. The public Services page also returned HTTP 200 and still serves an older header than the checkout. Treat the feature list below as a guide to the checked-out source. Sign-in with either live role, deployed menus and live email delivery still need authenticated verification.
 
-The dashboard charts show incoming requests over 7, 30 or 90 days, booking status totals and enquiry type totals. Charts include demo records when those exist.
+| Role | Access |
+| --- | --- |
+| Super Admin | All admin modules, including content, pricing, settings, user accounts and booking exports |
+| Employee | View and edit existing bookings, enquiries, customers and appliance records |
 
-Run `php artisan db:seed --class=DashboardDemoSeeder` in a local or test environment with a seeded catalogue to load 80 fictional bookings and 20 fictional enquiries. Repeat runs skip existing fixtures. Demo bookings use DEMO-RG references, and demo enquiry emails end in @example.invalid. The seeder writes directly to the database without sending notifications.
+To add an Employee as Super Admin, open **Admin users → Create**, enter their name, unique email and password, and leave **Admin access enabled** on. Passwords must be at least 14 characters. To revoke access, edit the Employee and turn that switch off. The admin user form manages Employee accounts. Provision additional Super Admin accounts through the private `php artisan repair:admin` workflow. Keep credentials in a private password manager.
 
-## Public copy and SEO
+## Handle customer requests
 
-Open [Site Pages](http://127.0.0.1:8000/admin/site-pages) and choose Edit beside a page. Update page headings, paragraphs, actions and booking or confirmation copy under Public Page Copy. Use Shared Website Copy for navigation, footer, service search and enquiry forms. Empty fields restore the defaults shown in the form. Preserve :count in result-count messages. Changes appear as soon as you save.
+1. Open **Dashboard** to see recent bookings and enquiries, request trends, and counts by booking status and enquiry type.
+2. Open **Bookings** and search by reference or mobile number. Use filters for visit date, category, technician or status. A new request starts as **Pending**. Call the customer to agree on the visit and record the outcome in internal notes.
+3. Open the booking and choose **Assigned technician** when needed. Use an active technician from **Technicians**. Change the status to **Confirmed**, **In progress**, **Completed** or **Cancelled** as the job progresses. Open **Status history** to review recorded changes.
+4. Open **Enquiries** for contact, AMC and commercial messages. Update each entry to **Contacted** or **Closed** after follow-up.
+5. Use **Customers** for contact records and **Appliances** for equipment and repair history. Link an appliance to a booking for the same customer when recording work or replaced parts.
 
-The active homepage banner takes precedence over the default hero. Use Banners for the hero image, headline and button destination. Continue to use Categories, Services and Testimonials for listings and Settings for business identity and contact information.
+The Super Admin can export the filtered booking list as CSV. The export excludes customer contact details.
 
-Under Search and social, enter a unique search title and description and upload an optional sharing image. Category-specific overrides are in Categories. Turn off Allow search indexing to keep a public page out of the sitemap and set its robots meta tag. The Service Details Template indexing setting applies to all category pages. Booking, confirmation and preview pages remain excluded from indexing.
+### Booking fields and technician assignment
 
-Production canonicals and sitemap URLs use APP_URL. Set it to the final HTTPS origin in production and verify /robots.txt and /sitemap.xml after deploy. Canonicals follow the existing public routes. If you change a category slug after launch, arrange a permanent redirect from its old URL. Search engines choose what to show from the published signals.
+| What you need to do | Where and how |
+| --- | --- |
+| Review the original request | Open **Bookings → Edit**. The reference, service, saved price, requested date and slot, and customer details are read-only. |
+| Record the outcome of a call | Use the internal notes and update **Status**. The date and slot remain the original request. |
+| Add a technician | As Super Admin, open **Technicians → Create** and enter the name, phone and appliance specialization. Set the technician to active. |
+| Assign or unassign work | Open **Bookings → Edit → Assigned technician**. Choose an active technician or clear the field to unassign. |
+| Link equipment to a job | Choose **Customer appliance** on the booking. The record must belong to the booking customer. |
+| Review an audit trail | Open **Status history** on the booking row to see recorded status changes and the user who made them, where available. |
 
-This editor covers the copy in the existing public templates. Page layouts, navigation destinations other than banner links, booking rules, framework validation messages and assets managed by the application remain in code.
+Technician assignment is manual. The current workflow has no technician login, tracking, attendance or commission dashboard.
 
-The catalogue and service pages are generated from active Categories and Services. Change a price in Services; the public page and booking form both read the server-side service price. Manage the contact page PIN checker through Service Areas. An empty or inactive service-area list is shown as unconfigured or unavailable, not as guaranteed coverage. The homepage expectation cards are editable under Site Pages → Home.
+## Manage the website
 
-## Super Admin and Employee accounts
+| Admin menu | What you can change | Where customers see it |
+| --- | --- | --- |
+| Settings | Business name, logo, phone, WhatsApp, email, address, hours, service area text and technician photo | Header, footer, contact and relevant service screens |
+| Banners | Homepage hero headline, description, image, button label and destination | Homepage. The first active banner takes precedence over the default hero |
+| Categories | Appliance names, slugs, descriptions, photos, banners and category SEO | Appliance catalogue and category pages |
+| Services | Service names, prices, offers, inclusions, exclusions and warranty details | Category pricing lists and booking screens. Existing bookings retain their saved prices |
+| Why Choose Us | Card titles, icons, position and visibility | Homepage trust cards |
+| Customer Reviews | Reviewer name, text, rating, photo, position and visibility | Reviews page. The homepage shows the first active review by position |
+| AMC Plans | Plan name, description, price and visibility | Maintenance plans page |
+| Service Areas | Active serviceable PIN codes | Contact page PIN checker and booking eligibility |
+| Site Pages | Page text, legal copy, shared labels and SEO | The corresponding public page or shared website component |
+| Admin users | Staff accounts and access | Admin panel only |
 
-Super Admin manages accounts, site content, pricing, settings and exports. Employee can view and update existing bookings, enquiries, customers and appliance records. The database keeps the existing owner and staff role values.
+To publish a banner, category, service, review or trust card, save it with **Active** enabled. Where **Position** is available, lower numbers appear first. Deactivate outdated catalogue records to preserve historical bookings. Use JPEG, PNG or WebP for admin image uploads, up to 3 MB. Check the affected public page after saving.
 
-For a local preview, copy the example credentials file to database/seeders/local-admin.php and enter a different email and private password for each role. Run php artisan db:seed --class=LocalAdminSeeder against the local database. The credentials file is ignored by Git. On the live site, provision the Super Admin through the deployment's private access path, then create the Employee under Admin users. Use the private password values at setup if the two environments need matching logins.
+The header call button uses the phone in **Settings**. With no number configured, it opens the Contact page. For WhatsApp, enter the country code and number using digits only. The public WhatsApp link opens a chat.
+
+### Publish or update an appliance service
+
+1. Open **Categories** and create or edit the appliance. Set its name, lowercase hyphenated slug, summary, image, position and active status.
+2. Open **Services**, select the category, and enter the service name, regular price and optional offer price. Add what is included, excluded and covered under warranty. Set the service to active when ready.
+3. Open the public category page and follow its booking link. Verify the displayed price and service before submitting any test request. Arrange a redirect with the developer if you change a published category slug.
+
+### Set up PIN coverage
+
+Open **Service Areas** and add each supported six-digit PIN. Once any service-area record exists, booking eligibility is restricted to active PINs. Review the full coverage list before adding the first record. The live contact page can be used to check a PIN without submitting a booking.
+
+## Edit text and SEO
+
+In **Site Pages**, select **Edit** beside the page. Use **Shared Website Copy** for navigation labels, footer text and common form labels. Blank fields use the built-in defaults. Preserve the `:count` placeholder in search-result messages.
+
+Under **Search and social**, edit the SEO title, meta description, sharing image and indexing preference. **Categories** provides overrides for individual appliance pages. Booking, confirmation and demo pages are excluded from indexing. In production, disabling indexing for a supported public page also removes it from the sitemap.
+
+### Create a page and add it to the menu
+
+1. Open **Site Pages → Create public page**. Enter a slug such as `visit-preparation`, a title and one or more text sections. Drag the sections into the order you want.
+2. Add a page image and set SEO fields if needed. Enable **Publish page** and save. The page is available at `/pages/visit-preparation`. Leave publication off for drafts or turn it off to remove the page from public view.
+3. Open **Site Pages → Shared Website Copy → Header and footer navigation**. Turn on the custom menu you want to edit, add labels with internal paths, and drag the links into order. A custom menu replaces that location's default links. Turn off the custom menu to restore the defaults.
+4. In the same section, set the booking and fallback contact destinations. You can hide the header buttons, change their order or move them before or after navigation. The footer supports inline and stacked layouts. The contact and social groups have separate visibility controls.
+
+This is a structured CMS. Use **Page layout** to reorder built-in blocks and insert text on existing pages. When a page includes a second layout editor, use it to reorder related elements such as service prices and details, or the booking summary and form. Built-in blocks omitted from the list are appended so important forms and request information stay available. In Site Pages, Home and About have default image uploads, and Shared Website Copy has a default social sharing image. Privacy Policy and Terms & Conditions have reorderable Policy sections. Owner Email and Customer Email expose the subject, HTML email copy and plain-text body with :kind and :reference placeholders. Each HTML email also has a **Page layout** for section order and insertable text, plus **Email appearance** for brand colors and alignment. Plain text uses the separate Plain Text field. See the [CMS audit](CMS_AUDIT.md) for the full scope.
+
+| Code-managed item | Source location |
+| --- | --- |
+| Built-in component markup and responsive styling | `resources/views/`, `resources/views/components/layout.blade.php` and `resources/scss/` |
+| Built-in application routes | `routes/web.php` and the Blade templates |
+| Bundled illustration and fallback photos | `public/appliances.svg`, `public/appliance-photos/` and `public/service.webp` |
+| Email wrapper markup and mail transport | `app/Mail/`, `resources/views/emails/` and `resources/views/components/email-layout.blade.php` |
+
+## Notifications and hosting
+
+The Laravel and Filament app runs on Render. The deployment uses PostgreSQL through its configured Neon database connection. Admin changes are saved in that environment. Local changes use a separate database.
+
+The app attempts an owner email after a request is saved and a customer acknowledgement when an email address is provided. The acknowledgement confirms receipt of the request. Staff confirm the appointment by phone. Configure the owner inbox under **Settings → Notification email**. The Render blueprint uses Brevo for email delivery. Local owner notifications go to the application log and local customer confirmations stay in memory.
+
+For deployment, mail credentials, database migrations and backups, see [Deployment](DEPLOYMENT.md) and [Operations](OPERATIONS.md).
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Credentials are rejected | Confirm the login URL, email and account status on that environment. A reset in the local database does not update Render. |
+| A menu is missing | Confirm your role. Employee access is limited to operational records. If you are using Super Admin, confirm the deployed version before looking for a new module. |
+| A service or review is missing | Check **Active**, the parent category for a service, and **Position** for the homepage review. The homepage displays a single review. |
+| A customer received no email | Confirm an email was supplied, then have the deployment operator check the app logs, Brevo delivery logs and sender configuration. Check Bookings or Enquiries separately for the saved record. |
+| A PIN is rejected | In **Service Areas**, check that the six-digit PIN exists and is active. |
+| A saved image is missing | Check the upload format and size, then have the deployment operator verify the configured media disk and public access. |
+
+## Practice locally
+
+On a local or test database with a seeded catalogue, run `php artisan db:seed --class=DashboardDemoSeeder` to add 80 fictional bookings and 20 fictional enquiries. The dashboard includes these records in its totals. The seeder skips existing fixtures on repeat runs and sends no notifications.

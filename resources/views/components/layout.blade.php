@@ -8,6 +8,10 @@
     $category = request()->route('category');
     $meta = app(\App\Services\SiteContent::class)->metadata(request(), $business, $title ?? null);
     $description = $meta['description'];
+    $siteContent = app(\App\Services\SiteContent::class);
+    $shared = $siteContent->pages()->get('shared')?->copy ?? [];
+    $bookingPath = $siteContent->localLink($shared['booking_destination'] ?? null) ?? '/services';
+    $contactPath = $siteContent->localLink($shared['contact_destination'] ?? null) ?? '/contact';
 @endphp
 <title>{{ $meta['title'] }}</title>
 <meta name="description" content="{{ $description }}">
@@ -53,49 +57,33 @@
 <span class="logo__copy">{{ $business->business_name }}<small>{{ site_copy('shared', 'brand_services') }}</small></span>
 @endif
 </a>
-<nav id="menu" aria-label="{{ site_copy('shared', 'main') }}">
-    <a href="/" @if(request()->is('/')) aria-current="page" @endif>{{ site_copy('services', 'home') }}</a>
-    <a href="/services" @if(request()->is('services', 'services/*')) aria-current="page" @endif>{{ site_copy('shared', 'services') }}</a>
-    <a href="/amc" @if(request()->is('amc')) aria-current="page" @endif>{{ site_copy('shared', 'amc') }}</a>
-    <a href="/about" @if(request()->is('about')) aria-current="page" @endif>{{ site_copy('shared', 'about_us') }}</a>
-    <a href="/reviews" @if(request()->is('reviews')) aria-current="page" @endif>{{ site_copy('shared', 'customer_reviews') }}</a>
-    <a href="/contact" @if(request()->is('contact')) aria-current="page" @endif>{{ site_copy('shared', 'contact') }}</a>
+@if(($shared['header_action_position'] ?? null) === 'before_menu')
+    <x-header-actions :$business :$shared :$bookingPath :$contactPath/>
+@endif
+<nav id="menu" @class(['site-nav--custom' => ! empty($shared['header_custom'])]) aria-label="{{ site_copy('shared', 'main') }}">
+    @foreach($siteContent->navigation('header') as $item)
+        @php($path = ltrim(parse_url($item['url'], PHP_URL_PATH) ?? '', '/') ?: '/')
+        <a href="{{ $item['url'] }}" @if(request()->is($path) || ($path === 'services' && request()->is('services/*'))) aria-current="page" @endif>{{ $item['label'] }}</a>
+    @endforeach
 </nav>
-<div class="header-actions">
-    @if($business->phone)
-        <a class="header-call" href="tel:{{ preg_replace('/[^+0-9]/', '', $business->phone) }}" aria-label="{{ site_copy('shared', 'call_now') }} {{ $business->phone }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.7 9.7a16 16 0 0 0 6.6 6.6l1.3-1.3a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.7 2Z"/></svg>
-            <span>{{ $business->phone }}</span>
-        </a>
-    @else
-        <a class="header-call" href="/contact" aria-label="{{ site_copy('shared', 'contact_us') }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            <span>{{ site_copy('shared', 'contact_us') }}</span>
-        </a>
-    @endif
-    <a class="btn" href="/services">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-        {{ site_copy('shared', 'book_a_service') }}
-    </a>
-</div>
+@if(($shared['header_action_position'] ?? null) !== 'before_menu')
+    <x-header-actions :$business :$shared :$bookingPath :$contactPath/>
+@endif
 <button class="toggle" aria-label="{{ site_copy('shared', 'menu') }}" aria-controls="menu" aria-expanded="false">☰</button>
 </div>
 </header>
 <main id="main">{{ $slot }}</main>
 <footer class="site-footer">
-    <div class="wrap footer-compact">
+    <div @class(['wrap footer-compact', 'footer-compact--stacked' => ($shared['footer_layout'] ?? null) === 'stacked'])>
         <span>© {{ date('Y') }} {{ $business->business_name }} · {{ $business->areas ?? site_copy('shared', 'default_service_area') }}</span>
         <nav aria-label="Footer navigation">
-            <a href="/services">{{ site_copy('shared', 'all_services') }}</a>
-            <a href="/amc">{{ site_copy('shared', 'maintenance_plans') }}</a>
-            <a href="/commercial">{{ site_copy('shared', 'commercial_hvac') }}</a>
-            <a href="/about">{{ site_copy('shared', 'about_us') }}</a>
-            <a href="/reviews">{{ site_copy('shared', 'customer_reviews') }}</a>
-            <a href="/contact">{{ site_copy('shared', 'contact_us') }}</a>
-            <x-contact-links :business="$business"/>
-            <a href="{{ route('privacy-policy') }}">{{ site_copy('privacy_policy', 'title') }}</a>
-            <a href="{{ route('terms-and-conditions') }}">{{ site_copy('terms_and_conditions', 'title') }}</a>
-        @foreach($business->social_links ?? [] as $network=>$link)
+            @foreach($siteContent->navigation('footer') as $item)
+                <a href="{{ $item['url'] }}">{{ $item['label'] }}</a>
+            @endforeach
+            @if(empty($shared['hide_footer_contacts']))
+                <x-contact-links :business="$business"/>
+            @endif
+        @foreach(empty($shared['hide_footer_social']) ? ($business->social_links ?? []) : [] as $network=>$link)
             @if(is_string($link) && str_starts_with($link,'https://') && filter_var($link,FILTER_VALIDATE_URL))
                 <a href="{{ $link }}" rel="noopener noreferrer">{{ $network }} ↗</a>
             @endif
@@ -104,8 +92,8 @@
     </div>
 </footer>
 @unless(request()->is('book/*','confirmation'))
-<div class="mobile-actions"><a href="/services">{{ site_copy('shared', 'book_a_service') }}</a>
-@if($business->phone)<a href="tel:{{ preg_replace('/[^+0-9]/','',$business->phone) }}">{{ site_copy('shared', 'call_now') }}</a>@else<a href="/contact">{{ site_copy('shared', 'contact_us') }}</a>@endif
+<div class="mobile-actions"><a href="{{ $bookingPath }}">{{ site_copy('shared', 'book_a_service') }}</a>
+@if($business->phone)<a href="tel:{{ preg_replace('/[^+0-9]/','',$business->phone) }}">{{ site_copy('shared', 'call_now') }}</a>@else<a href="{{ $contactPath }}">{{ site_copy('shared', 'contact_us') }}</a>@endif
 </div>
 @endunless
 </body></html>

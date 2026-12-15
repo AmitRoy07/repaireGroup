@@ -1,6 +1,26 @@
 <?php
 
 return [
+    'owner_email' => [
+        'brand_label' => 'Repair Group',
+        'reference_label' => 'Reference',
+        'privacy_label' => 'Privacy policy',
+        'subject' => 'Repair Group — new :kind :reference',
+        'heading' => 'New :kind',
+        'body' => 'Repair Group received a new request. Sign in to the admin panel to review it.',
+        'action_label' => 'Open the admin panel',
+        'plain_text' => "Repair Group received a new :kind.\n\nReference :reference\n\nReview the request before confirming an appointment.",
+    ],
+    'customer_email' => [
+        'brand_label' => 'Repair Group',
+        'reference_label' => 'Reference',
+        'privacy_label' => 'Privacy policy',
+        'subject' => 'Repair Group request received — :reference',
+        'heading' => 'Thank you for contacting us',
+        'body' => 'We received your :kind request. Keep the reference below if you need to follow up.',
+        'booking_note' => 'Our team will contact you to confirm availability and the visit time.',
+        'plain_text' => "Repair Group received your :kind request.\n\nYour reference is :reference.\n\nIf you requested a visit, our team will contact you to confirm availability and timing. Keep this reference for follow-up.",
+    ],
     'about' => [
         'browser_title' => 'About us',
         'image_description' => 'Home appliances',

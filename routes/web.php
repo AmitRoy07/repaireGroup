@@ -29,6 +29,7 @@ Route::post('/service-areas/check', function (Request $request) {
 })->middleware('throttle:12,1')->name('service-areas.check');
 Route::get('/reviews', [SiteController::class, 'reviews']);
 Route::view('/about', 'about');
+Route::get('/pages/{slug}', [SiteController::class, 'customPage'])->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*');
 Route::view('/privacy-policy', 'legal', ['page' => 'privacy_policy'])->name('privacy-policy');
 Route::view('/terms-and-conditions', 'legal', ['page' => 'terms_and_conditions'])->name('terms-and-conditions');
 Route::get('/commercial', [SiteController::class, 'commercial']);
