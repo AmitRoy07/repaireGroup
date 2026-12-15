@@ -50,7 +50,7 @@ Technician assignment is manual. The current workflow has no technician login, t
 | Admin menu | What you can change | Where customers see it |
 | --- | --- | --- |
 | Settings | Business name, logo, phone, WhatsApp, email, address, hours, service area text and technician photo | Header, footer, contact and relevant service screens |
-| Banners | Homepage hero headline, description, image, button label and destination | Homepage. The first active banner takes precedence over the default hero |
+| Site Pages → Home → Homepage banner | Homepage headline, description, image, image description, button label and destination | Homepage hero. This is the only place to edit it |
 | Categories | Appliance names, slugs, descriptions, photos, banners and category SEO | Appliance catalogue and category pages |
 | Services | Service names, prices, offers, inclusions, exclusions and warranty details | Category pricing lists and booking screens. Existing bookings retain their saved prices |
 | Why Choose Us | Card titles, icons, position and visibility | Homepage trust cards |
@@ -60,7 +60,9 @@ Technician assignment is manual. The current workflow has no technician login, t
 | Site Pages | Page text, legal copy, shared labels and SEO | The corresponding public page or shared website component |
 | Admin users | Staff accounts and access | Admin panel only |
 
-To publish a banner, category, service, review or trust card, save it with **Active** enabled. Where **Position** is available, lower numbers appear first. Deactivate outdated catalogue records to preserve historical bookings. Use JPEG, PNG or WebP for admin image uploads, up to 3 MB. Check the affected public page after saving.
+The former **Banners** menu has been retired. During the upgrade, the first active banner by position and ID is copied into **Site Pages → Home → Homepage banner**. Old banner records are retained for recovery and no longer affect the website. If there was no active banner, the existing Home hero text is carried forward.
+
+To publish a category, service, review or trust card, save it with **Active** enabled. Where **Position** is available, lower numbers appear first. Deactivate outdated catalogue records to preserve historical bookings. Use JPEG, PNG or WebP for admin image uploads, up to 3 MB. Check the affected public page after saving.
 
 The header call button uses the phone in **Settings**. With no number configured, it opens the Contact page. For WhatsApp, enter the country code and number using digits only. The public WhatsApp link opens a chat.
 

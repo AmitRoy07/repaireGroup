@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\AmcPlan;
-use App\Models\Banner;
 use App\Models\Category;
 use App\Models\Setting;
 use App\Models\Testimonial;
@@ -39,7 +38,6 @@ class SiteController extends Controller
         return view('home', [
             'business' => Setting::first() ?? new Setting(['business_name' => 'Repair Group']),
             'categories' => $this->categories(),
-            'banner' => Banner::whereActive(true)->orderBy('position')->first(),
             'reviews' => Testimonial::whereActive(true)->orderBy('position')->orderBy('id')->limit(1)->get(),
             'trustPoints' => TrustPoint::whereActive(true)->orderBy('position')->orderBy('id')->get(),
         ]);

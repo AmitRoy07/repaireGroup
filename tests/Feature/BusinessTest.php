@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\AmcPlan;
 use App\Models\Banner;
+use App\Models\SitePage;
 use App\Models\Category;
 use App\Models\Faq;
 use App\Models\Service;
@@ -69,7 +70,8 @@ class BusinessTest extends TestCase
         $this->get('/contact')->assertSee('tel:+919000000000')->assertSee('wa.me/919000000000');
         Faq::create(['question' => 'AC only question', 'answer' => 'answer', 'active' => true, 'category_id' => Category::whereSlug('ac')->firstOrFail()->id]);
         Banner::create(['title' => 'Test banner', 'description' => 'details', 'active' => true, 'cta_link' => 'javascript:bad']);
-        $this->get('/')->assertSee('Test banner')->assertDontSee('javascript:bad')->assertDontSee('AC only question');
+        SitePage::where('key', 'home')->update(['copy' => ['hero_heading' => 'Home heading', 'hero_button_link' => 'javascript:bad']]);
+        $this->get('/')->assertSee('Home heading')->assertDontSee('Test banner')->assertDontSee('javascript:bad')->assertDontSee('AC only question');
         $this->get('/services/ac')->assertDontSee('AC only question');
     }
 

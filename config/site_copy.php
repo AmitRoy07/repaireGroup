@@ -42,6 +42,9 @@ return [
         'explore_services' => 'Explore services →',
     ],
     'home' => [
+        'hero_heading' => 'Expert home appliance repair & service in Kolkata.',
+        'hero_button_label' => 'Find a service →',
+        'hero_button_link' => '/services',
         'services_heading' => 'Our Services',
         'tender_projects' => 'Tender Projects',
         'service_details' => 'Service details',

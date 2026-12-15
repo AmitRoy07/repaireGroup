@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Filament\Resources\Pages\ManageBanners;
+use App\Filament\Resources\Pages\ManageSitePages;
 use App\Filament\Resources\Pages\ManageBookings;
 use App\Filament\Resources\Pages\ManageCategories;
 use App\Filament\Resources\Pages\ManageEnquiries;
@@ -16,7 +16,7 @@ use App\Filament\Resources\SettingResource;
 use App\Filament\Widgets\RecentBookings;
 use App\Filament\Widgets\RecentEnquiries;
 use App\Models\Appliance;
-use App\Models\Banner;
+use App\Models\SitePage;
 use App\Models\Booking;
 use App\Models\Category;
 use App\Models\Enquiry;
@@ -72,10 +72,11 @@ class AdminTest extends TestCase
         $this->get('/admin')->assertRedirect('/admin/login');
         $this->actingAs(User::factory()->create())->get('/admin/bookings')->assertForbidden();
         $this->owner();
-        foreach (['', '/categories', '/services', '/bookings', '/enquiries', '/banners', '/testimonials', '/trust-points', '/settings', '/profile'] as $path) {
+        foreach (['', '/categories', '/services', '/bookings', '/enquiries', '/site-pages', '/testimonials', '/trust-points', '/settings', '/profile'] as $path) {
             $this->get('/admin'.$path)->assertOk();
         }
         $this->get('/admin/faqs')->assertNotFound();
+        $this->get('/admin/banners')->assertForbidden();
     }
 
     public function test_publication(): void
@@ -84,7 +85,6 @@ class AdminTest extends TestCase
         foreach ([
             [ManageCategories::class, 'categories', ['name' => 'Test item', 'slug' => 'test-item', 'summary' => 'Description']],
             [ManageServices::class, 'services', ['name' => 'Example', 'slug' => 'example', 'summary' => 'Description', 'category_id' => Category::first()->id, 'price' => 120, 'offer_price' => 80]],
-            [ManageBanners::class, 'banners', ['title' => 'Banner title', 'description' => 'Description', 'cta_link' => '/services']],
             [ManageTestimonials::class, 'testimonials', ['name' => 'Test only', 'review' => 'Demo review', 'rating' => 4]],
             [ManageTrustPoints::class, 'trust_points', ['title' => 'Test benefit', 'icon' => 'shield']],
             [ManageSettings::class, 'settings', ['business_name' => 'Demo Company', 'phone' => '9000000000']],
@@ -100,16 +100,16 @@ class AdminTest extends TestCase
         $this->owner();
         Storage::fake('public');
         $file = UploadedFile::fake()->createWithContent('sample.jpg', file_get_contents(public_path('service.jpg')));
-        Livewire::test(ManageBanners::class)->callAction('create', ['title' => 'Uploaded', 'description' => 'Test', 'image' => $file, 'active' => true])->assertHasNoActionErrors();
+        $home = SitePage::where('key', 'home')->firstOrFail();
+        Livewire::test(ManageSitePages::class)->callTableAction('edit', $home, ['page_image' => $file])->assertHasNoActionErrors();
         $svg = UploadedFile::fake()->createWithContent('invalid.svg', '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"></svg>');
-        Livewire::test(ManageBanners::class)->callAction('create', ['title' => 'Rejected', 'description' => 'Test', 'image' => $svg])
+        Livewire::test(ManageSitePages::class)->callTableAction('edit', $home, ['page_image' => $svg])
             ->assertHasActionErrors();
-        $this->assertDatabaseMissing('banners', ['title' => 'Rejected']);
 
-        $banner = Banner::firstOrFail();
-        $this->assertNotEmpty($banner->image);
-        Storage::disk('public')->assertExists($banner->image);
-        $this->get('/')->assertSee($banner->image);
+        $home->refresh();
+        $this->assertNotEmpty($home->page_image);
+        Storage::disk('public')->assertExists($home->page_image);
+        $this->get('/')->assertSee($home->page_image);
         Livewire::test(ManageSettings::class)->callAction('create', ['business_name' => 'Test org', 'social_links' => ['Demo' => 'https://example.org']])->assertHasNoActionErrors();
         $this->get('/')->assertSee('https://example.org');
     }

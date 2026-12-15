@@ -13,6 +13,16 @@ use Filament\Tables\Table;
 
 class BannerResource extends BusinessResource
 {
+    public static function canViewAny(): bool
+    {
+        return false;
+    }
+
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
+
     protected static ?string $model = Banner::class;
 
     protected static ?int $navigationSort = 5;

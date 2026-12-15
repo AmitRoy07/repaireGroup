@@ -590,8 +590,8 @@ main:has(.home-services) { background: #f0f4fa; }
 }
 .home-services .catalogue-heading { margin-bottom: 16px; }
 .home-services .service-slider__track .appliance {
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: center;
+    gap: 16px;
     min-height: 150px;
     padding: 12px 8px;
     border: 1px solid #c9d5e5;
@@ -619,10 +619,14 @@ main:has(.home-services) { background: #f0f4fa; }
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 16px;
     text-align: center;
 }
-.home-services .service-slider__track .appliance__details { width: 100%; text-align: center; }
+.home-services .service-slider__track .appliance__details {
+    width: 100%;
+    text-align: center;
+    line-height: 1.35;
+}
 .pathway-icon, .header-actions .header-call, .header-actions .btn { align-items: center; }
 .pathway-icon .las, .home-confidence .trust-point .las {
     display: inline-flex;

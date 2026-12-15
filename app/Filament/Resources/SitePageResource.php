@@ -37,11 +37,21 @@ class SitePageResource extends BusinessResource
         $layoutGroups = config('site_layout_groups.'.$group, []);
         $fields = [];
         foreach (config('site_copy.'.$group, []) as $key => $default) {
+            if ($group === 'home' && in_array($key, [
+                'hero_title', 'hero_second_line', 'hero_highlight', 'banner_default_action', 'find_a_service',
+                'hero_heading', 'hero_description', 'hero_button_label', 'hero_button_link', 'hero_image_description',
+            ], true)) {
+                continue;
+            }
             if (str_starts_with($key, 'seo_default_') || ($legalPage && str_starts_with($key, 'section_'))) {
                 continue;
             }
             $fields[] = Textarea::make('copy.'.$key)
-                ->label(Str::headline($key))
+                ->label(match ($key) {
+                    'compare_annual_servicing_and_copy_9' => 'AMC card description',
+                    'explore_office_ac_building_copy_11' => 'Commercial cooling card description',
+                    default => Str::headline($key),
+                })
                 ->rows(strlen($default) > 90 ? 3 : 2)
                 ->maxLength(2000)
                 ->placeholder($default);
@@ -62,6 +72,20 @@ class SitePageResource extends BusinessResource
                 ))->columns(2)->columnSpanFull()->collapsed(),
             ] : []),
             ...($group === 'home' ? [
+                Section::make('Homepage banner')->description('Manage the homepage headline, image and primary button here.')
+                    ->schema([
+                        TextInput::make('copy.hero_heading')->label('Headline')->maxLength(255)
+                            ->placeholder(config('site_copy.home.hero_heading')),
+                        Textarea::make('copy.hero_description')->label('Description')->rows(3)->maxLength(2000)
+                            ->placeholder(config('site_copy.home.hero_description')),
+                        TextInput::make('copy.hero_button_label')->label('Button label')->maxLength(100)
+                            ->placeholder(config('site_copy.home.hero_button_label')),
+                        TextInput::make('copy.hero_button_link')->label('Button page path')->maxLength(250)
+                            ->regex(SiteContent::LOCAL_LINK_PATTERN)->placeholder('/services'),
+                        static::image('page_image')->label('Banner image'),
+                        TextInput::make('copy.hero_image_description')->label('Image description for accessibility')
+                            ->maxLength(255)->placeholder(config('site_copy.home.hero_image_description')),
+                    ])->columns(2)->columnSpanFull(),
                 Section::make('Service slider')->schema([
                     Toggle::make('copy.slider_autoplay')->label('Autoplay'),
                     TextInput::make('copy.slider_speed')->label('Time between slides (seconds)')
@@ -136,7 +160,7 @@ class SitePageResource extends BusinessResource
                     'about' => 'About page illustration',
                     default => 'Page image',
                 })
-                ->visible($customPage || in_array($group, ['home', 'about'], true))
+                ->visible($customPage || $group === 'about')
                 ->columnSpanFull(),
             Section::make($group === 'shared' ? 'Shared Website Copy' : 'Public Page Copy')
                 ->description($emailTemplate

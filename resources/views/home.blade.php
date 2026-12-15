@@ -5,33 +5,20 @@
     <div class="wrap site-hero__grid">
         <div>
             <small>{{ site_copy('home', 'appliance_services_in_kolkata') }}</small>
-            @if($banner)
-            <h1>{{ $banner->title }}</h1><p>{{ $banner->description }}</p>
-            <div class="hero-actions">
-                <a class="btn" href="{{ preg_match('~^/[a-zA-Z0-9/#_-]*$~D',$banner->cta_link ?? '') && !str_starts_with($banner->cta_link,'//') ? $banner->cta_link : '/services' }}">{{ $banner->cta_label ?: site_copy('home', 'banner_default_action') }} →</a>
-                @if($business->phone)
-                    <a href="tel:{{ preg_replace('/[^+0-9]/', '', $business->phone) }}">{{ site_copy('shared', 'call_now') }}</a>
-                @else
-                    <a href="/contact">{{ site_copy('shared', 'contact_us') }}</a>
-                @endif
-            </div>
-            @else
-            <h1>{{ site_copy('home', 'hero_title') }} <br>{{ site_copy('home', 'hero_second_line') }} <em>{{ site_copy('home', 'hero_highlight') }}</em></h1>
+            <h1>{{ site_copy('home', 'hero_heading') }}</h1>
             <p>{{ site_copy('home', 'hero_description') }}</p>
             <div class="hero-actions">
-                <a class="btn" href="/services">{{ site_copy('home', 'find_a_service') }}</a>
+                <a class="btn" href="{{ app(\App\Services\SiteContent::class)->localLink(site_copy('home', 'hero_button_link')) ?? '/services' }}">{{ site_copy('home', 'hero_button_label') }}</a>
                 @if($business->phone)
                     <a href="tel:{{ preg_replace('/[^+0-9]/', '', $business->phone) }}">{{ site_copy('shared', 'call_now') }}</a>
                 @else
                     <a href="/contact">{{ site_copy('shared', 'contact_us') }}</a>
                 @endif
             </div>
-            @endif
-
         </div>
         <div class="hero-media">
         @php($defaultHeroImage = app(\App\Services\SiteContent::class)->pageImage('home'))
-        <img @class(['hero-media__default' => ! $banner?->image && ! $defaultHeroImage]) src="{{ $banner?->image ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($banner->image) : ($defaultHeroImage ?? asset('appliance-photos/home-compact.jpg')) }}" width="1456" height="600" fetchpriority="high" alt="{{ $banner?->image ? $banner->title : site_copy('home', 'hero_image_description') }}">
+        <img @class(['hero-media__default' => ! $defaultHeroImage]) src="{{ $defaultHeroImage ?? asset('appliance-photos/home-compact.jpg') }}" width="1456" height="600" fetchpriority="high" alt="{{ site_copy('home', 'hero_image_description') }}">
         </div>
     </div>
 </section>
