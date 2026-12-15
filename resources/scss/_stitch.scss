@@ -755,3 +755,11 @@ main:has(.home-services) { background: #f0f4fa; }
 .site-header .site-nav--custom { flex-wrap: wrap; min-width: 0; }
 .site-header .site-nav--custom a { white-space: normal; overflow-wrap: anywhere; }
 .footer-compact nav a { font-weight: 600; }
+
+@media (max-width: 760px) {
+    .footer-compact nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
