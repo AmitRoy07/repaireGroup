@@ -22,23 +22,20 @@
         </div>
         <div class="hero-media">
         <img src="{{ $banner?->image ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($banner->image) : '/service.webp' }}" width="1536" height="1024" fetchpriority="high" alt="{{ $banner?->image ? $banner->title : site_copy('home', 'hero_image_description') }}">
-        <svg class="hero-motion" viewBox="0 0 180 70" fill="none" aria-hidden="true">
-            <path class="hero-motion__track" d="M3 36h38l11-14 16 32 16-45 18 33 12-6h62"/>
-            <path class="hero-motion__line" pathLength="100" d="M3 36h38l11-14 16 32 16-45 18 33 12-6h62"/>
-            <circle cx="176" cy="36" r="3" fill="currentColor"/>
-        </svg>
         </div>
     </div>
 </section>
 <section class="wrap blockspace home-services" id="services">
-    <x-catalogue :categories="$categories"/>
+    <x-catalogue :categories="$categories->where('slug', '!=', 'office-ac')"/>
 </section>
 <section class="wrap service-pathways grid md:grid-cols-2">
     <a class="card pathway" href="/amc"><small>{{ site_copy('home', 'amc_camc') }}</small><h2>{{ site_copy('home', 'plan_for_regular_care') }}</h2><p>{{ site_copy('home', 'compare_annual_servicing_and_copy_9') }}</p></a>
     <a class="card pathway" href="/commercial"><small>{{ site_copy('home', 'for_businesses') }}</small><h2>{{ site_copy('home', 'commercial_cooling') }}</h2><p>{{ site_copy('home', 'explore_office_ac_building_copy_11') }}</p></a>
 </section>
-<section class="trust-band">
-    <div class="wrap trust-band__grid">
+<div @class(['wrap home-confidence', 'home-confidence--with-reviews' => $reviews->isNotEmpty()])>
+<section aria-labelledby="trust-title">
+    <h2 id="trust-title">{{ site_copy('home', 'why_choose') }}</h2>
+    <div class="trust-band__grid">
         @foreach([
             ['details_before_a_request', 'details_before_a_request_copy'],
             ['choose_a_preferred_time', 'choose_a_preferred_time_copy'],
@@ -52,9 +49,10 @@
     </div>
 </section>
 @if($reviews->isNotEmpty())
-<section class="wrap blockspace">
-    <h2>{{ site_copy('home', 'customer_reviews') }}</h2><x-reviews :reviews="$reviews"/>
+<section class="home-reviews" aria-labelledby="home-review-title">
+    <h2 id="home-review-title">{{ site_copy('home', 'customer_reviews') }}</h2><x-reviews :reviews="$reviews->take(1)"/>
     <a href="/reviews">{{ site_copy('home', 'all_reviews') }}</a>
 </section>
 @endif
+</div>
 </x-layout>

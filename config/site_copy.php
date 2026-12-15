@@ -39,6 +39,7 @@ return [
         'for_businesses' => 'FOR BUSINESSES',
         'commercial_cooling' => 'Commercial cooling →',
         'customer_reviews' => 'Customer reviews',
+        'why_choose' => 'Why choose Repair Group?',
         'all_reviews' => 'All reviews →',
         'contact_us' => 'Contact us →',
         'hero_title' => 'Expert home appliance repair & service',

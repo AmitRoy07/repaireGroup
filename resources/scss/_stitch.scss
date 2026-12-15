@@ -330,3 +330,17 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
 @media (max-width: 640px) {
     .service-results__list .service-rate { grid-template-columns: minmax(0, 1fr); }
 }
+
+.home-confidence { display: grid; gap: 20px; padding-bottom: var(--section-space); }
+.home-confidence h2 { margin: 0 0 12px; font-size: clamp(20px, 2.4vw, 27px); }
+.home-confidence .trust-band__grid { gap: 10px; padding-block: 0; }
+.home-confidence .trust-point { display: grid; padding: 12px; border: 1px solid var(--edge); border-radius: 8px; background: var(--surface); }
+.home-confidence .trust-point > span { width: 28px; height: 28px; background: var(--surface-muted); }
+.home-confidence .trust-point h3 { font-size: 15px; }
+.home-confidence .trust-point p { font-size: 12px; }
+.home-reviews > .grid { grid-template-columns: minmax(0, 1fr); }
+.home-reviews figure { margin: 0 0 10px; }
+.home-reviews > a { font-size: 13px; font-weight: 700; color: var(--blue); }
+@media (min-width: 1024px) {
+    .home-confidence--with-reviews { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
