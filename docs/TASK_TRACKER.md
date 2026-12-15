@@ -95,3 +95,4 @@
 - [x] Center appliance labels and use responsive Slick Carousel with keyboard and swipe navigation.
 - [x] Add admin management for homepage trust cards, including icons, order and publication status.
 - [x] Display the first published customer review by position, with an optional photo and star rating managed in Customer Reviews.
+- [x] Tighten the header and appliance selection cards, and align Select buttons across each row.

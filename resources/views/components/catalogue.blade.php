@@ -22,9 +22,13 @@
             <x-appliance-photo :slug="$c->slug" :image="$c->image" :width="150" :height="150"/>
             <div class="appliance__details">
                 <strong>{{ $c->name }}</strong>
-                @if($selection && $c->summary)<p>{{ $c->summary }}</p>@endif
-                @if($selection && $c->types)<p>{{ $c->types }}</p>@endif
-                @if($selection)<span class="appliance__select">{{ site_copy('categories', 'select_appliance') }} <span aria-hidden="true">→</span></span>@endif
+                @if($selection)
+                    <div class="appliance__meta">
+                        @if($c->summary)<p>{{ $c->summary }}</p>@endif
+                        @if($c->types)<p>{{ $c->types }}</p>@endif
+                    </div>
+                    <span class="appliance__select">{{ site_copy('categories', 'select_appliance') }} <span aria-hidden="true">→</span></span>
+                @endif
             </div>
         </a>
         @empty <p>{{ site_copy('shared', 'there_are_no_services_available_right_now') }}</p>

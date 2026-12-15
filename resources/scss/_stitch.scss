@@ -239,28 +239,29 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
 
 .category-selection .appliance--select {
     display: grid;
-    grid-template-columns: 80px minmax(0, 1fr);
+    grid-template-columns: 72px minmax(0, 1fr);
     align-items: center;
-    gap: 16px;
-    min-height: 118px;
-    padding: 16px;
+    gap: 12px;
+    min-height: 110px;
+    padding: 12px;
 }
 .category-selection .appliance--select > img {
     display: block;
-    width: 80px;
-    height: 80px;
+    width: 72px;
+    height: 72px;
     object-fit: contain;
     margin: 0;
     border-radius: 8px;
 }
 .category-selection .appliance__details {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-self: stretch;
+    justify-items: start;
     min-width: 0;
-    gap: 6px;
+    gap: 4px;
 }
-.category-selection .appliance__details p { margin: 0; }
+.category-selection .appliance__details p { margin: 0; line-height: 1.35; }
 .appliance--select .catalogue-arrow { display: none; }
 .category-selection .appliance--select[hidden] { display: none; }
 .appliance--select .appliance__select {
@@ -269,8 +270,8 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
     justify-content: center;
     gap: 8px;
     min-height: 36px;
-    margin-top: 2px;
-    padding: 8px 12px;
+    margin: 0;
+    padding: 7px 12px;
     border-radius: 6px;
     background: var(--blue);
     color: white;
@@ -463,16 +464,17 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
 .service-slider__controls button:disabled { opacity: .45; cursor: default; }
 
 /* Compact header and banner layout */
-.sticky-site-header { height: auto; }
+.sticky-site-header { height: auto; padding: 0; }
 .site-header {
-    min-height: 56px;
+    min-height: 52px;
     height: auto;
-    padding-block: 5px;
+    padding-block: 4px;
+    align-items: center;
 }
 .site-header .logo__monogram { font-size: 26px; }
 .site-header .logo__copy { font-size: 15px; }
 .site-header nav { gap: clamp(10px, 1.4vw, 22px); }
-.site-header > .btn { min-height: 36px; padding: 7px 12px; }
+.site-header > .btn { min-height: 36px; padding: 7px 12px; margin: 0; align-self: center; }
 
 .site-hero {
     padding: 0;
