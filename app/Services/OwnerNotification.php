@@ -24,7 +24,7 @@ class OwnerNotification
                 return;
             }
             $mailer = app()->environment('local') ? 'log' : config('mail.default');
-            Mail::mailer($mailer)->to($recipient)->send(new RequestReceived($kind, $reference));
+            $this->deliver($mailer, $recipient, new RequestReceived($kind, $reference));
         } catch (Throwable $exception) {
             Log::warning('Owner notification failed', ['kind' => $kind, 'reference' => $reference, 'exception' => $exception::class]);
         }
@@ -38,9 +38,20 @@ class OwnerNotification
 
         try {
             $mailer = app()->environment('local') ? 'array' : config('mail.default');
-            Mail::mailer($mailer)->to($recipient)->send(new RequestConfirmation($kind, $reference));
+            $this->deliver($mailer, $recipient, new RequestConfirmation($kind, $reference));
         } catch (Throwable $exception) {
             Log::warning('Customer confirmation failed', ['kind' => $kind, 'reference' => $reference, 'exception' => $exception::class]);
         }
+    }
+
+    private function deliver(string $mailer, string $recipient, RequestReceived|RequestConfirmation $message): void
+    {
+        if ($mailer === 'brevo') {
+            app(BrevoDelivery::class)->send($recipient, $message);
+
+            return;
+        }
+
+        Mail::mailer($mailer)->to($recipient)->send($message);
     }
 }

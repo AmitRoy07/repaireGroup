@@ -16,6 +16,7 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
     'notification_address' => env('MAIL_NOTIFICATION_ADDRESS'),
+    'brevo_api_key' => env('BREVO_API_KEY'),
 
     /*
     |--------------------------------------------------------------------------

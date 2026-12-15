@@ -28,7 +28,7 @@
 
         </div>
         <div class="hero-media">
-        <img src="{{ $banner?->image ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($banner->image) : '/appliance-photos/home-lineup.jpg' }}" width="1536" height="1024" fetchpriority="high" alt="{{ $banner?->image ? $banner->title : site_copy('home', 'hero_image_description') }}">
+        <img @class(['hero-media__default' => ! $banner?->image]) src="{{ $banner?->image ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($banner->image) : '/appliance-photos/home-compact.jpg' }}" width="1456" height="600" fetchpriority="high" alt="{{ $banner?->image ? $banner->title : site_copy('home', 'hero_image_description') }}">
         </div>
     </div>
 </section>

@@ -45,9 +45,6 @@
     <span class="load-spinner" aria-hidden="true"></span><span data-load-label></span>
 </div>
 <a class="sr-only focus:not-sr-only" href="#main">{{ site_copy('shared', 'skip_to_content') }}</a>
-<div class="strip" data-header-top><div class="wrap flex justify-between">
-<span class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>{{ $business->areas ?? site_copy('shared', 'default_service_area') }}</span>
-@if($business->phone)<a href="tel:{{ preg_replace('/[^+0-9]/','',$business->phone) }}">{{ site_copy('shared', 'call_now') }}</a>@elseif(!app()->isProduction())<span>{{ site_copy('shared', 'local_preview') }}</span>@endif</div></div>
 <header class="sticky-site-header" data-sticky-header>
 <div class="site-header wrap flex items-center justify-between">
 <a class="logo" href="/">

@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Service;
 use App\Models\Setting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -15,6 +16,33 @@ use Tests\TestCase;
 class IntegrationTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_brevo_delivers_owner_and_customer_messages_over_https(): void
+    {
+        config([
+            'mail.default' => 'brevo',
+            'mail.brevo_api_key' => 'test-key',
+            'mail.from.address' => 'sender@example.com',
+            'mail.notification_address' => 'owner@example.com',
+        ]);
+        Http::fake(['api.brevo.com/*' => Http::response(['messageId' => 'test'], 201)]);
+
+        $this->post('/enquiries/contact', [
+            'name' => 'Example',
+            'mobile' => '9000000000',
+            'email' => 'customer@example.com',
+            'message' => 'Private question',
+        ])->assertRedirect();
+
+        Http::assertSentCount(2);
+        foreach (['owner@example.com', 'customer@example.com'] as $recipient) {
+            Http::assertSent(fn ($request) => $request->url() === 'https://api.brevo.com/v3/smtp/email'
+                && $request->hasHeader('api-key', 'test-key')
+                && $request['to'][0]['email'] === $recipient
+                && str_contains($request['htmlContent'], 'ENQ-1')
+                && ! str_contains($request['textContent'], 'Private question'));
+        }
+    }
 
     public function test_owner_gets_notification_without_personal_details(): void
     {

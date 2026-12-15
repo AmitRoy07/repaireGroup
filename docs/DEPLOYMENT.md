@@ -10,6 +10,8 @@ The container filesystem is ephemeral. Set MEDIA_DISK=s3 and configure AWS_ACCES
 
 Set MAIL_NOTIFICATION_ADDRESS to the owner's inbox. Admin Settings can override it. For Brevo SMTP, set MAIL_MAILER=smtp, MAIL_HOST=smtp-relay.brevo.com, MAIL_PORT=2525, MAIL_REQUIRE_TLS=true, MAIL_USERNAME to the technical SMTP login, MAIL_PASSWORD to the SMTP key, and MAIL_FROM_ADDRESS to a verified sender. Store SMTP secrets in the hosting dashboard. Render Free blocks ports 25, 465, and 587. Verify delivery to the owner and a test customer from the deployed app before enabling real bookings.
 
+The Render blueprint uses Brevo's HTTPS transactional email API. Set BREVO_API_KEY to a Brevo API key, MAIL_FROM_ADDRESS to a sender verified in Brevo, and MAIL_NOTIFICATION_ADDRESS to the owner's inbox in Render's environment settings. The API key stays in the hosting environment. Verify delivery to both recipients after deployment.
+
 Add the confirmed phone and WhatsApp number, including country code, in Admin Settings. Set GOOGLE_MAPS_PLACE to the confirmed public address, GOOGLE_ANALYTICS_ID to the GA4 measurement ID, and GOOGLE_SITE_VERIFICATION to the Search Console HTML-tag token. Verify ownership and submit /sitemap.xml in Search Console. The demo remains excluded from indexing.
 
 Automated WhatsApp requires a WhatsApp Business sender and approved templates. SMS and mobile OTP require a provider and sender configuration. Payment requires an approved merchant account and webhook setup.
