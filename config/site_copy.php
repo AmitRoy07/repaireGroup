@@ -141,7 +141,7 @@ return [
         'amc' => 'AMC',
         'commercial' => 'Commercial',
         'contact' => 'Contact',
-        'book_a_service' => 'Book a service →',
+        'book_a_service' => 'Book a service',
         'all_services' => 'All services',
         'maintenance_plans' => 'Maintenance plans',
         'commercial_hvac' => 'Commercial HVAC',

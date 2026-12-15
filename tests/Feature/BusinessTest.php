@@ -20,6 +20,15 @@ class BusinessTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_header_uses_the_configured_phone_and_booking_link(): void
+    {
+        $this->get('/')->assertOk()->assertSee('href="/contact"', false);
+        Setting::create(['business_name' => 'Repair Group', 'phone' => '+919000000000']);
+
+        $this->get('/')->assertOk()->assertSee('href="tel:+919000000000"', false)
+            ->assertSee('class="header-actions"', false)->assertSee('Book a service');
+    }
+
     public function test_homepage_uses_published_trust_points_and_first_review(): void
     {
         TrustPoint::create(['title' => 'Published benefit', 'icon' => 'shield', 'active' => true]);
