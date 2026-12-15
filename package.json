@@ -23,6 +23,7 @@
         "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
         "@fontsource-variable/radio-canada-big": "^5.3.1",
         "jquery": "^3.8.0",
+        "line-awesome": "^2.1.0",
         "slick-carousel": "^1.8.1"
     }
 }

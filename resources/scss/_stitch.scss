@@ -607,11 +607,35 @@ main:has(.home-services) { background: #f0f4fa; }
     width: 100%;
     max-width: 110px;
     height: 82px;
-    margin: 0;
+    display: block;
+    margin: 0 auto;
     padding: 0;
     border-radius: 0;
     object-fit: contain;
 }
+
+.home-services .service-slider__track.slick-initialized .slick-slide.appliance {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+}
+.home-services .service-slider__track .appliance__details { width: 100%; text-align: center; }
+.pathway-icon, .header-actions .header-call, .header-actions .btn { align-items: center; }
+.pathway-icon .las, .home-confidence .trust-point .las {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--blue);
+}
+.header-actions .las { font-size: 17px; line-height: 1; }
+.service-slider__controls button .las { font-size: 22px; line-height: 1; }
+.search > .las { position: absolute; left: 16px; top: 15px; font-size: 22px; line-height: 1; color: var(--blue); }
+.outcome-mark .las { font-size: 28px; line-height: 1; }
 .home-services .catalogue-grid .appliance strong {
     font-family: inherit;
     font-size: 14px;

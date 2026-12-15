@@ -3,7 +3,7 @@
         <h2 class="mb-0!">{{ $slider ? site_copy('home', 'services_heading') : site_copy('shared', $selection ? 'browse_repair_services' : 'our_services') }}</h2>
         @if($selection)
         <label class="search" hidden><span class="sr-only">{{ site_copy('shared', 'search_appliances_and_services') }}</span>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <x-site-icon name="search"/>
             <input type="search" placeholder="{{ site_copy('shared', 'service_search_placeholder') }}">
         </label>
         @endif
@@ -40,8 +40,8 @@
     </div>
     @if($slider)
         <div class="service-slider__controls" hidden>
-            <button type="button" data-slider-prev aria-controls="home-service-track" aria-label="{{ site_copy('shared', 'previous_services') }}">←</button>
-            <button type="button" data-slider-next aria-controls="home-service-track" aria-label="{{ site_copy('shared', 'next_services') }}">→</button>
+            <button type="button" data-slider-prev aria-controls="home-service-track" aria-label="{{ site_copy('shared', 'previous_services') }}"><x-site-icon name="previous"/></button>
+            <button type="button" data-slider-next aria-controls="home-service-track" aria-label="{{ site_copy('shared', 'next_services') }}"><x-site-icon name="next"/></button>
         </div>
     </div>
     @endif

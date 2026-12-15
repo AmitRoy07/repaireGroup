@@ -1,6 +1,7 @@
 import $ from 'jquery';
 import 'slick-carousel';
 import 'slick-carousel/slick/slick.css';
+import 'line-awesome/dist/line-awesome/css/line-awesome.css';
 
 const stickyHeader = document.querySelector('[data-sticky-header]');
 const headerTop = document.querySelector('[data-header-top]');

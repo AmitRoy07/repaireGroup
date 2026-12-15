@@ -4,7 +4,7 @@
     <section class="wrap blockspace">
         <div class="outcome">
             <span class="outcome-mark" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+                <x-site-icon name="check"/>
             </span>
             <h1 class="page-title">{{ app()->isProduction() ? site_copy('confirmation', 'request_received') : site_copy('confirmation', 'test_request_received') }}</h1>
             <p>{{ app()->isProduction() ? site_copy('confirmation', 'followup_note') : site_copy('confirmation', 'preview_note') }}</p>
