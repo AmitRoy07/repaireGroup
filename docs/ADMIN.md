@@ -6,7 +6,7 @@ Open http://127.0.0.1:8000/admin/login while the local server is running. Use yo
 - For a fresh installation, run `php artisan repair:admin` in a trusted terminal. The command creates a new account and does not promote existing users.
 - In Settings create one business record, then edit it for future changes. Enter a full international WhatsApp number using digits only. The notification email is for the business owner.
 - Use JPEG, PNG or WebP images up to 3 MB. Run `php artisan storage:link` once on a new machine. Only upload images approved for public viewing.
-- New content starts inactive. Set Active to publish it. Lower position values appear first. The homepage displays the first active banner and up to three active testimonials. Leave the FAQ category empty for homepage questions.
+- New content starts inactive. Set Active to publish it. Lower position values appear first. The homepage displays the first active banner and up to three active testimonials.
 - Use stable lowercase slugs with hyphens. Set offer prices at or below the standard price. Starting from indicates a minimum estimate.
 
 ## Daily operations
@@ -26,7 +26,7 @@ Run `php artisan db:seed --class=DashboardDemoSeeder` in a local or test environ
 
 Open [Site Pages](http://127.0.0.1:8000/admin/site-pages) and choose Edit beside a page. Update page headings, paragraphs, actions and booking or confirmation copy under Public Page Copy. Use Shared Website Copy for navigation, footer, service search and enquiry forms. Empty fields restore the defaults shown in the form. Preserve :count in result-count messages. Changes appear as soon as you save.
 
-The active homepage banner takes precedence over the default hero. Use Banners for the hero image, headline and button destination. Continue to use Categories, Services, FAQs and Testimonials for listings and Settings for business identity and contact information.
+The active homepage banner takes precedence over the default hero. Use Banners for the hero image, headline and button destination. Continue to use Categories, Services and Testimonials for listings and Settings for business identity and contact information.
 
 Under Search and social, enter a unique search title and description and upload an optional sharing image. Category-specific overrides are in Categories. Turn off Allow search indexing to keep a public page out of the sitemap and set its robots meta tag. The Service Details Template indexing setting applies to all category pages. Booking, confirmation and preview pages remain excluded from indexing.
 
@@ -34,7 +34,7 @@ Production canonicals and sitemap URLs use APP_URL. Set it to the final HTTPS or
 
 This editor covers the copy in the existing public templates. Page layouts, navigation destinations other than banner links, booking rules, framework validation messages and assets managed by the application remain in code.
 
-Homepage service price tabs and the catalogue are generated from active Categories and Services. Change a price in Services; the public page and booking form both read the server-side service price. Manage the homepage PIN checker through Service Areas. An empty or inactive service-area list is shown as unconfigured or unavailable, not as guaranteed coverage. The homepage expectation cards are editable under Site Pages → Home.
+The catalogue and service pages are generated from active Categories and Services. Change a price in Services; the public page and booking form both read the server-side service price. Manage the contact page PIN checker through Service Areas. An empty or inactive service-area list is shown as unconfigured or unavailable, not as guaranteed coverage. The homepage expectation cards are editable under Site Pages → Home.
 
 ## Super Admin and Employee accounts
 

@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\AmcPlan;
 use App\Models\Banner;
 use App\Models\Category;
-use App\Models\Faq;
 use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Services\SiteContent;
@@ -40,7 +39,6 @@ class SiteController extends Controller
             'business' => Setting::first() ?? new Setting(['business_name' => 'Repair Group']),
             'categories' => $this->categories(),
             'banner' => Banner::whereActive(true)->orderBy('position')->first(),
-            'questions' => Faq::whereActive(true)->whereNull('category_id')->orderBy('position')->get(),
             'reviews' => Testimonial::whereActive(true)->orderBy('position')->limit(3)->get(),
         ]);
     }
@@ -56,7 +54,7 @@ class SiteController extends Controller
 
         return view('services', ['category' => $category,
             'services' => $category->services()->whereActive(true)->orderBy('position')->orderBy('id')->get(),
-            'questions' => $category->faqs()->whereActive(true)->orderBy('position')->get()]);
+        ]);
     }
 
     public function amc()

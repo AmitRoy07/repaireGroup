@@ -25,5 +25,4 @@
         </a>
         @empty <p>{{ site_copy('shared', 'there_are_no_services_available_right_now') }}</p>
         @endforelse
-        <a class="card appliance catalogue-help" data-catalogue-help href="/#faq"><span class="catalogue-arrow" aria-hidden="true">↗</span><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 9h32v23H22l-9 7v-7H8zM16 17h16m-16 7h10" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg><strong>{{ site_copy('shared', 'booking_help') }}</strong><p>{{ site_copy('shared', 'read_common_questions') }}</p></a>
     </div>

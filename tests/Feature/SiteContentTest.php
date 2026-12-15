@@ -38,12 +38,10 @@ class SiteContentTest extends TestCase
     {
         $this->seed();
         SitePage::where('key', 'home')->firstOrFail()->update(['copy' => [
-            'step_1_title' => 'Visit',
-            'step_2_title' => 'Visit',
             'step_1_description' => 'First step',
-            'step_2_description' => 'Second step',
+            'details_before_a_request_copy' => 'See your service details before booking.',
         ]]);
-        $this->get('/')->assertSeeInOrder(['First step', 'Second step']);
+        $this->get('/')->assertSee('See your service details before booking.')->assertDontSee('First step');
         $titles = [];
         foreach (SiteContent::PATHS as $path) {
             $html = $this->get($path)->assertOk()->getContent();

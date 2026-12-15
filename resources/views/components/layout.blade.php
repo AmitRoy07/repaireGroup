@@ -22,9 +22,9 @@
 <meta name="robots" content="noindex,nofollow">
 @endif
 @if($category instanceof \App\Models\Category)
-<script type="application/ld+json">{!! Illuminate\Support\Js::encode(['@context'=>'https://schema.org','@type'=>'Service','name'=>$category->name,'description'=>$description,'areaServed'=>$business->areas ?? 'Kolkata']) !!}</script>
+<script type="application/ld+json">{!! Illuminate\Support\Js::encode(['@'.'context'=>'https://schema.org','@type'=>'Service','name'=>$category->name,'description'=>$description,'areaServed'=>$business->areas ?? 'Kolkata']) !!}</script>
 @elseif(request()->is('/') && $business->address && $business->phone)
-<script type="application/ld+json">{!! Illuminate\Support\Js::encode(['@context'=>'https://schema.org','@type'=>'LocalBusiness','name'=>$business->business_name,'address'=>$business->address,'telephone'=>$business->phone,'url'=>url('/')]) !!}</script>
+<script type="application/ld+json">{!! Illuminate\Support\Js::encode(['@'.'context'=>'https://schema.org','@type'=>'LocalBusiness','name'=>$business->business_name,'address'=>$business->address,'telephone'=>$business->phone,'url'=>url('/')]) !!}</script>
 @endif
 @vite(['resources/css/app.css','resources/scss/app.scss','resources/js/app.js'])
 @if(request()->is('/') && config('google.search_console_verification'))
@@ -52,10 +52,22 @@
 <div class="site-header wrap flex items-center justify-between">
 <a class="logo" href="/">
 @if($business->logo)<img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($business->logo) }}" alt="{{ $business->business_name }}" height="44" style="max-height:44px;max-width:120px">@else
-<svg width="40" height="44" viewBox="-1 -1 42 46" aria-hidden="true"><path fill="#1056c7" d="M1 15 20 1l19 14v25H1Z"/><path fill="white" d="M10 31 21 20a8 8 0 0 1 10-10l-6 6 4 4 6-6a8 8 0 0 1-10 10L14 35Z"/><path stroke="#da263b" stroke-width="4" d="M1 42h38"/></svg>
-@if($business->business_name === 'Repair Group')Repair <span>Group</span>@else{{ $business->business_name }}@endif @endif</a>
-<nav id="menu" aria-label="{{ site_copy('shared', 'main') }}"><a href="/#services">{{ site_copy('shared', 'services') }}</a><a href="/#process">{{ site_copy('shared', 'how_it_works') }}</a><a href="/amc">{{ site_copy('shared', 'amc') }}</a><a href="/commercial">{{ site_copy('shared', 'commercial') }}</a><a href="/contact">{{ site_copy('shared', 'contact') }}</a></nav>
-<a class="btn" href="/#services">{{ site_copy('shared', 'book_a_service') }}</a>
+<span class="logo__monogram" aria-hidden="true"><b>R</b><b>G</b></span>
+<span class="logo__copy">{{ $business->business_name }}<small>{{ site_copy('shared', 'brand_services') }}</small></span>
+@endif
+</a>
+<nav id="menu" aria-label="{{ site_copy('shared', 'main') }}">
+    <a href="/" @if(request()->is('/')) aria-current="page" @endif>{{ site_copy('services', 'home') }}</a>
+    <a href="/services" @if(request()->is('services', 'services/*')) aria-current="page" @endif>{{ site_copy('shared', 'services') }}</a>
+    <a href="/amc" @if(request()->is('amc')) aria-current="page" @endif>{{ site_copy('shared', 'amc') }}</a>
+    <a href="/about" @if(request()->is('about')) aria-current="page" @endif>{{ site_copy('shared', 'about_us') }}</a>
+    <a href="/reviews" @if(request()->is('reviews')) aria-current="page" @endif>{{ site_copy('shared', 'customer_reviews') }}</a>
+    <a href="/contact" @if(request()->is('contact')) aria-current="page" @endif>{{ site_copy('shared', 'contact') }}</a>
+</nav>
+@if($business->phone)
+    <a class="header-call" href="tel:{{ preg_replace('/[^+0-9]/', '', $business->phone) }}">{{ $business->phone }}</a>
+@endif
+<a class="btn" href="/services">{{ site_copy('shared', 'book_a_service') }}</a>
 <button class="toggle" aria-label="{{ site_copy('shared', 'menu') }}" aria-controls="menu" aria-expanded="false">☰</button>
 </div>
 </header>
@@ -69,7 +81,7 @@
         </div>
         <nav class="footer-links" aria-label="{{ site_copy('shared', 'services') }}">
             <h2>{{ site_copy('shared', 'services') }}</h2>
-            <a href="/services">{{ site_copy('shared', 'all_services') }}</a><a href="/amc">{{ site_copy('shared', 'maintenance_plans') }}</a><a href="/commercial">{{ site_copy('shared', 'commercial_hvac') }}</a><a href="/#faq">{{ site_copy('shared', 'booking_faqs') }}</a>
+            <a href="/services">{{ site_copy('shared', 'all_services') }}</a><a href="/amc">{{ site_copy('shared', 'maintenance_plans') }}</a><a href="/commercial">{{ site_copy('shared', 'commercial_hvac') }}</a>
         </nav>
         <nav class="footer-links" aria-label="{{ site_copy('shared', 'about_us') }}">
             <h2>{{ site_copy('shared', 'about_us') }}</h2>

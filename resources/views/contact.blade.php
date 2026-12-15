@@ -11,6 +11,7 @@
         @unless($business->phone || $business->email || $business->whatsapp)
         <p>{{ site_copy('contact', 'phone_and_email_details_copy_3') }}</p>
         @endunless
+        <x-area-check/>
     </div>
     <x-enquiry type="contact"/>
 </section>

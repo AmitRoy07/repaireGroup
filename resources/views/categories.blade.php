@@ -1,5 +1,9 @@
 <x-layout :title="site_copy('categories', 'browser_title')">
     <x-page-banner :title="site_copy('categories', 'all_appliance_services')">
+        <x-slot:breadcrumb>
+            <a href="/">{{ site_copy('services', 'home') }}</a> <span aria-hidden="true">›</span> {{ site_copy('shared', 'services') }}
+        </x-slot:breadcrumb>
+        <p>{{ site_copy('categories', 'choose_appliance') }}</p>
         <x-slot:media><img src="/service.webp" alt="" width="480" height="230"></x-slot:media>
     </x-page-banner>
     <section class="wrap blockspace category-selection" id="services">

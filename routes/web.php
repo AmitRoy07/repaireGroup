@@ -19,7 +19,7 @@ Route::post('/service-areas/check', function (Request $request) {
     } else {
         $area = ServiceArea::where('pin', $data['pin'])->where('active', true)->first();
         $result = $area
-            ? ['status' => 'available', 'area' => $area->name, 'message' => 'Service is listed for '.($area->name ?: 'this area').'. Browse services below.']
+            ? ['status' => 'available', 'area' => $area->name, 'message' => 'Service is listed for '.($area->name ?: 'this area').'. Browse the services page to request a visit.']
             : ['status' => 'unavailable', 'message' => 'This PIN code is not currently listed. Contact us to confirm availability.'];
     }
 

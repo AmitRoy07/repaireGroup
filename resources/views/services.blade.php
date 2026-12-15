@@ -18,12 +18,10 @@
 <section class="wrap blockspace service-results">
     <aside class="service-results__aside">
         <img src="/service.webp" alt="" loading="lazy" width="480" height="320">
-        @foreach($questions as $faq)
-            <details><summary>{{ $faq->question }}</summary><p>{{ $faq->answer }}</p></details>
-        @endforeach
         <a href="/contact">{{ site_copy('services', 'ask_about_this_service') }}</a>
     </aside>
     <div class="service-results__list">
+    <h2>{{ site_copy('services', 'service_pricing') }}</h2>
     @forelse($services as $s)
         <article class="card service flex flex-wrap items-center justify-between gap-4 mb-4">
             <div>@if($s->image)<img loading="lazy" src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($s->image) }}" width="80" height="80" alt="">@endif<strong>{{ $s->name }}</strong>{{ $s->description ?? $s->summary }}

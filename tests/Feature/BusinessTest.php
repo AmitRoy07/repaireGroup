@@ -49,7 +49,7 @@ class BusinessTest extends TestCase
         Faq::create(['question' => 'AC only question', 'answer' => 'answer', 'active' => true, 'category_id' => Category::whereSlug('ac')->firstOrFail()->id]);
         Banner::create(['title' => 'Test banner', 'description' => 'details', 'active' => true, 'cta_link' => 'javascript:bad']);
         $this->get('/')->assertSee('Test banner')->assertDontSee('javascript:bad')->assertDontSee('AC only question');
-        $this->get('/services/ac')->assertSee('AC only question');
+        $this->get('/services/ac')->assertDontSee('AC only question');
     }
 
     public function test_enquiry_types_are_server_controlled(): void

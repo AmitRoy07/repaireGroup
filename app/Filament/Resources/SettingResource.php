@@ -33,8 +33,6 @@ class SettingResource extends BusinessResource
         return $schema->components([
             TextInput::make('business_name')->maxLength(255)->default('Repair Group')->required(),
             static::image('logo'),
-            static::image('faq_image')->label('Booking FAQ image')->helperText('Shown beneath the booking help heading on the home page.'),
-            TextInput::make('faq_image_alt')->label('Booking FAQ image description')->maxLength(255)->helperText('Describe the image for visitors using a screen reader.'),
             TextInput::make('phone')->maxLength(255)->tel()->regex('/^\+?[0-9]{8,15}$/D'),
             TextInput::make('whatsapp')->maxLength(255)->regex('/^[1-9][0-9]{7,14}$/D')->helperText('Include country code, digits only'),
             TextInput::make('email')->maxLength(255)->email(),
