@@ -28,6 +28,8 @@ footer{padding:32px 0;margin-top:32px}
 
 @include meta.load-css("home-hero");
 
+@include meta.load-css("header-information");
+
 .load-notice {
     position: fixed; z-index: 60; inset: 16px 16px auto auto;
     display: flex; gap: 10px; align-items: center; max-width: calc(100% - 32px);

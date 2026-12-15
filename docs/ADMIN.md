@@ -68,6 +68,8 @@ To publish a category, service, review or trust card, save it with **Active** en
 
 The header call button uses the phone in **Settings**. With no number configured, it opens the Contact page. For WhatsApp, enter the country code and number using digits only. The public WhatsApp link opens a chat.
 
+The dark information bar above the header uses the service area from **Settings**. Edit the support, technician and rating labels in **Site Pages → Shared Website Copy**. Use **Header and footer navigation → Hide top information bar** to hide it. The rating and count come from active customer reviews with a rating from 1 to 5 and appear only when such reviews exist. Confirm any service-hour or technician claims before adding them to the labels.
+
 ### Publish or update an appliance service
 
 1. Open **Categories** and create or edit the appliance. Set its name, lowercase hyphenated slug, summary, image, position and active status.

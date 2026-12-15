@@ -126,6 +126,7 @@ class SitePageResource extends BusinessResource
                         TextInput::make('copy.contact_destination')->label('Contact button destination when no phone is set')
                             ->placeholder('/contact')->maxLength(250)->regex(SiteContent::LOCAL_LINK_PATTERN),
                         Toggle::make('copy.hide_header_call')->label('Hide header call or contact button'),
+                        Toggle::make('copy.hide_header_information')->label('Hide top information bar'),
                         Toggle::make('copy.hide_header_booking')->label('Hide header booking button'),
                         Select::make('copy.header_action_order')->label('Header button order')
                             ->options(['call_first' => 'Call, then booking', 'booking_first' => 'Booking, then call'])

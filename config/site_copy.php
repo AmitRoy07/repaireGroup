@@ -138,6 +138,10 @@ return [
         'section_3_body' => 'Contact us with your booking reference to request a change or cancellation or to raise a service concern. Ask the team to confirm any visit charges and applicable warranty terms before work begins. These terms do not limit your statutory consumer rights.',
     ],
     'shared' => [
+        'topbar_support_label' => 'Customer support',
+        'topbar_technician_label' => 'Appliance technicians',
+        'topbar_rating_label' => 'Customer rating',
+        'topbar_reviews_label' => 'reviews',
         'from' => 'From',
         'call' => 'Call',
         'message' => 'Message',

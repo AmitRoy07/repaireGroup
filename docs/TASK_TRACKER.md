@@ -11,6 +11,7 @@
 - [x] Installed Filament 5, connected the gate, verified real sign-in and checked denial for non-admins.
 
 ## 03 · Homepage · High priority · Preview working
+- [x] Added a responsive header information bar with editable labels and ratings calculated from published reviews.
 - [x] Shared responsive header, search, service cards, process, plans, commercial highlights, reviews empty state, FAQs, area information, contact, footer and mobile actions.
 - [ ] Approve branding, images and business details. The call action requires a configured phone number.
 

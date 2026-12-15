@@ -52,6 +52,32 @@
 </div>
 <a class="sr-only focus:not-sr-only" href="#main">{{ site_copy('shared', 'skip_to_content') }}</a>
 <header @class(['sticky-site-header', 'site-header--static' => ($shared['header_style'] ?? '') === 'static']) @if($headerBackground) style="background:{{ $headerBackground }}; --paper:{{ $headerBackground }}" @endif data-sticky-header>
+@if(empty($shared['hide_header_information']))
+    @php
+        $rating = \App\Models\Testimonial::whereActive(true)->whereBetween('rating', [1, 5])
+            ->selectRaw('AVG(rating) as average, COUNT(*) as total')->first();
+    @endphp
+    <div class="header-information">
+        <div class="header-information__inner wrap">
+            <div class="header-information__items">
+                <span><x-site-icon name="location"/> {{ $business->areas ?: site_copy('shared', 'default_service_area') }}</span>
+                @if(filled(site_copy('shared', 'topbar_support_label')))
+                    <span><x-site-icon name="support"/> {{ site_copy('shared', 'topbar_support_label') }}</span>
+                @endif
+                @if(filled(site_copy('shared', 'topbar_technician_label')))
+                    <span><x-site-icon name="verified"/> {{ site_copy('shared', 'topbar_technician_label') }}</span>
+                @endif
+            </div>
+            @if($rating && $rating->total > 0)
+                <a class="header-information__rating" href="/reviews">
+                    <strong>{{ site_copy('shared', 'topbar_rating_label') }} {{ number_format((float) $rating->average, 1) }}</strong>
+                    <x-site-icon name="star"/>
+                    <span>({{ $rating->total }} {{ site_copy('shared', 'topbar_reviews_label') }})</span>
+                </a>
+            @endif
+        </div>
+    </div>
+@endif
 <div class="site-header wrap flex items-center justify-between">
 <a class="logo" href="/">
 @if($business->logo)<img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($business->logo) }}" alt="{{ $business->business_name }}" height="44" style="max-height:44px;max-width:120px">@else
