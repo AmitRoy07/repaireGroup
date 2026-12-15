@@ -292,6 +292,11 @@ input:focus, textarea:focus, select:focus { border-color: var(--blue); outline: 
 .home-services .catalogue-grid .appliance {
     min-height: 136px;
     padding: 14px;
+    align-items: center;
+    text-align: center;
+}
+.home-services .appliance__details {
+    width: 100%;
     text-align: center;
 }
 .home-services .catalogue-grid .appliance :is(img, svg) {
