@@ -33,7 +33,7 @@
     </div>
 </section>
 <section class="wrap blockspace home-services" id="services">
-    <x-catalogue :categories="$categories->where('slug', '!=', 'office-ac')"/>
+    <x-catalogue :categories="$categories->where('slug', '!=', 'office-ac')" slider/>
 </section>
 <section class="wrap service-pathways grid md:grid-cols-2">
     <a class="card pathway" href="/amc"><small>{{ site_copy('home', 'amc_camc') }}</small><h2>{{ site_copy('home', 'plan_for_regular_care') }}</h2><p>{{ site_copy('home', 'compare_annual_servicing_and_copy_9') }}</p></a>

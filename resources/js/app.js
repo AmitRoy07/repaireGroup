@@ -51,6 +51,37 @@ if (search) {
     window.addEventListener('pageshow', filterCards);
 }
 
+document.querySelectorAll('[data-service-slider]').forEach(slider => {
+    const track = slider.querySelector('.service-slider__track');
+    const controls = slider.querySelector('.service-slider__controls');
+    const previous = slider.querySelector('[data-slider-prev]');
+    const next = slider.querySelector('[data-slider-next]');
+
+    function updateControls() {
+        const end = track.scrollWidth - track.clientWidth;
+        controls.hidden = end <= 1;
+        previous.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft >= end - 1;
+    }
+
+    function move(direction) {
+        const card = track.querySelector('.appliance');
+        if (!card) return;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollBy({
+            left: direction * (card.getBoundingClientRect().width + gap),
+            behavior: reducedMotion ? 'instant' : 'smooth',
+        });
+    }
+
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', updateControls, { passive: true });
+    new ResizeObserver(updateControls).observe(track);
+    updateControls();
+});
+
 const visit = document.querySelector('#visit');
 if (visit) {
     const date = visit.elements.date;

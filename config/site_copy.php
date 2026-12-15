@@ -120,6 +120,8 @@ return [
         'search_match_singular' => ':count matching category',
         'search_match_plural' => ':count matching categories',
         'our_services' => 'OUR SERVICES',
+        'previous_services' => 'Previous services',
+        'next_services' => 'Next services',
         'browse_repair_services' => 'Browse repair services',
         'search_appliances_and_services' => 'Search appliances and services',
         'there_are_no_services_available_right_now' => 'There are no services available right now.',

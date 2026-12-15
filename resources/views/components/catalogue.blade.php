@@ -1,4 +1,4 @@
-@props(['categories', 'selection' => false])
+@props(['categories', 'selection' => false, 'slider' => false])
     <div class="catalogue-heading">
         <h2 class="mb-0!">{{ site_copy('shared', $selection ? 'browse_repair_services' : 'our_services') }}</h2>
         @if($selection)
@@ -12,7 +12,10 @@
         data-no-match="{{ site_copy('shared', 'search_no_match') }}"
         data-singular="{{ site_copy('shared', 'search_match_singular') }}"
         data-plural="{{ site_copy('shared', 'search_match_plural') }}"></div>
-    <div class="catalogue-grid">
+    @if($slider)
+    <div class="service-slider" data-service-slider>
+    @endif
+    <div @class(['catalogue-grid', 'service-slider__track' => $slider]) @if($slider) id="home-service-track" @endif>
         @forelse($categories as $c)
         <a @class(['card appliance', 'appliance--select' => $selection]) href="/services/{{ $c->slug }}" data-search="{{ $c->slug }} {{ $c->services->pluck('name')->join(' ') }}">
             <span class="catalogue-arrow" aria-hidden="true">↗</span>
@@ -27,3 +30,10 @@
         @empty <p>{{ site_copy('shared', 'there_are_no_services_available_right_now') }}</p>
         @endforelse
     </div>
+    @if($slider)
+        <div class="service-slider__controls" hidden>
+            <button type="button" data-slider-prev aria-controls="home-service-track" aria-label="{{ site_copy('shared', 'previous_services') }}">←</button>
+            <button type="button" data-slider-next aria-controls="home-service-track" aria-label="{{ site_copy('shared', 'next_services') }}">→</button>
+        </div>
+    </div>
+    @endif
