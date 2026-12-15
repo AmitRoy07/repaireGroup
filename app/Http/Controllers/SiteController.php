@@ -12,9 +12,14 @@ use App\Services\SearchTools;
 
 class SiteController extends Controller
 {
-    private function categories()
+    private function categories(bool $withServices = true)
     {
-        return Category::whereActive(true)->with(['services' => fn ($query) => $query->whereActive(true)])->orderBy('position')->orderBy('id')->get();
+        $query = Category::whereActive(true)->orderBy('position')->orderBy('id');
+        if ($withServices) {
+            $query->with(['services' => fn ($query) => $query->whereActive(true)]);
+        }
+
+        return $query->get();
     }
 
     public function sitemap(SiteContent $content)
@@ -43,8 +48,8 @@ class SiteController extends Controller
     public function home()
     {
         return view('home', [
-            'business' => Setting::first() ?? new Setting(['business_name' => 'Repair Group']),
-            'categories' => $this->categories(),
+            'business' => Setting::current(),
+            'categories' => $this->categories(false),
             'reviews' => Testimonial::whereActive(true)->orderBy('position')->orderBy('id')->limit(1)->get(),
             'trustPoints' => TrustPoint::whereActive(true)->orderBy('position')->orderBy('id')->get(),
         ]);
@@ -54,7 +59,7 @@ class SiteController extends Controller
     {
         return view('categories', [
             'categories' => $this->categories(),
-            'business' => Setting::first() ?? new Setting,
+            'business' => Setting::current(),
         ]);
     }
 
@@ -63,7 +68,7 @@ class SiteController extends Controller
         abort_unless($category->active, 404);
 
         return view('services', ['category' => $category,
-            'business' => Setting::first() ?? new Setting,
+            'business' => Setting::current(),
             'services' => $category->services()->whereActive(true)->orderBy('position')->orderBy('id')->get(),
         ]);
     }

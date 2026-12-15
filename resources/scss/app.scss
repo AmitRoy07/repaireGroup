@@ -1,4 +1,6 @@
 @use 'sass:meta';
+
+.site-icon { display: inline-block; width: 1em; height: 1em; flex: none; vertical-align: -.125em; }
 :root{--navy:#173b3a;--blue:#0051af;--red:#9b2f00}
 body{color:var(--navy);font:16px/1.6 "Plus Jakarta Sans",sans-serif}
 .wrap{width:min(1160px,90%);margin:auto}

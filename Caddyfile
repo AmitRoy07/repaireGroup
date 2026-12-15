@@ -1,0 +1,12 @@
+{$SERVER_NAME:localhost} {
+    root * /app/public
+    encode zstd gzip
+
+    @viteAssets path /build/assets/*
+    header @viteAssets Cache-Control "public, max-age=31536000, immutable"
+
+    @publicImages path /appliance-photos/* /service.webp
+    header @publicImages Cache-Control "public, max-age=86400"
+
+    php_server
+}

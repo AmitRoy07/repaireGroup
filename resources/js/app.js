@@ -1,8 +1,3 @@
-import $ from 'jquery';
-import 'slick-carousel';
-import 'slick-carousel/slick/slick.css';
-import 'line-awesome/dist/line-awesome/css/line-awesome.css';
-
 const stickyHeader = document.querySelector('[data-sticky-header]');
 const headerTop = document.querySelector('[data-header-top]');
 
@@ -56,7 +51,7 @@ if (search) {
     window.addEventListener('pageshow', filterCards);
 }
 
-document.querySelectorAll('[data-service-slider]').forEach(slider => {
+function initializeServiceSlider(slider, $) {
     const track = slider.querySelector('.service-slider__track');
     const controls = slider.querySelector('.service-slider__controls');
     const previous = slider.querySelector('[data-slider-prev]');
@@ -84,7 +79,14 @@ document.querySelectorAll('[data-service-slider]').forEach(slider => {
             { breakpoint: 600, settings: { slidesToShow: 2 } },
         ],
     });
-});
+}
+
+const serviceSliders = document.querySelectorAll('[data-service-slider]');
+if (serviceSliders.length) {
+    Promise.all([import('jquery'), import('slick-carousel'), import('slick-carousel/slick/slick.css')])
+        .then(([{ default: $ }]) => serviceSliders.forEach(slider => initializeServiceSlider(slider, $)))
+        .catch(() => { /* The non-enhanced service cards remain available. */ });
+}
 
 const visit = document.querySelector('#visit');
 if (visit) {

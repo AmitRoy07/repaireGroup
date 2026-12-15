@@ -8,4 +8,7 @@
         'location' => 'map-marker-alt', 'support' => 'headset', 'verified' => 'shield-alt', 'star' => 'star',
     ];
 @endphp
-<i {{ $attributes->class(['las', 'la-'.($icons[$name] ?? 'circle')]) }} aria-hidden="true"></i>
+@php($icon = config('site_icons.'.($icons[$name] ?? 'circle')))
+<svg {{ $attributes->class(['las', 'site-icon']) }} viewBox="0 0 {{ $icon['width'] }} 1024" aria-hidden="true" focusable="false">
+    <path fill="currentColor" transform="translate(0 896) scale(1 -1)" d="{{ $icon['path'] }}"/>
+</svg>

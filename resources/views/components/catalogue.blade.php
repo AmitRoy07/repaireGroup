@@ -21,7 +21,7 @@
     @endif
     <div @class(['catalogue-grid', 'service-slider__track' => $slider]) @if($slider) id="home-service-track" @endif>
         @forelse($categories as $c)
-        <a @class(['card appliance', 'appliance--select' => $selection]) href="/services/{{ $c->slug }}" data-search="{{ $c->slug }} {{ $c->services->pluck('name')->join(' ') }}">
+        <a @class(['card appliance', 'appliance--select' => $selection]) href="/services/{{ $c->slug }}" @if($selection) data-search="{{ $c->slug }} {{ $c->services->pluck('name')->join(' ') }}" @endif>
             @if($slider)<div class="service-tile-content">@endif
             <span class="catalogue-arrow" aria-hidden="true">↗</span>
             <x-appliance-photo :slug="$c->slug" :image="$c->image" :width="150" :height="150"/>

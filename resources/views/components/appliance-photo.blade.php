@@ -10,9 +10,9 @@
     $uploaded = $image ?: ($fallbacks[$slug] ?? ($photo ? ($fallbacks[$photo] ?? null) : ($fallbacks['other'] ?? null)));
     $source = $uploaded
         ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk'))->url($uploaded)
-        : ($photo ? asset("appliance-photos/{$photo}.jpg") : null);
+        : ($photo ? asset("appliance-photos/{$photo}-300.webp") : null);
 @endphp
 
 @if($source)
-    <img {{ $attributes->class(['appliance-photo--fallback' => !$uploaded]) }} src="{{ $source }}" alt="" width="{{ $width }}" height="{{ $height }}" loading="{{ $loading }}">
+    <img {{ $attributes->class(['appliance-photo--fallback' => !$uploaded]) }} src="{{ $source }}" alt="" width="{{ $width }}" height="{{ $height }}" loading="{{ $loading }}" decoding="async">
 @endif

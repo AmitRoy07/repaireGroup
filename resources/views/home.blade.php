@@ -24,7 +24,8 @@
         @php($defaultHeroImage = app(\App\Services\SiteContent::class)->pageImage('home'))
         <picture>
             @unless($defaultHeroImage)
-                <source media="(max-width: 760px)" srcset="{{ asset('appliance-photos/home-compact.jpg') }}">
+                <source media="(max-width: 760px)" type="image/webp" srcset="{{ asset('appliance-photos/home-compact-400.webp') }} 400w, {{ asset('appliance-photos/home-compact-700.webp') }} 700w" sizes="100vw">
+                <source type="image/webp" srcset="{{ asset('appliance-photos/home-lineup-800.webp') }} 800w, {{ asset('appliance-photos/home-lineup-1200.webp') }} 1200w" sizes="52vw">
             @endunless
             <img src="{{ $defaultHeroImage ?? asset('appliance-photos/home-lineup.jpg') }}" width="1536" height="1024" fetchpriority="high" alt="{{ site_copy('home', 'hero_image_description') }}">
         </picture>
